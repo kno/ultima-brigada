@@ -36,3 +36,4 @@ Pila: JavaScript ES modules, gráficos y audio 100% procedurales.
 - L9 Evidencia: prueba de jefes simulada (bláster, puntería perfecta) — los 10 jefes mueren sin errores; vida de jefes x2. Flujo título→selector→historia→briefing→juego→pausa verificado con Playwright.
 - L10 Usuario: "una regla nueva: usar inglés para el código y nombres de assets". Aplicado: ids de personaje rayo/yunque/sombra/tosti → bolt/anvil/shade/toasty (código, storage, assets hero_*); textos en pantalla siguen en español.
 - L11 Evidencia: suelos continuos (patrón + base opaca), avisos de logro en esquina inferior derecha, pose diagup a 36 de altura; 10 jefes dibujados con arte; disparos salen del cañón en 4 direcciones x 4 personajes. Sin errores en Playwright.
+- L12 Usuario: publicar "GitHub público + GitHub Pages", tiempo "Aproximadamente 1 día". Publicado en https://kno.github.io/ultima-brigada/ (repo kno/ultima-brigada); partida verificada en la URL pública sin errores.
