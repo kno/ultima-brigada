@@ -866,8 +866,8 @@
  {
   "name": "prop_coin",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: spinning gold coin, front view, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -875,8 +875,8 @@
  {
   "name": "prop_pod",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: flying weapon capsule drone carrying a power-up, white and red, small wings, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -884,8 +884,8 @@
  {
   "name": "prop_w_M",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: weapon power-up icon: orange round capsule with letter M, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -893,8 +893,8 @@
  {
   "name": "prop_w_L",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: weapon power-up icon: cyan round capsule with letter L, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -902,8 +902,8 @@
  {
   "name": "prop_w_F",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: weapon power-up icon: red-orange round capsule with letter F, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -911,8 +911,8 @@
  {
   "name": "prop_w_R",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: weapon power-up icon: lime green round capsule with letter R, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -920,8 +920,8 @@
  {
   "name": "prop_p_speed",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: speed power-up: green winged boot icon, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -929,8 +929,8 @@
  {
   "name": "prop_p_shield",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: shield power-up: blue glowing bubble shield icon, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -938,8 +938,8 @@
  {
   "name": "prop_p_life",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: extra life power-up: big red heart icon with a sparkle, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -947,8 +947,8 @@
  {
   "name": "prop_p_health",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: health kit power-up: white first aid box with red cross, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -956,8 +956,8 @@
  {
   "name": "prop_crate",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: wooden crate box with metal corners, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -965,8 +965,8 @@
  {
   "name": "prop_plank",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: floating wooden plank platform, side view, wide, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -974,8 +974,8 @@
  {
   "name": "prop_mplat",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: floating metal hover platform with yellow light, side view, wide, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -983,8 +983,8 @@
  {
   "name": "prop_flag_off",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: checkpoint flag on a pole, red flag, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -992,8 +992,8 @@
  {
   "name": "prop_flag_on",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: checkpoint flag on a pole, green flag with a star, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1001,8 +1001,8 @@
  {
   "name": "prop_portal",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: magic swirling portal, purple and gold, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1010,8 +1010,8 @@
  {
   "name": "prop_spikes",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: row of metal floor spikes, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1019,8 +1019,8 @@
  {
   "name": "prop_laser",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: laser emitter device, metal box with a red lens, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1028,8 +1028,8 @@
  {
   "name": "prop_bush",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: round green bush, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1037,8 +1037,8 @@
  {
   "name": "prop_mushroom",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: red mushroom with white spots, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1046,8 +1046,8 @@
  {
   "name": "prop_fence",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: short wooden fence, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1055,8 +1055,8 @@
  {
   "name": "prop_rock",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: grey rounded rock, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1064,8 +1064,8 @@
  {
   "name": "prop_flower",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: white daisy flower, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1073,8 +1073,8 @@
  {
   "name": "prop_cactus",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: green cactus with a pink flower, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1082,8 +1082,8 @@
  {
   "name": "prop_pine",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: small snowy pine tree, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1091,8 +1091,8 @@
  {
   "name": "prop_crystal",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: cluster of purple crystals, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1100,8 +1100,8 @@
  {
   "name": "prop_rubble",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: pile of concrete rubble, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1109,8 +1109,8 @@
  {
   "name": "prop_barrel",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: rusty metal barrel, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
@@ -1118,8 +1118,8 @@
  {
   "name": "prop_tank",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: glass lab tank with green liquid, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 512,
-  "h": 512,
+  "w": 768,
+  "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
   "seed": 7,
   "group": "prop"
