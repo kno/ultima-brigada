@@ -432,15 +432,16 @@ const CH = {
   },
   secret(b, warp = false) {
     const x0 = b.x; b.ground(16);
-    // a rock mound with a hidden pocket; front face is breakable secret wall
-    b.fill(x0 + 6, b.gy - 4, 6, 4, T.SOLID);
-    b.fill(x0 + 8, b.gy - 3, 3, 3, T.AIR);
-    b.fill(x0 + 7, b.gy - 3, 1, 3, T.SECRET);
+    // a rock mound with a hidden pocket; front face is breakable secret wall.
+    // 3 tiles (48 px) tall: the lowest jump apex (anvil, 318^2 / (2 * 900) = 56 px) must clear it
+    b.fill(x0 + 6, b.gy - 3, 6, 3, T.SOLID);
+    b.fill(x0 + 8, b.gy - 2, 3, 2, T.AIR);
+    b.fill(x0 + 7, b.gy - 2, 1, 2, T.SECRET);
     if (warp) b.spawns.push({ type: 'warp', x: (x0 + 9) * TS + 8, y: b.gy * TS });
     else { b.item('U', x0 + 9, b.gy - 1); b.item('S', x0 + 10, b.gy - 1); }
     b.secrets.push(x0 + 7);
     b.enemy(x0 + 14, b.gy);
-    b.enemy(x0 + 9, b.gy - 4);
+    b.enemy(x0 + 9, b.gy - 3);
   },
   buildings(b) {
     const x0 = b.x; b.ground(24);
