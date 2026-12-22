@@ -250,7 +250,9 @@ export class Player {
     else if (this.aim === 2) f = 'up';
     else if (this.aim === 1) f = 'diagup';
     else if (Math.abs(this.vx) > 10) f = RUN_SEQ[Math.floor(this.runT / 1.5) % 4];
-    if (f === 'up' || f === 'diagup') h = 42;
+    // the raised gun adds height to these frames; diagup barely clears the head, up clears it a lot
+    if (f === 'up') h = 42;
+    else if (f === 'diagup') h = 36;
     const bob = f === 'idle' ? Math.sin(this.world.t * 3) * 0.4 : 0;
     const flash = this.state === 'alive' && this.hurtT > 0.15;
     return drawArt(base + f, this.cx - this.face * (f === 'dead' ? 0 : 1), this.y + this.h + 1 + bob, h, this.face < 0, flash);
