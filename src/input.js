@@ -19,6 +19,7 @@ const MENU = {
 const KONAMI = ['up', 'up', 'down', 'down', 'left', 'right', 'left', 'right', 'b', 'a'];
 
 const keys = new Set();
+const tapped = new Set(); // keys pressed since the last poll (catches taps shorter than a frame)
 const mkState = () => ({ held: {}, pressed: {}, prev: {} });
 
 export const input = {
@@ -44,7 +45,7 @@ addEventListener('keydown', e => {
   if (e.code === 'Tab') return;
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
   if (!e.repeat) { pushSeq(KONAMI_KEYS[e.code] || e.code); input.anyPressed = true; }
-  keys.add(e.code);
+  keys.add(e.code); tapped.add(e.code);
   input.lastDevice = 'keyboard';
 });
 addEventListener('keyup', e => keys.delete(e.code));
@@ -118,6 +119,7 @@ export function updateInput() {
     const cur = {};
     for (const a of ACTIONS) cur[a] = false;
     for (const k of keys) { const a = map[k]; if (a) cur[a] = true; }
+    for (const k of tapped) { const a = map[k]; if (a) cur[a] = true; }
     let myPads = [];
     if (!input.coop) myPads = pi === 0 ? padStates : [];
     else if (padStates.length === 1) myPads = pi === 1 ? padStates : [];
@@ -130,6 +132,8 @@ export function updateInput() {
   // menu
   const M = input.menu, cur = {};
   for (const k of keys) { const a = MENU[k]; if (a) cur[a] = true; }
+  for (const k of tapped) { const a = MENU[k]; if (a) cur[a] = true; }
+  tapped.clear();
   for (const ps of padStates) for (const a of ['left', 'right', 'up', 'down', 'confirm', 'back']) if (ps[a]) cur[a] = true;
   for (const a of ['left', 'right', 'up', 'down']) if (input.touch[a]) cur[a] = true;
   if (input.touch.jump || input.touch.shoot) cur.confirm = true;

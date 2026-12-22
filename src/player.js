@@ -1,5 +1,5 @@
 // Player character: movement, abilities, aiming, shooting, damage, death/respawn, rendering.
-import { ctx, drawSprite, rect } from './gfx.js';
+import { ctx, drawSprite, rect, drawArt, ART } from './gfx.js';
 import { sfx } from './audio.js';
 import { input } from './input.js';
 import { CHARS, WEAPONS } from './data.js';
@@ -8,6 +8,9 @@ import { fireWeapon, Particle } from './projectiles.js';
 import { T } from './level.js';
 
 const STYLE = { rayo: 'spiky', yunque: 'bandana', sombra: 'hood', tosti: 'toaster' };
+// gun tip offsets (feet-relative, facing right) for the illustrated hero frames, by aim
+const ART_MUZZLE = [[17, -21], [15, -33], [6, -41], [14, -10], [4, -2]];
+const RUN_SEQ = ['run1', 'run2', 'run3', 'run2'];
 const GUN = { N: '#ffe066', M: '#ff7a3d', L: '#57e8ff', F: '#ff4b1f', R: '#b6ff4a' };
 
 export class Player {
@@ -166,7 +169,11 @@ export class Player {
     const W = this.world;
     const wid = this.ps.weapon;
     const pose = this.crouch ? 'crouch' : 'stand';
-    const [mx, my] = muzzle(pose, this.aim, this.ps.char === 'yunque' ? 1 : 0);
+    let [mx, my] = muzzle(pose, this.aim, this.ps.char === 'yunque' ? 1 : 0);
+    if (ART['hero_' + this.ps.char + '_idle']) {
+      const m = this.crouch ? [16, -13] : ART_MUZZLE[this.onGround ? this.aim : (this.aim === 0 ? 0 : this.aim)];
+      mx = m[0]; my = m[1] + (this.crouch ? this.hCrouch - this.h : 0);
+    }
     const fx = this.cx + mx * this.face, fy = this.y + this.h + my;
     const angles = [0, -Math.PI / 4, -Math.PI / 2, Math.PI / 4, Math.PI / 2];
     let a = angles[this.aim];
@@ -221,21 +228,44 @@ export class Player {
     else if (Math.abs(this.vx) > 10) { pose = 'run'; frame = Math.floor(this.runT) % 6; }
     else { pose = 'stand'; frame = Math.floor(this.world.t * 2) % 2; }
     if (this.state === 'alive' && this.inv > 0 && this.shield <= 0 && Math.floor(this.inv * 20) % 2) return;
+    if (this.drawIllustrated()) { this.drawExtras(); return; }
     const img = rigSprite('pl_' + this.ps.char + '_' + this.ps.weapon, {
       pal: P, style: STYLE[this.ps.char], pose, frame, aim: pose === 'crouch' ? 0 : this.aim,
       bulk: this.ps.char === 'yunque' ? 1 : 0, gun: { body: '#3a3a44', tip: GUN[this.ps.weapon] },
     });
     const flash = this.state === 'alive' && this.hurtT > 0.15;
     drawSprite(img, this.cx, this.y + this.h + 1, this.face < 0, flash, 1.2);
+    this.drawExtras();
+  }
+
+  // AI-illustrated hero frames (assets/img/hero_<char>_<frame>.webp)
+  drawIllustrated() {
+    const base = 'hero_' + this.ps.char + '_';
+    if (!ART[base + 'idle']) return false;
+    let f = 'idle', h = 38;
+    if (this.state === 'dead') { f = this.onGround && this.deadT > 0.3 ? 'dead' : 'hurt'; h = f === 'dead' ? 20 : 36; }
+    else if (this.hurtT > 0) f = 'hurt';
+    else if (this.crouch) { f = 'crouch'; h = 28; }
+    else if (!this.onGround) f = ({ 1: 'diagup', 2: 'up', 3: 'diagdown', 4: 'diagdown' })[this.aim] || 'jump';
+    else if (this.aim === 2) f = 'up';
+    else if (this.aim === 1) f = 'diagup';
+    else if (Math.abs(this.vx) > 10) f = RUN_SEQ[Math.floor(this.runT / 1.5) % 4];
+    if (f === 'up' || f === 'diagup') h = 42;
+    const bob = f === 'idle' ? Math.sin(this.world.t * 3) * 0.4 : 0;
+    const flash = this.state === 'alive' && this.hurtT > 0.15;
+    return drawArt(base + f, this.cx - this.face * (f === 'dead' ? 0 : 1), this.y + this.h + 1 + bob, h, this.face < 0, flash);
+  }
+
+  drawExtras() {
     if (this.shield > 0 && this.state === 'alive') {
-      const r = 15 + Math.sin(this.world.t * 10);
+      const r = 21 + Math.sin(this.world.t * 10);
       ctx.strokeStyle = this.shield < 2 && Math.floor(this.shield * 8) % 2 ? '#ffffff' : '#7ab8ff';
-      ctx.beginPath(); ctx.arc(Math.round(this.cx), Math.round(this.cy), r, 0, 7); ctx.stroke();
+      ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(this.cx, this.y + this.h - 18, r, 0, 7); ctx.stroke();
     }
     if (this.speedT > 0 && Math.abs(this.vx) > 20 && Math.floor(this.world.t * 30) % 3 === 0) {
       this.world.particles.push(new Particle(this.cx - this.face * 6, this.cy + (Math.random() - 0.5) * 14, -this.face * 20, 0, 0.2, '#4aff8a', 2, 0, 'shrink'));
     }
     // player tag in coop
-    if (this.world.coop && this.state === 'alive') rect(this.cx - 1, this.y - 6, 3, 2, this.idx === 0 ? '#ffd23f' : '#47f0ff');
+    if (this.world.coop && this.state === 'alive') rect(this.cx - 2, this.y - 22, 4, 3, this.idx === 0 ? '#ffd23f' : '#47f0ff');
   }
 }

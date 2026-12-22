@@ -1,0 +1,1190 @@
+[
+ {
+  "name": "hero_rayo_idle",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: standing still, ready, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_rayo_run1",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: running, right leg forward, left leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_rayo_run2",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: running, passing pose with legs together mid-stride, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_rayo_run3",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: running, left leg forward, right leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_rayo_jump",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: jumping in the air, knees tucked, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_rayo_crouch",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: crouching low on one knee, aiming the gun forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_rayo_up",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: standing, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_rayo_diagup",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: standing, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_rayo_diagdown",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: jumping in the air, aiming the gun diagonally downward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_rayo_hurt",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: knocked back by a hit, leaning backwards, pained expression, arms flailing. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_rayo_dead",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: knocked out lying flat on the ground on the back, dizzy swirl eyes. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_yunque_idle",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: standing still, ready, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_yunque_run1",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: running, right leg forward, left leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_yunque_run2",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: running, passing pose with legs together mid-stride, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_yunque_run3",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: running, left leg forward, right leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_yunque_jump",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: jumping in the air, knees tucked, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_yunque_crouch",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: crouching low on one knee, aiming the gun forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_yunque_up",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: standing, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_yunque_diagup",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: standing, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_yunque_diagdown",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: jumping in the air, aiming the gun diagonally downward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_yunque_hurt",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: knocked back by a hit, leaning backwards, pained expression, arms flailing. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_yunque_dead",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: knocked out lying flat on the ground on the back, dizzy swirl eyes. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_sombra_idle",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: standing still, ready, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_sombra_run1",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: running, right leg forward, left leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_sombra_run2",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: running, passing pose with legs together mid-stride, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_sombra_run3",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: running, left leg forward, right leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_sombra_jump",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: jumping in the air, knees tucked, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_sombra_crouch",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: crouching low on one knee, aiming the gun forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_sombra_up",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: standing, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_sombra_diagup",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: standing, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_sombra_diagdown",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: jumping in the air, aiming the gun diagonally downward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_sombra_hurt",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: knocked back by a hit, leaning backwards, pained expression, arms flailing. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_sombra_dead",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: knocked out lying flat on the ground on the back, dizzy swirl eyes. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_tosti_idle",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: standing still, ready, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_tosti_run1",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: running, right leg forward, left leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_tosti_run2",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: running, passing pose with legs together mid-stride, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_tosti_run3",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: running, left leg forward, right leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_tosti_jump",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: jumping in the air, knees tucked, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_tosti_crouch",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: crouching low on one knee, aiming the gun forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_tosti_up",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: standing, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_tosti_diagup",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: standing, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_tosti_diagdown",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: jumping in the air, aiming the gun diagonally downward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_tosti_hurt",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: knocked back by a hit, leaning backwards, pained expression, arms flailing. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "hero_tosti_dead",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: knocked out lying flat on the ground on the back, dizzy swirl eyes. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "hero"
+ },
+ {
+  "name": "bg_jungle",
+  "prompt": "2D side-scrolling platformer game background, cartoon game art, bright blue sky with fluffy white clouds, distant blue mountains, fairytale castle on a green cliff with a waterfall, layered lush round green trees and pine forest, vibrant saturated colors, crisp outlines, cel shaded, wide panorama, the bottom part shows only distant scenery (no foreground ground or platforms), no characters, no text, no UI",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "bg"
+ },
+ {
+  "name": "bg_city",
+  "prompt": "2D side-scrolling platformer game background, cartoon game art, ruined futuristic city at sunset, orange and pink sky, broken skyscrapers with glowing windows, vines of grey metallic plants crawling over buildings, smoke columns, vibrant saturated colors, crisp outlines, cel shaded, wide panorama, the bottom part shows only distant scenery (no foreground ground or platforms), no characters, no text, no UI",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "bg"
+ },
+ {
+  "name": "bg_cave",
+  "prompt": "2D side-scrolling platformer game background, cartoon game art, huge underground crystal cave, glowing purple and pink crystals, stalactites, dark violet depths, glowing mushrooms, mysterious atmosphere, vibrant saturated colors, crisp outlines, cel shaded, wide panorama, the bottom part shows only distant scenery (no foreground ground or platforms), no characters, no text, no UI",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "bg"
+ },
+ {
+  "name": "bg_base",
+  "prompt": "2D side-scrolling platformer game background, cartoon game art, military base at night, dark blue sky with stars, radar towers with red lights, bunkers, searchlights, fences, hills, vibrant saturated colors, crisp outlines, cel shaded, wide panorama, the bottom part shows only distant scenery (no foreground ground or platforms), no characters, no text, no UI",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "bg"
+ },
+ {
+  "name": "bg_desert",
+  "prompt": "2D side-scrolling platformer game background, cartoon game art, sunny desert with orange sand dunes, red rock mesas, big warm sun, cacti, rusty wrecked vehicles in the distance, blue sky, vibrant saturated colors, crisp outlines, cel shaded, wide panorama, the bottom part shows only distant scenery (no foreground ground or platforms), no characters, no text, no UI",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "bg"
+ },
+ {
+  "name": "bg_snow",
+  "prompt": "2D side-scrolling platformer game background, cartoon game art, snowy mountain peaks, frozen pine forest, light blue sky, snowflakes, icy cliffs, cozy but cold, vibrant saturated colors, crisp outlines, cel shaded, wide panorama, the bottom part shows only distant scenery (no foreground ground or platforms), no characters, no text, no UI",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "bg"
+ },
+ {
+  "name": "bg_factory",
+  "prompt": "2D side-scrolling platformer game background, cartoon game art, giant industrial factory interior, huge gears, pipes, chimneys with steam, molten metal glow, warm red and brown tones, vibrant saturated colors, crisp outlines, cel shaded, wide panorama, the bottom part shows only distant scenery (no foreground ground or platforms), no characters, no text, no UI",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "bg"
+ },
+ {
+  "name": "bg_lab",
+  "prompt": "2D side-scrolling platformer game background, cartoon game art, high-tech biology laboratory interior, glass tanks with glowing green liquid and strange creatures, monitors, teal and mint colors, vibrant saturated colors, crisp outlines, cel shaded, wide panorama, the bottom part shows only distant scenery (no foreground ground or platforms), no characters, no text, no UI",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "bg"
+ },
+ {
+  "name": "bg_space",
+  "prompt": "2D side-scrolling platformer game background, cartoon game art, inside a spaceship with big windows to outer space, purple nebula, ringed planet, stars, metallic girders, vibrant saturated colors, crisp outlines, cel shaded, wide panorama, the bottom part shows only distant scenery (no foreground ground or platforms), no characters, no text, no UI",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "bg"
+ },
+ {
+  "name": "bg_fortress",
+  "prompt": "2D side-scrolling platformer game background, cartoon game art, evil fortress of rust and thorny metal vines, crimson sky, dark spires, lightning, glowing pink cores, vibrant saturated colors, crisp outlines, cel shaded, wide panorama, the bottom part shows only distant scenery (no foreground ground or platforms), no characters, no text, no UI",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "bg"
+ },
+ {
+  "name": "bg_bonus",
+  "prompt": "2D side-scrolling platformer game background, cartoon game art, magical golden treasure vault, piles of gold coins, sparkles, golden pillars, warm light, vibrant saturated colors, crisp outlines, cel shaded, wide panorama, the bottom part shows only distant scenery (no foreground ground or platforms), no characters, no text, no UI",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "bg"
+ },
+ {
+  "name": "ground_jungle",
+  "prompt": "2D platformer terrain game asset, front view, one wide rectangular block of ground that fills the whole image width: bright green grass top layer with tufts hanging over the edge, brown dirt with large rounded cobblestones, bold dark outline, cel shading, vibrant cartoon game art, plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "ground"
+ },
+ {
+  "name": "ground_city",
+  "prompt": "2D platformer terrain game asset, front view, one wide rectangular block of ground that fills the whole image width: cracked grey concrete and asphalt top with rubble, broken bricks and rebar below, bold dark outline, cel shading, vibrant cartoon game art, plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "ground"
+ },
+ {
+  "name": "ground_cave",
+  "prompt": "2D platformer terrain game asset, front view, one wide rectangular block of ground that fills the whole image width: purple crystal-studded rock top, dark violet rock with glowing crystals below, bold dark outline, cel shading, vibrant cartoon game art, plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "ground"
+ },
+ {
+  "name": "ground_base",
+  "prompt": "2D platformer terrain game asset, front view, one wide rectangular block of ground that fills the whole image width: olive military metal plating top with yellow-black hazard stripes, riveted steel panels below, bold dark outline, cel shading, vibrant cartoon game art, plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "ground"
+ },
+ {
+  "name": "ground_desert",
+  "prompt": "2D platformer terrain game asset, front view, one wide rectangular block of ground that fills the whole image width: golden sand top with small pebbles, orange sandstone layers below, bold dark outline, cel shading, vibrant cartoon game art, plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "ground"
+ },
+ {
+  "name": "ground_snow",
+  "prompt": "2D platformer terrain game asset, front view, one wide rectangular block of ground that fills the whole image width: thick white snow top with icicles hanging over the edge, blue-grey frozen rock below, bold dark outline, cel shading, vibrant cartoon game art, plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "ground"
+ },
+ {
+  "name": "ground_factory",
+  "prompt": "2D platformer terrain game asset, front view, one wide rectangular block of ground that fills the whole image width: rusty metal grate top, brown riveted iron plates and pipes below, bold dark outline, cel shading, vibrant cartoon game art, plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "ground"
+ },
+ {
+  "name": "ground_lab",
+  "prompt": "2D platformer terrain game asset, front view, one wide rectangular block of ground that fills the whole image width: clean white tiled floor top, grey-teal tech panels with green lights below, bold dark outline, cel shading, vibrant cartoon game art, plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "ground"
+ },
+ {
+  "name": "ground_space",
+  "prompt": "2D platformer terrain game asset, front view, one wide rectangular block of ground that fills the whole image width: silver spaceship floor top with blue lights, dark metallic hull panels below, bold dark outline, cel shading, vibrant cartoon game art, plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "ground"
+ },
+ {
+  "name": "ground_fortress",
+  "prompt": "2D platformer terrain game asset, front view, one wide rectangular block of ground that fills the whole image width: dark red rusty metal top with thorny vines, crimson stone bricks below, bold dark outline, cel shading, vibrant cartoon game art, plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "ground"
+ },
+ {
+  "name": "ground_bonus",
+  "prompt": "2D platformer terrain game asset, front view, one wide rectangular block of ground that fills the whole image width: shiny gold brick top, golden treasure blocks below, bold dark outline, cel shading, vibrant cartoon game art, plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "ground"
+ },
+ {
+  "name": "en_grunt",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, enemy soldier, side view facing left, full body: a grey-lilac robotic infantry trooper overgrown with rusty metal vines and small pink glowing flowers, round helmet with glowing pink visor, holding a rifle. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_grunt_walk",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, enemy soldier walking mid-stride, side view facing left, full body: a grey-lilac robotic infantry trooper overgrown with rusty metal vines and small pink glowing flowers, round helmet with glowing pink visor, holding a rifle. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_gunner",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, heavy enemy gunner, side view facing left, full body: bulky armored trooper with a gas mask with glowing orange eyes, rusty armor with vines, holding a big machine gun. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_drone",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, small flying enemy drone, side view: round grey-lilac robot ball with a propeller on top, one big glowing pink eye, a few green leaves growing on it. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_mortar",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, enemy mortar cannon turret, side view facing left: squat lilac metal mortar on small wheels, barrel angled up, rusty vines and a pink glowing light. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_bat",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, cave bat enemy flying, front view: cute purple bat with big wings spread, glowing pink eyes, tiny fangs. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_crawler",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, mechanical spider enemy, side view facing left: round purple metal body, six thin legs, glowing pink eyes. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_sniper",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, enemy sniper peeking from a window, half body, side view facing left: grey-lilac robotic trooper with pink visor aiming a long rifle. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_turret",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, enemy gun turret, side view: lilac metal dome base with a rotating cannon, glowing pink core, rivets. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_mine",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, proximity landmine, side view: flat dome metal mine with a blinking red light on top. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_buggy",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, enemy dune buggy vehicle, side view facing left: rusty orange off-road buggy with big wheels, a robotic trooper driver with pink visor and a mounted gun. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_boulder",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, rolling round boulder rock, cartoon, brown with cracks. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_snowball",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, big round snowball, cartoon, white with blue shading. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_mutant",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, mutant slime blob enemy, side view facing left: green translucent jelly blob with two big googly eyes and tiny teeth, bubbles inside. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "en_jetpack",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, flying enemy jetpack trooper, side view facing left: blue armored robotic soldier with a jetpack spitting flames, pink visor, holding a blaster. Cute but menacing chibi proportions. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 768,
+  "h": 768,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "enemy"
+ },
+ {
+  "name": "boss_treant",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, giant evil tree boss, front-side view facing left: huge trunk with an angry face, one enormous glowing pink eye in the middle of the trunk, big round leafy crown with pink flowers, roots like tentacles, rusty metal parts grafted. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_gunship",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, scrap helicopter gunship boss, side view facing left: armored lavender helicopter made of rusty scrap metal, glowing pink cockpit, rotor on top, mounted guns and rocket pods, vines hanging. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_worm_head",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, giant crystal worm boss head, side view facing right: purple segmented worm head with crystal spikes, big mandibles, glowing pink eye. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_worm_seg",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, one round body segment of a giant purple crystal worm, with pink crystal spikes on top. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_sentinel",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, giant fortress wall tower boss, front view: tall lilac armored wall with two gun pods and a glowing pink core in the center, hazard stripes, military. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_scorpion",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, tank scorpion boss, side view facing left: huge orange rusty mechanical scorpion on tank treads, big claws, segmented tail with a glowing pink stinger, cannon on the back. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_titan",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, frost yeti mech boss, side view facing left: giant white furry yeti with ice armor and ice horns, glowing cyan eyes, huge fists. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_hammer_core",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, floating furnace core boss: round mechanical orb ringed with gear teeth, glowing orange molten core in the center, rivets. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_crusher",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, hydraulic crusher piston block, front view: heavy lilac steel block with yellow hazard stripes at the end of a piston. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_chimera",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, lab mutant chimera boss, side view facing left: big green slimy creature with three eyes, tentacles, a broken metal lab collar, pink glowing spots. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_orbital",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, floating space core boss: spherical silver machine with blue rings and a glowing pink energy core in the center. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_orb",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, small glowing blue shield energy orb, round, sci-fi. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_mother1",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, final boss queen on a throne, front view: giant evil rusty machine queen with a crown, pink glowing eyes, sitting on a huge throne of rusted metal and thorny vines, cannons on the sides. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_mother2",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, final boss winged form, front view: evil machine queen flying with big rusty metal wings, pink glowing eyes, jet engines. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "boss_mother3",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, final boss exposed core: huge glowing pink heart-shaped energy core with rusty metal shards orbiting, cracks of light. Epic boss design. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 1024,
+  "h": 1024,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "boss"
+ },
+ {
+  "name": "prop_coin",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: spinning gold coin, front view, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_pod",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: flying weapon capsule drone carrying a power-up, white and red, small wings, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_w_M",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: weapon power-up icon: orange round capsule with letter M, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_w_L",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: weapon power-up icon: cyan round capsule with letter L, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_w_F",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: weapon power-up icon: red-orange round capsule with letter F, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_w_R",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: weapon power-up icon: lime green round capsule with letter R, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_p_speed",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: speed power-up: green winged boot icon, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_p_shield",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: shield power-up: blue glowing bubble shield icon, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_p_life",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: extra life power-up: big red heart icon with a sparkle, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_p_health",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: health kit power-up: white first aid box with red cross, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_crate",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: wooden crate box with metal corners, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_plank",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: floating wooden plank platform, side view, wide, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_mplat",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: floating metal hover platform with yellow light, side view, wide, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_flag_off",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: checkpoint flag on a pole, red flag, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_flag_on",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: checkpoint flag on a pole, green flag with a star, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_portal",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: magic swirling portal, purple and gold, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_spikes",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: row of metal floor spikes, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_laser",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: laser emitter device, metal box with a red lens, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_bush",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: round green bush, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_mushroom",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: red mushroom with white spots, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_fence",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: short wooden fence, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_rock",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: grey rounded rock, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_flower",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: white daisy flower, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_cactus",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: green cactus with a pink flower, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_pine",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: small snowy pine tree, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_crystal",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: cluster of purple crystals, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_rubble",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: pile of concrete rubble, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_barrel",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: rusty metal barrel, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "prop_tank",
+  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single game object: glass lab tank with green liquid, centered. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
+  "w": 512,
+  "h": 512,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "prop"
+ },
+ {
+  "name": "story_city",
+  "prompt": "cartoon 2D video game cutscene illustration, a grey meteorite crashing into a futuristic city at night, dramatic, cel shaded, vibrant colors, bold outlines, no text",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "story"
+ },
+ {
+  "name": "story_bloom",
+  "prompt": "cartoon 2D video game cutscene illustration, grey metallic thorny plants with pink glowing flowers overgrowing machines and robots in a ruined street, cel shaded, vibrant colors, bold outlines, no text",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "story"
+ },
+ {
+  "name": "story_squad",
+  "prompt": "cartoon 2D video game cutscene illustration, four heroes posing together: a blonde girl with a red scarf and blaster, a burly bearded blacksmith with a red bandana and a cannon, a purple hooded ninja with cyan visor, and a cute silver toaster robot, cel shaded, vibrant colors, bold outlines, no text",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "story"
+ },
+ {
+  "name": "story_march",
+  "prompt": "cartoon 2D video game cutscene illustration, the four heroes walking towards a dark rusty fortress on the horizon at sunset, cel shaded, vibrant colors, bold outlines, no text",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "story"
+ },
+ {
+  "name": "story_core",
+  "prompt": "cartoon 2D video game cutscene illustration, a giant pink energy core exploding in a dark fortress, shockwave of light, cel shaded, vibrant colors, bold outlines, no text",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "story"
+ },
+ {
+  "name": "story_dawn",
+  "prompt": "cartoon 2D video game cutscene illustration, sunrise over a recovering green city, flowers growing, hopeful mood, cel shaded, vibrant colors, bold outlines, no text",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "story"
+ },
+ {
+  "name": "story_title",
+  "prompt": "cartoon 2D video game cutscene illustration, epic video game key art: four heroes (blonde girl with red scarf, bearded blacksmith with cannon, purple hooded ninja, silver toaster robot) jumping into action with blasters against an army of rusty vine-covered robots, explosions, vibrant, cel shaded, vibrant colors, bold outlines, no text",
+  "w": 1536,
+  "h": 864,
+  "model": "microsoft/mai-image-2.7-flash",
+  "seed": 7,
+  "group": "story"
+ }
+]

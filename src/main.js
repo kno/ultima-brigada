@@ -5,6 +5,7 @@ import { input, updateInput, setupTouch, consumeKey } from './input.js';
 import { unlock } from './storage.js';
 import { CHARS, STORY_INTRO, STORY_END } from './data.js';
 import { World } from './world.js';
+import { loadArt, loading } from './assets.js';
 import './enemies.js';
 import './bosses.js';
 import { scenes } from './scenes.js';
@@ -132,12 +133,18 @@ const boot = {
   enter() { this.t = 0; },
   update(dt) {
     this.t += dt;
+    if (!loading.ready) return;
     if (input.anyPressed || input.menu.pressed.confirm) { input.anyPressed = false; initAudio(); app.go('title'); }
   },
   draw() {
     rect(0, 0, W, H, '#2b1e40');
     text('ÚLTIMA BRIGADA', W / 2, 74, '#ffe08a', 'c', 3.2);
-    if (Math.floor(this.t * 2) % 2) text('PULSA CUALQUIER TECLA', W / 2, 140, '#fff', 'c', 1.2);
+    if (!loading.ready) {
+      const k = loading.total ? loading.done / loading.total : 0;
+      panel(W / 2 - 80, 140, 160, 10, 'rgba(20,28,56,0.9)', '#f2c14e', 5);
+      panel(W / 2 - 78, 142, Math.max(6, 156 * k), 6, '#ffd84a', null, 3);
+      text('CARGANDO ARTE...', W / 2, 126, '#ffffff', 'c');
+    } else if (Math.floor(this.t * 2) % 2) text('PULSA CUALQUIER TECLA', W / 2, 140, '#fff', 'c', 1.2);
     text('(ACTIVA EL SONIDO)', W / 2, 158, '#b8a8d8', 'c');
   },
 };
@@ -176,8 +183,11 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-function start() {
+async function start() {
   fitCanvas();
+  const artReady = loadArt();
+  const q0 = new URLSearchParams(location.search);
+  if (q0.has('level')) await artReady;
   addEventListener('resize', fitCanvas);
   setupTouch(() => initAudio());
   addEventListener('pointerdown', () => initAudio());

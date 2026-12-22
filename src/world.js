@@ -1,5 +1,5 @@
 // The running level: physics, collisions, spawns, hazards, camera, boss arena, rendering and HUD.
-import { ctx, W as SW, H as SH, S, OUTLINE, rect, text, drawSprite, sprite, shade, panel, heart, dot, rr, ell, circ, cap, poly, ball } from './gfx.js';
+import { ctx, W as SW, H as SH, S, OUTLINE, rect, text, drawSprite, drawArt, ART, flipped, makeCanvas, sprite, shade, panel, heart, dot, rr, ell, circ, cap, poly, ball } from './gfx.js';
 import { sfx, playSong, song } from './audio.js';
 import { buildLevel, tileSet, backgrounds, THEMES, TS, T, isSolid } from './level.js';
 import { Player } from './player.js';
@@ -8,6 +8,28 @@ import { createEnemy, createBoss, Item, Warp, ITEM_NAMES } from './entity.js';
 import { CHARS, WEAPONS, LEVELS, BONUS_LEVEL } from './data.js';
 
 const BASE_GRAV = 900;
+
+// Seamless ground textures cut from the illustrated terrain block (mirrored copies hide seams).
+const groundCache = {};
+const TOP_W = 96, BODY_W = 64; // world units covered by one (unmirrored) texture half
+function groundArt(theme) {
+  if (theme in groundCache) return groundCache[theme];
+  const img = ART['ground_' + theme];
+  if (!img) { groundCache[theme] = null; return null; }
+  const x0 = Math.round(img.width * 0.08), cw = Math.round(img.width * 0.84);
+  const topH = Math.round(img.height * 0.34);
+  const bodyY = Math.round(img.height * 0.4), bodyH = Math.round(img.height * 0.5);
+  const [top, gt] = makeCanvas(cw * 2, topH);
+  gt.drawImage(img, x0, 0, cw, topH, 0, 0, cw, topH);
+  gt.save(); gt.translate(cw * 2, 0); gt.scale(-1, 1); gt.drawImage(img, x0, 0, cw, topH, 0, 0, cw, topH); gt.restore();
+  const [body, gb] = makeCanvas(cw * 2, bodyH * 2);
+  for (const [fx, fy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+    gb.save(); gb.translate(fx < 0 ? cw * 2 : 0, fy < 0 ? bodyH * 2 : 0); gb.scale(fx, fy);
+    gb.drawImage(img, x0, bodyY, cw, bodyH, 0, 0, cw, bodyH); gb.restore();
+  }
+  groundCache[theme] = { top, body, topH: TOP_W * topH / cw, bodyH: BODY_W * bodyH / cw };
+  return groundCache[theme];
+}
 
 const leaf = (g, x, y, a, l, c) => { g.save(); g.translate(x, y); g.rotate(a); ell(g, 0, -l / 2, l * 0.28, l / 2, c); g.restore(); };
 // Ground decoration art: [w, h, draw(g, variant)]
@@ -41,7 +63,7 @@ export class World {
     this.coop = session.coop;
     const di = typeof levelIdx === 'number' ? levelIdx : 4;
     this.diff = 1 + di * 0.09;
-    this.bossHpMul = (1 + di * 0.05) * (this.coop ? 1.5 : 1);
+    this.bossHpMul = 2 * (1 + di * 0.05) * (this.coop ? 1.5 : 1);
     this.t = 0; this.shake = 0;
     this.cam = { x: 0, y: this.ph - SH };
     this.enemies = []; this.pbullets = []; this.ebullets = []; this.items = []; this.particles = [];
@@ -435,8 +457,13 @@ export class World {
     const bg = backgrounds(this.theme);
     const sx = this.shake ? (Math.random() - 0.5) * this.shake : 0, sy = this.shake ? (Math.random() - 0.5) * this.shake : 0;
     const cx = Math.round((this.cam.x + sx) * S) / S, cy = Math.round((this.cam.y + sy) * S) / S;
-    ctx.drawImage(bg.sky, 0, 0, SW, SH);
-    for (const [img, f] of [[bg.far, 0.2], [bg.mid, 0.45]]) {
+    const bgi = ART['bg_' + this.theme];
+    if (bgi) {
+      const bh = SH * 1.12, bw = bh * bgi.width / bgi.height;
+      let ox = -((cx * 0.22) % (bw * 2)); const oy = -Math.min(SH * 0.12, cy * 0.1);
+      for (let k = 0; ox + k * bw < SW; k++) ctx.drawImage(k % 2 ? flipped(bgi) : bgi, ox + k * bw, oy, bw + 0.5, bh);
+    } else ctx.drawImage(bg.sky, 0, 0, SW, SH);
+    for (const [img, f] of (bgi ? [] : [[bg.far, 0.2], [bg.mid, 0.45]])) {
       const ox = -Math.round(((cx * f) % 512) * S) / S;
       const oy = -Math.round(cy * f * 0.5 * S) / S;
       ctx.drawImage(img, ox, oy, 512, SH); ctx.drawImage(img, ox + 512, oy, 512, SH);
@@ -474,10 +501,33 @@ export class World {
     const x0 = Math.max(0, Math.floor(cx / TS)), x1 = Math.min(this.w - 1, Math.floor((cx + SW) / TS));
     const y0 = Math.max(0, Math.floor(cy / TS)), y1 = Math.min(this.h - 1, Math.floor((cy + SH) / TS));
     const af = Math.floor(this.t * 10) % 4;
+    const ga = groundArt(this.theme);
+    if (ga) {
+      const bw = ga.body.width, bh = ga.body.height, bW = BODY_W * 2, bH = ga.bodyH * 2;
+      const tw = ga.top.width, tH = ga.top.height, tW = TOP_W * 2;
+      for (let pass = 0; pass < 2; pass++) for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+        const t = this.tiles[ty * this.w + tx];
+        if (t !== T.SOLID && t !== T.SECRET) continue;
+        const X = tx * TS, Y = ty * TS;
+        const above = this.tileAt(tx, ty - 1);
+        const isTop = !isSolid(above) && above !== T.ACID && ty > 0;
+        if (pass === 0) {
+          const u = ((X % bW) + bW) % bW, v = ((Y % bH) + bH) % bH;
+          ctx.drawImage(ga.body, u / bW * bw, v / bH * bh, Math.min(TS, bW - u) / bW * bw, Math.min(TS, bH - v) / bH * bh, X, Y, Math.min(TS, bW - u) + 0.3, Math.min(TS, bH - v) + 0.3);
+          if (t === T.SECRET) { ctx.strokeStyle = 'rgba(42,33,56,0.5)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(X + 8, Y + 2); ctx.lineTo(X + 6, Y + 8); ctx.lineTo(X + 9, Y + 13); ctx.stroke(); }
+        } else if (isTop) {
+          const u = ((X % tW) + tW) % tW;
+          const wpart = Math.min(TS, tW - u);
+          const h = Math.min(ga.topH, 26);
+          ctx.drawImage(ga.top, u / tW * tw, 0, wpart / tW * tw, tH, X, Y - 3, wpart + 0.3, h);
+        }
+      }
+    }
     ctx.fillStyle = OUTLINE;
     for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
       const t = this.tiles[ty * this.w + tx];
       if (!t) continue;
+      if (ga && (t === T.SOLID || t === T.SECRET)) { this.edgeOutline(tx, ty, t); continue; }
       const X = tx * TS, Y = ty * TS;
       let img;
       switch (t) {
@@ -492,6 +542,9 @@ export class World {
         case T.SECRET: img = ts.secret; break;
         case T.METAL: img = ts.metal; break;
       }
+      if (t === T.PLAT && ART.prop_plank) { ctx.drawImage(ART.prop_plank, X - 1, Y - 2, TS + 2, 9); continue; }
+      if (t === T.BREAK && ART.prop_crate) { ctx.drawImage(ART.prop_crate, X, Y, TS, TS); continue; }
+      if (t === T.SPIKE && ART.prop_spikes) { ctx.drawImage(ART.prop_spikes, X, Y + 6, TS, 10); continue; }
       if (img) ctx.drawImage(img, X, Y, TS, TS);
       if (img === ts.top && this.th.grass) {
         const h0 = (tx * 7919) % 5;
@@ -508,6 +561,14 @@ export class World {
     }
   }
 
+  edgeOutline(tx, ty) {
+    const X = tx * TS, Y = ty * TS;
+    ctx.fillStyle = 'rgba(42,33,56,0.85)';
+    if (!isSolid(this.tileAt(tx - 1, ty)) && tx > 0) ctx.fillRect(X, Y, 1.4, TS);
+    if (!isSolid(this.tileAt(tx + 1, ty)) && tx < this.w - 1) ctx.fillRect(X + TS - 1.4, Y, 1.4, TS);
+    if (!isSolid(this.tileAt(tx, ty + 1)) && ty < this.h - 1) ctx.fillRect(X, Y + TS - 1.4, TS, 1.4);
+  }
+
   drawDeco() {
     for (const d of this.lvl.deco) {
       if (d.x > this.cam.x + SW + 200 || d.x + (d.w || 40) < this.cam.x - 50) continue;
@@ -516,6 +577,9 @@ export class World {
         panel(d.x, d.y, d.w, d.h + 2, '#b0a2c8', null, 5);
         panel(d.x + 2, d.y + 2, d.w - 4, 5, '#c8bcdc', null, 3);
         for (let yy = d.y + 12; yy < d.y + d.h - 8; yy += 16) for (let xx = d.x + 8; xx < d.x + d.w - 10; xx += 20) panel(xx, yy, 11, 10, '#5a4a78', null, 3);
+      } else if (ART['prop_' + d.kind]) {
+        const hs = { bush: 14, mushroom: 12, fence: 12, rock: 10, flower: 10, cactus: 18, pine: 22, crystal: 14, rubble: 10, crate: 12, tuft: 7 };
+        drawArt('prop_' + d.kind, d.x, d.y + 2, (hs[d.kind] || 12) * (0.85 + d.v * 0.3), d.v > 0.5);
       } else if (DECO_ART[d.kind]) {
         const [w, h, fn] = DECO_ART[d.kind];
         const vv = Math.floor(d.v * 3);
@@ -532,6 +596,7 @@ export class World {
     this.lvl.checkpoints.forEach((cp, i) => {
       if (cp.x < this.cam.x - 30 || cp.x > this.cam.x + SW + 30) return;
       const on = i <= this.cpIdx;
+      if (drawArt(on ? 'prop_flag_on' : 'prop_flag_off', cp.x + 4, cp.y + 1, 34)) return;
       rect(cp.x - 0.5, cp.y - 30, 3, 30, OUTLINE); rect(cp.x, cp.y - 30, 2, 30, '#e8e4f0');
       dot(cp.x + 1, cp.y - 31, 2.2, OUTLINE); dot(cp.x + 1, cp.y - 31, 1.5, '#ffe08a');
       const wave = Math.sin(this.t * 6) * 1.2;
@@ -541,6 +606,7 @@ export class World {
   }
 
   drawPlatform(p) {
+    if (ART.prop_mplat) { ctx.drawImage(ART.prop_mplat, p.x - 2, p.y - 3, p.w + 4, 14); return; }
     const ts = tileSet(this.theme);
     for (let x = 0; x < p.w; x += TS) ctx.drawImage(ts.plat, Math.round(p.x * S) / S + x, Math.round(p.y * S) / S, TS, TS);
     dot(p.x + p.w / 2, p.y + 8, 2, OUTLINE); dot(p.x + p.w / 2, p.y + 8, 1.3, '#ffe08a');

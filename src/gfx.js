@@ -1,6 +1,6 @@
 // Rendering core: 2x pixel grid, comic sprite pipeline (crisp edges + pastel + thick outline),
 // rounded text and cartoon drawing primitives. Game logic works in world units (384x216 view).
-export const S = 2; // device pixels per world unit
+export const S = 3; // device pixels per world unit
 export const W = 384, H = 216;
 export const OUTLINE = '#2a2138';
 
@@ -11,13 +11,31 @@ ctx.imageSmoothingEnabled = false;
 
 export function beginFrame() {
   ctx.setTransform(S, 0, 0, S, 0, 0);
-  ctx.imageSmoothingEnabled = false;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
   ctx.globalAlpha = 1;
+}
+
+// ---------- AI illustrated art (see src/assets.js) ----------
+export const ART = {};
+// Draw an art image with its bottom-center at (x, y), scaled to world height h.
+export function drawArt(name, x, y, h, flip = false, flash = false, rot = 0, anchor = 'bottom') {
+  const img = ART[name];
+  if (!img) return false;
+  let im = flash ? flashOf(img) : img;
+  if (flip) im = flipped(im);
+  const w = h * im.width / im.height;
+  ctx.save();
+  ctx.translate(x, anchor === 'center' ? y : y - h / 2);
+  if (rot) ctx.rotate(rot);
+  ctx.drawImage(im, -w / 2, -h / 2, w, h);
+  ctx.restore();
+  return true;
 }
 
 export function fitCanvas() {
   const s = Math.min(window.innerWidth / (W * S), window.innerHeight / (H * S));
-  const scale = s >= 1 ? Math.floor(s * 2) / 2 : s;
+  const scale = s;
   canvas.style.width = Math.floor(W * S * scale) + 'px';
   canvas.style.height = Math.floor(H * S * scale) + 'px';
 }

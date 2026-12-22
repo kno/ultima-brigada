@@ -1,5 +1,5 @@
 // Regular enemies ("Injertos" of the Flora Gris). Each type registers itself in the enemy registry.
-import { ctx, sprite, drawSprite, rect, rr, ell, circ, cap, ball, poly, dot, panel, OUTLINE } from './gfx.js';
+import { ctx, sprite, drawSprite, drawArt, rect, rr, ell, circ, cap, ball, poly, dot, panel, OUTLINE } from './gfx.js';
 import { sfx } from './audio.js';
 import { Enemy, registerEnemy } from './entity.js';
 import { rigSprite } from './rig.js';
@@ -36,6 +36,7 @@ class Grunt extends Enemy {
   }
   onPlat() { return this.groundTile === 2 && this.world.tileAt(Math.floor((this.face > 0 ? this.x + this.w + 2 : this.x - 2) / TS), Math.floor((this.y + this.h + 4) / TS)) === 2; }
   draw() {
+    if (this.drawArt()) return;
     const moving = Math.abs(this.vx) > 1;
     const img = rigSprite('grunt', { pal: GRAFT, style: 'grunt', pose: moving ? 'run' : 'stand', frame: moving ? Math.floor(this.t * 10) % 6 : 0, aim: 0, gun: { body: '#6f688a', tip: PINK } });
     drawSprite(img, this.cx, this.y + this.h + 1, this.face < 0, this.flash > 0);
@@ -61,6 +62,7 @@ class Gunner extends Enemy {
     }
   }
   draw() {
+    if (this.drawArt()) return;
     const pose = this.crouching && this.aim === 0 ? 'crouch' : 'stand';
     const wind = this.state === 'wind' && Math.floor(this.t * 20) % 2;
     const img = rigSprite('gunner' + (wind ? 'w' : ''), { pal: HEAVY, style: 'heavy', pose, frame: 0, aim: pose === 'crouch' ? 0 : this.aim, gun: { body: '#5c5078', tip: wind ? '#ffffff' : '#ffc078' } });
@@ -94,6 +96,7 @@ class Drone extends Enemy {
     }
   }
   draw() {
+    if (this.drawArt()) return;
     const f = Math.floor(this.t * 20) % 2, tell = this.state === 'tell' && f;
     const img = sprite('drone' + f + (tell ? 't' : ''), 20, 15, g => {
       ell(g, 10, 1.8, f ? 9 : 5, 1.3, '#ffffff');
@@ -128,6 +131,7 @@ class Mortar extends Enemy {
     }
   }
   draw() {
+    if (this.drawArt()) return;
     const r = this.recoil > 0 ? 1 : 0;
     const img = sprite('mortar' + r, 20, 17, g => {
       cap(g, 10, 9, 12 + r, 2 + r, 3, '#6f688a'); circ(g, 12.5 + r, 1.8 + r, 2.6, '#4e4668');
@@ -165,6 +169,7 @@ class Bat extends Enemy {
     } else { this.y -= 60 * dt; this.x += this.face * 60 * dt; if (this.y < this.world.cam.y - 20) this.dead = true; }
   }
   draw() {
+    if (this.drawArt()) return;
     const f = this.state === 'hang' ? 2 : Math.floor(this.t * 12) % 2;
     const img = sprite('bat' + f, 18, 12, g => {
       if (f === 2) { ell(g, 9, 6, 4, 5.5, '#8a6aac'); ell(g, 9, 6, 2.6, 4.6, '#a888c8'); circ(g, 7.8, 8, 0.9, PINK); circ(g, 10.2, 8, 0.9, PINK); return; }
@@ -202,6 +207,7 @@ class Crawler extends Enemy {
     if (this.onGround && this.t % 2.5 < dt && p && Math.abs(p.cx - this.cx) < 60) this.vy = -200;
   }
   draw() {
+    if (this.drawArt()) return;
     if (this.state === 'drop') rect(this.cx - 0.3, this.anchorY, 0.8, this.y - this.anchorY, '#f4f0ff');
     const f = Math.floor(this.t * 10) % 2, up = this.state === 'ceiling';
     const img = sprite('crawl' + f + (up ? 'u' : ''), 18, 11, g => {
@@ -230,7 +236,7 @@ class WindowSniper extends Enemy {
     if (this.pop > 0.1) {
       const img = rigSprite('sniper', { pal: GRAFT, style: 'grunt', pose: 'stand', frame: 0, aim: 0, gun: { body: '#5c5078', tip: '#ffe08a' } });
       ctx.save(); ctx.beginPath(); ctx.rect(this.x - 3, this.y - 2, this.w + 6, this.h + 3); ctx.clip();
-      drawSprite(img, this.cx, this.y + 27 - this.pop * 11, this.face < 0, this.flash > 0);
+      if (!drawArt('en_sniper', this.cx, this.y + this.h + 12 - this.pop * 11, 22, this.face > 0, this.flash > 0)) drawSprite(img, this.cx, this.y + 27 - this.pop * 11, this.face < 0, this.flash > 0);
       ctx.restore();
       if (this.state === 'aim') { const p = this.target(); if (p && Math.floor(this.t * 20) % 2) { ctx.strokeStyle = 'rgba(255,122,168,0.6)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(this.cx, this.y + 5); ctx.lineTo(p.cx, p.cy); ctx.stroke(); } }
     }
@@ -262,6 +268,7 @@ class Turret extends Enemy {
     }
   }
   draw() {
+    if (this.drawArt()) return;
     const my = this.ceiling ? this.y + 8 : this.y + 4;
     if (this.ceiling && !this.world.solidAtPx(this.cx, this.y - 2)) { rect(this.cx - 1.5, this.world.cam.y - 10, 3, this.y - this.world.cam.y + 10, OUTLINE); rect(this.cx - 0.8, this.world.cam.y - 10, 1.6, this.y - this.world.cam.y + 10, '#b4b0cc'); }
     ctx.save(); ctx.translate(this.cx, my); ctx.rotate(this.angle);
@@ -291,6 +298,7 @@ class Mine extends Enemy {
   boom() { this.dead = true; this.world.explode(this.cx, this.cy, 26, { hurtPlayers: true }); }
   die() { if (!this.dead) { this.world.addScore(this.score, this.cx, this.y); this.boom(); } }
   draw() {
+    if (this.drawArt()) return;
     const fast = this.fuse >= 0;
     const on = Math.floor(this.t * (fast ? 16 : 2)) % 2;
     ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.ellipse(this.cx, this.y + 4, 6.5, 4.5, 0, Math.PI, 0); ctx.fill();
@@ -316,6 +324,7 @@ class Buggy extends Enemy {
     if (p && this.cool <= 0) { this.cool = 1.6 / this.world.diff; this.shootAt(110, { r: 2, color: PINK }, undefined, undefined, this.cx, this.y); }
   }
   draw() {
+    if (this.drawArt()) return;
     const f = Math.floor(this.t * 14) % 4;
     const img = sprite('buggy' + f, 34, 25, g => {
       rr(g, 2, 12, 30, 8, 4, '#e0a878'); rr(g, 4, 10, 20, 4, 2, '#f0c49a'); rr(g, 3, 12.5, 12, 1.6, 0.8, '#ffe0c0');
@@ -347,6 +356,7 @@ class Roller extends Enemy {
   }
   draw() {
     const snow = this.world.theme === 'snow';
+    if (drawArt(snow ? 'en_snowball' : 'en_boulder', this.cx, this.cy, this.w + 2, false, this.flash > 0, this.rot, 'center')) return;
     const r = this.w / 2;
     dot(this.cx, this.cy, r + 1.2, OUTLINE);
     dot(this.cx, this.cy, r, this.flash > 0 ? '#ffffff' : (snow ? '#f4fbff' : '#d4a884'));
@@ -381,6 +391,7 @@ class Mutant extends Enemy {
     for (let i = 0; i < 8; i++) this.world.particles.push(new Particle(this.cx, this.cy, (Math.random() - 0.5) * 140, -Math.random() * 120, 0.5, '#8ee8a0', 2, 500));
   }
   draw() {
+    if (this.drawArt()) return;
     const sq = this.onGround ? 1 + Math.sin(this.t * 10) * 0.08 : 0.85;
     const key = 'mut' + (this.small ? 's' : 'b') + (sq > 1 ? 1 : 0);
     const W0 = this.w + 2, H0 = this.h + 2;
@@ -410,6 +421,7 @@ class Jetpack extends Enemy {
     if (Math.random() < 0.6) this.world.particles.push(new Particle(this.cx - this.face * 4, this.y + this.h - 4, (Math.random() - 0.5) * 20, 60 + Math.random() * 40, 0.25, Math.random() < 0.5 ? '#ffc98a' : '#fff6c4', 2, 0, 'shrink'));
   }
   draw() {
+    if (this.drawArt()) return;
     const img = rigSprite('jet', { pal: JET, style: 'grunt', pose: 'jump', frame: 0, aim: this.aim, gun: { body: '#5c5078', tip: '#8ff0ff' } });
     const px = this.cx - this.face * 6;
     panel(px - 3, this.y + 5, 6, 11, OUTLINE, null, 2.5); panel(px - 2.2, this.y + 5.8, 4.4, 9.4, '#b4b0cc', null, 2);

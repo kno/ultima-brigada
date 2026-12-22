@@ -1,5 +1,5 @@
 // The ten bosses. Each one has its own telegraphed attack pattern; the final boss has three phases.
-import { ctx, sprite, drawSprite, drawSpriteC, rect, rr, ell, circ, cap, ball, poly, dot, panel, OUTLINE } from './gfx.js';
+import { ctx, sprite, drawSprite, drawSpriteC, drawArt, ART, rect, rr, ell, circ, cap, ball, poly, dot, panel, OUTLINE } from './gfx.js';
 import { sfx } from './audio.js';
 import { Enemy, registerBoss } from './entity.js';
 import { Particle } from './projectiles.js';
@@ -83,6 +83,13 @@ class Treant extends Boss {
     }
   }
   draw() {
+    if (ART.boss_treant) {
+      if (this.eye < 0.6) ctx.filter = 'saturate(0.5) brightness(0.85)';
+      drawArt('boss_treant', this.cx, this.y + this.h + 4, 108, false, this.flash > 0);
+      ctx.filter = 'none';
+      if (this.eye >= 0.6) { const hb = this.hitbox(); dot(hb.x + hb.w / 2, hb.y + hb.h / 2, 9 + Math.sin(this.t * 8) * 2, 'rgba(255,122,200,0.35)'); }
+      return;
+    }
     const f = Math.floor(this.t * 3) % 2;
     const img = sprite('treant' + f, 72, 100, g => {
       cap(g, 10, 96, 22, 88, 3.5, '#a87a58'); cap(g, 62, 97, 50, 88, 3.5, '#a87a58'); cap(g, 30, 98, 34, 90, 3, '#a87a58');
@@ -140,6 +147,7 @@ class Gunship extends Boss {
     if (Math.random() < 0.3) W.particles.push(new Particle(this.x + 4, this.y + 8, -20, -20, 0.6, '#c9c2d8', 3, 0, 'grow'));
   }
   draw() {
+    if (drawArt('boss_gunship', this.cx, this.y + this.h + 10, 46, this.vx > 20, this.flash > 0, Math.max(-0.12, Math.min(0.12, this.vx / 900)))) { if (this.light > 0 && Math.floor(this.t * 16) % 2) dot(this.cx, this.y + this.h + 4, 2.5, '#ff7a9a'); return; }
     const f = Math.floor(this.t * 20) % 2;
     const img = sprite('gunship' + f, 78, 36, g => {
       cap(g, 4, 15, 26, 16, 3, '#a89cc4'); rr(g, 0, 7, 6, 12, 3, '#a89cc4');
@@ -158,7 +166,7 @@ class Gunship extends Boss {
 
 // 3 ─ GUSANO DE CUARZO: burrows, telegraphs with dust, then leaps across in an arc.
 class Worm extends Boss {
-  constructor(w, ax, gy) { super(w, ax, gy, 24, 24, 48, ax + 250); this.gravity = false; this.contact = false; this.segs = []; this.hidden = true; this.invuln = true; }
+  constructor(w, ax, gy) { super(w, ax, gy, 24, 24, 28, ax + 250); this.gravity = false; this.contact = false; this.segs = []; this.hidden = true; this.invuln = true; }
   hit(d) { if (this.hidden) return false; return super.hit(d); }
   next() { this.go('under'); }
   behave(dt) {
@@ -192,6 +200,14 @@ class Worm extends Boss {
     for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i - 2) * 0.35; this.world.fireE(x, this.gy - 8, Math.cos(a) * 120, Math.sin(a) * 160, { grav: 260, kind: 'shard', r: 3, color: '#c4a8ff' }); }
   }
   draw() {
+    if (ART.boss_worm_head) {
+      for (let i = this.segs.length - 1; i >= 4; i -= 5) { const sg = this.segs[i]; if (sg.y > this.gy + 6) continue; drawArt('boss_worm_seg', sg.x, sg.y, 20 - i / 6, false, false, 0, 'center'); }
+      if (this.hidden || this.y > this.gy + 8) return;
+      const ang = this.segs.length > 2 ? Math.atan2(this.segs[0].y - this.segs[2].y, this.segs[0].x - this.segs[2].x) : 0;
+      const flipH = Math.cos(ang) < 0;
+      drawArt('boss_worm_head', this.cx, this.cy, 34, flipH, this.flash > 0, flipH ? ang + Math.PI : ang, 'center');
+      return;
+    }
     for (let i = this.segs.length - 1; i >= 4; i -= 5) {
       const s = this.segs[i]; if (s.y > this.gy + 6) continue;
       const r = 9 - i / 12;
@@ -239,6 +255,17 @@ class Sentinel extends Boss {
     }
   }
   draw() {
+    if (ART.boss_sentinel) {
+      drawArt('boss_sentinel', this.x + 34, this.gy + 2, 156, false, false);
+      const o = this.coreOpen, cx = this.x + 16, cy = this.gy - 71;
+      dot(cx, cy, 11, OUTLINE); dot(cx, cy, 10, '#5a3a68');
+      dot(cx, cy, 7 * Math.max(0.2, o), this.flash > 0 ? '#ffffff' : PINK); dot(cx - 2, cy - 2, 2 * o, '#ffffff');
+      const sh = 10 * (1 - o);
+      if (sh > 0.5) { panel(cx - 11, cy - 11, 22, sh + 1, '#8e86a8', null, 4); panel(cx - 11, cy + 10 - sh, 22, sh + 1, '#8e86a8', null, 4); }
+      if (this.beamWarn) warnLine(this.arenaX, this.beamWarn.y + Math.floor(this.beamWarn.h / 2), this.x - this.arenaX, this.t);
+      if (this.beamOn) beam(this.arenaX, this.beamOn.y, this.x - this.arenaX, this.beamOn.h, '#ff7a9a', this.t);
+      return;
+    }
     const img = sprite('sentinel', 66, 150, g => {
       rr(g, 8, 0, 58, 152, 10, '#9a90bc'); rr(g, 11, 2, 52, 148, 8, '#b4acd4');
       for (let y = 10; y < 150; y += 20) { rr(g, 14, y, 46, 3, 1.5, '#9a90bc'); rr(g, 44, y + 7, 12, 4, 2, '#ffe08a'); }
@@ -282,6 +309,7 @@ class Scorpion extends Boss {
     this.x = Math.max(this.left, Math.min(this.right - this.w, this.x));
   }
   draw() {
+    if (drawArt('boss_scorpion', this.cx, this.y + this.h + 4, 62, this.face > 0, this.flash > 0, Math.abs(this.vx) > 5 ? Math.sin(this.t * 30) * 0.01 : 0)) return;
     const f = Math.floor(this.t * (Math.abs(this.vx) > 5 ? 14 : 3)) % 3;
     const img = sprite('scorp' + f, 82, 42, g => {
       rr(g, 6, 30, 66, 11, 5.5, '#6f688a');
@@ -335,6 +363,12 @@ class Titan extends Boss {
     this.x = Math.max(this.left, Math.min(this.right - this.w, this.x));
   }
   draw() {
+    if (ART.boss_titan) {
+      const crouch = this.state === 'leap' && !this.jumped ? 0.92 : 1;
+      ctx.save(); ctx.translate(this.cx, this.y + this.h + 2); ctx.scale(1 / crouch, crouch);
+      drawArt('boss_titan', 0, 0, 70, this.face > 0, this.flash > 0);
+      ctx.restore(); return;
+    }
     const crouch = (this.state === 'leap' && !this.jumped) ? 4 : 0;
     const f = Math.floor(this.t * 3) % 2, breath = this.state === 'breath' && this.st > 0.4;
     const img = sprite('titan' + crouch + f + (breath ? 'b' : ''), 58, 66, g => {
@@ -383,6 +417,16 @@ class Hammer extends Boss {
     }
   }
   draw() {
+    if (ART.boss_hammer_core) {
+      for (const c of this.crushers) {
+        const top = this.world.th.ceil ? 32 : this.world.cam.y;
+        rect(c.x + c.w / 2 - 4, top, 8, c.y - top, OUTLINE); rect(c.x + c.w / 2 - 3, top, 6, c.y - top, '#c9c2d8');
+        if (ART.boss_crusher) ctx.drawImage(ART.boss_crusher, c.x - 3, c.y - 4, c.w + 6, 28); else panel(c.x, c.y, c.w, 20, '#a89cc4', null, 5);
+        if (c.state === 'warn' || c.state === 'track') { ctx.fillStyle = c.state === 'warn' && Math.floor(this.t * 16) % 2 ? 'rgba(255,122,154,0.8)' : 'rgba(59,43,79,0.35)'; ctx.beginPath(); ctx.ellipse(c.x + c.w / 2, this.gy - 1, c.w / 2, 2.5, 0, 0, 7); ctx.fill(); }
+      }
+      drawArt('boss_hammer_core', this.cx, this.cy, 46, false, this.flash > 0, this.t * 0.6, 'center');
+      return;
+    }
     for (const c of this.crushers) {
       const top = this.world.th.ceil ? 32 : this.world.cam.y;
       rect(c.x + c.w / 2 - 4, top, 8, c.y - top, OUTLINE); rect(c.x + c.w / 2 - 3, top, 6, c.y - top, '#c9c2d8');
@@ -441,6 +485,14 @@ class Chimera extends Boss {
     this.x = Math.max(this.left, Math.min(this.right - this.w, this.x));
   }
   draw() {
+    if (ART.boss_chimera) {
+      for (const q of this.puddles) { panel(q.x - 13, this.gy - 3.5, 26, 4, OUTLINE, null, 2); panel(q.x - 12, this.gy - 3, 24, 3, '#9af0b0', null, 1.5); }
+      if (this.state === 'swipe' && this.st < 0.6) warnLine(this.face < 0 ? this.x - 70 : this.x + this.w, this.y + 21, 70, this.t);
+      if (this.swipe > 0) { const L = 70 * this.swipe; const sx = this.face < 0 ? this.cx - L : this.cx; panel(sx - 1, this.y + 17, L + 2, 8, OUTLINE, null, 4); panel(sx, this.y + 18, L, 6, '#8ee8a0', null, 3); }
+      ctx.globalAlpha = Math.max(0.1, this.alpha);
+      drawArt('boss_chimera', this.cx, this.y + this.h + 4, 54 * (1 + Math.sin(this.t * 5) * 0.02), this.face > 0, this.flash > 0);
+      ctx.globalAlpha = 1; return;
+    }
     for (const q of this.puddles) { panel(q.x - 13, this.gy - 3.5, 26, 4, OUTLINE, null, 2); panel(q.x - 12, this.gy - 3, 24, 3, '#9af0b0', null, 1.5); }
     if (this.state === 'swipe' && this.st < 0.6) warnLine(this.face < 0 ? this.x - 70 : this.x + this.w, this.y + 21, 70, this.t);
     if (this.swipe > 0) { const L = 70 * this.swipe; const sx = this.face < 0 ? this.cx - L : this.cx; panel(sx - 1, this.y + 17, L + 2, 8, OUTLINE, null, 4); panel(sx, this.y + 18, L, 6, '#8ee8a0', null, 3); }
@@ -466,6 +518,7 @@ class Orb extends Enemy {
   constructor(world) { super(world, { x: 0, y: 0 }, 12, 12); this.invuln = true; this.gravity = false; this.persist = true; this.hp = this.maxHp = 1; this.score = 0; }
   behave() {}
   draw() {
+    if (drawArt('boss_orb', this.cx, this.cy, 15, false, false, this.world.t * 3, 'center')) return;
     dot(this.cx, this.cy, 7, OUTLINE); dot(this.cx, this.cy, 6, '#b4c8ff'); dot(this.cx, this.cy, 3.5, '#8ff0ff'); dot(this.cx - 2, this.cy - 2, 1.4, '#ffffff');
   }
 }
@@ -473,7 +526,7 @@ class Orb extends Enemy {
 // 9 ─ NÚCLEO ORBITAL: floating core guarded by rotating orbs; spiral and ring bullet patterns.
 class Orbital extends Boss {
   constructor(w, ax, gy) {
-    super(w, ax, gy, 30, 30, 62, ax + 260); this.gravity = false; this.cy0 = gy - 110; this.spin = 0;
+    super(w, ax, gy, 30, 30, 50, ax + 260); this.gravity = false; this.cy0 = gy - 110; this.spin = 0;
     this.orbs = [0, 1, 2, 3].map(() => new Orb(w)); for (const o of this.orbs) w.enemies.push(o);
   }
   next() { const seq = ['spiral', 'burst', 'aimed', 'spiral', 'burst']; this.go(seq[this.cycle++ % seq.length]); this.k = 0; }
@@ -498,6 +551,7 @@ class Orbital extends Boss {
   }
   die() { super.die(); for (const o of this.orbs) { o.dead = true; this.world.explode(o.cx, o.cy, 10, { small: true, noSound: true }); } }
   draw() {
+    if (drawArt('boss_orbital', this.cx, this.cy, 42, false, this.flash > 0, Math.sin(this.t) * 0.15, 'center')) return;
     const f = Math.floor(this.t * 6) % 2;
     const img = sprite('orbital' + f, 36, 36, g => {
       ball(g, 18, 18, 17, '#c8cce8');
@@ -534,7 +588,7 @@ class Missile extends Enemy {
 // 10 ─ MADRE ÓXIDO: final boss with three phases (throne, flying wings, exposed core).
 class Mother extends Boss {
   constructor(w, ax, gy) {
-    super(w, ax, gy, 70, 92, 68, ax + 384 - 60); this.gravity = false; this.phase = 1; this.phaseName = 'FASE 1: TRONO';
+    super(w, ax, gy, 70, 92, 40, ax + 384 - 60); this.gravity = false; this.phase = 1; this.phaseName = 'FASE 1: TRONO';
     this.trans = 0; this.beamOn = null; this.beamWarn = null; this.contact = true;
   }
   hitbox() {
@@ -612,6 +666,14 @@ class Mother extends Boss {
     }
   }
   draw() {
+    if (ART.boss_mother1) {
+      if (this.beamWarn) warnLine(this.arenaX, this.beamWarn.y + 3, this.x - this.arenaX, this.t);
+      if (this.beamOn) beam(this.arenaX, this.beamOn.y, this.x - this.arenaX, this.beamOn.h, '#ff7a9a', this.t);
+      if (this.phase === 1) drawArt('boss_mother1', this.cx, this.y + this.h + 3, 100, false, this.flash > 0);
+      else if (this.phase === 2) drawArt('boss_mother2', this.cx, this.cy, 60, false, this.flash > 0, Math.sin(this.t * 3) * 0.08, 'center');
+      else drawArt('boss_mother3', this.cx, this.cy, 46 * (1 + Math.sin(this.t * 10) * 0.06), false, this.flash > 0, 0, 'center');
+      return;
+    }
     if (this.beamWarn) warnLine(this.arenaX, this.beamWarn.y + 3, this.x - this.arenaX, this.t);
     if (this.beamOn) beam(this.arenaX, this.beamOn.y, this.x - this.arenaX, this.beamOn.h, '#ff7a9a', this.t);
     const f = Math.floor(this.t * 6) % 2;
