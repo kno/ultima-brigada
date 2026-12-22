@@ -27,7 +27,12 @@ function groundArt(theme) {
     gb.save(); gb.translate(fx < 0 ? cw * 2 : 0, fy < 0 ? bodyH * 2 : 0); gb.scale(fx, fy);
     gb.drawImage(img, x0, bodyY, cw, bodyH, 0, 0, cw, bodyH); gb.restore();
   }
-  groundCache[theme] = { top, body, topH: TOP_W * topH / cw, bodyH: BODY_W * bodyH / cw };
+  // average body color as an opaque underlay so transparent pixels never show the backdrop
+  const [, gp] = makeCanvas(1, 1);
+  gp.drawImage(img, x0, bodyY, cw, bodyH, 0, 0, 1, 1);
+  const [r, g, b] = gp.getImageData(0, 0, 1, 1).data;
+  const base = `rgb(${r * 0.7 | 0},${g * 0.7 | 0},${b * 0.7 | 0})`;
+  groundCache[theme] = { top, body, base, topH: TOP_W * topH / cw, bodyH: BODY_W * bodyH / cw };
   return groundCache[theme];
 }
 
@@ -503,7 +508,10 @@ export class World {
     const af = Math.floor(this.t * 10) % 4;
     const ga = groundArt(this.theme);
     if (ga) {
-      const bw = ga.body.width, bh = ga.body.height, bW = BODY_W * 2, bH = ga.bodyH * 2;
+      if (!ga.pattern) {
+        ga.pattern = ctx.createPattern(ga.body, 'repeat');
+        ga.pattern.setTransform(new DOMMatrix().scale(BODY_W * 2 / ga.body.width, ga.bodyH * 2 / ga.body.height));
+      }
       const tw = ga.top.width, tH = ga.top.height, tW = TOP_W * 2;
       for (let pass = 0; pass < 2; pass++) for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
         const t = this.tiles[ty * this.w + tx];
@@ -512,8 +520,8 @@ export class World {
         const above = this.tileAt(tx, ty - 1);
         const isTop = !isSolid(above) && above !== T.ACID && ty > 0;
         if (pass === 0) {
-          const u = ((X % bW) + bW) % bW, v = ((Y % bH) + bH) % bH;
-          ctx.drawImage(ga.body, u / bW * bw, v / bH * bh, Math.min(TS, bW - u) / bW * bw, Math.min(TS, bH - v) / bH * bh, X, Y, Math.min(TS, bW - u) + 0.3, Math.min(TS, bH - v) + 0.3);
+          ctx.fillStyle = ga.base; ctx.fillRect(X, Y, TS + 0.3, TS + 0.3);
+          ctx.fillStyle = ga.pattern; ctx.fillRect(X, Y, TS + 0.3, TS + 0.3);
           if (t === T.SECRET) { ctx.strokeStyle = 'rgba(42,33,56,0.5)'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(X + 8, Y + 2); ctx.lineTo(X + 6, Y + 8); ctx.lineTo(X + 9, Y + 13); ctx.stroke(); }
         } else if (isTop) {
           const u = ((X % tW) + tW) % tW;
