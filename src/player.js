@@ -10,8 +10,7 @@ import { T } from './level.js';
 const STYLE = { bolt: 'spiky', anvil: 'bandana', shade: 'hood', toasty: 'toaster' };
 // gun tip offsets (feet-relative, facing right) for the illustrated hero frames, by aim
 const ART_MUZZLE = [[17, -21], [15, -33], [6, -41], [14, -10], [4, -2]];
-const RUN_SEQ = ['run1', 'run2', 'run3', 'run2'];
-const AIM_RUN_SEQ = ['1', '2', '3', '2'];
+const STEPS = 4; // frames per walk cycle, cut from one AI sprite sheet so they stay consistent
 const GUN = { N: '#ffe066', M: '#ff7a3d', L: '#57e8ff', F: '#ff4b1f', R: '#b6ff4a' };
 
 export class Player {
@@ -241,14 +240,13 @@ export class Player {
   }
 
   // AI-illustrated hero frames (assets/img/hero_<char>_<frame>.webp)
-  // grounded frame: run cycles exist for forward, straight-up and diagonal-up aims
+  // grounded frame: walk cycles exist for forward and diagonal-up aims
   groundFrame(base) {
     const moving = Math.abs(this.vx) > 10;
-    const step = Math.floor(this.runT / 1.5) % 4;
-    if (this.aim !== 1 && this.aim !== 2) return moving ? RUN_SEQ[step] : 'idle';
-    const still = this.aim === 2 ? 'up' : 'diagup';
-    const run = (this.aim === 2 ? 'uprun' : 'diagrun') + AIM_RUN_SEQ[step];
-    return moving && ART[base + run] ? run : still;
+    const step = (Math.floor(this.runT / 1.5) % STEPS) + 1;
+    if (this.aim === 2) return 'up';
+    const [still, cycle] = this.aim === 1 ? ['diagup', 'diagrun'] : ['idle', 'run'];
+    return moving && ART[`${base}${cycle}${step}`] ? `${cycle}${step}` : still;
   }
 
   drawIllustrated() {
@@ -261,8 +259,9 @@ export class Player {
     else if (this.onGround) f = this.groundFrame(base);
     else f = ({ 1: 'diagup', 2: 'up', 3: 'diagdown', 4: 'diagdown' })[this.aim] || 'jump';
     // the raised gun adds height to these frames; diagonal ones barely clear the head, up clears it a lot
-    if (f.startsWith('up')) h = 42;
-    else if (f.startsWith('diag') && f !== 'diagdown') h = 36;
+    if (f === 'up') h = 42;
+    else if (f === 'diagup') h = 36;
+    else if (f.startsWith('diagrun')) h = 39;
     const bob = f === 'idle' ? Math.sin(this.world.t * 3) * 0.4 : 0;
     const flash = this.state === 'alive' && this.hurtT > 0.15;
     return drawArt(base + f, this.cx - this.face * (f === 'dead' ? 0 : 1), this.y + this.h + 1 + bob, h, this.face < 0, flash);

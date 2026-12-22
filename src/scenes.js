@@ -142,7 +142,7 @@ const select = {
     L.forEach((id, i) => {
       const x = W / 2 + (i - (L.length - 1) / 2) * cw, on = i === this.sel;
       panel(x - cw / 2 + 3, 26, cw - 6, 92, on ? 'rgba(242,193,78,0.28)' : NAVY, on ? GOLD : '#3e4a78', 9);
-      const frames = ['run1', 'run2', 'run3', 'run2'];
+      const frames = ['run1', 'run2', 'run3', 'run4'];
       heroArt(id, x, 106, on ? 74 : 62, on ? frames[Math.floor(this.t * 8) % 4] : 'idle');
       text(CHARS[id].name, x, 108, on ? '#fff' : '#c8d0f0', 'c');
       const picked = this.picks.indexOf(id);

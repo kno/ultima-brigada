@@ -9,33 +9,6 @@
   "group": "hero"
  },
  {
-  "name": "hero_bolt_run1",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: running, right leg forward, left leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_bolt_run2",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: running, passing pose with legs together mid-stride, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_bolt_run3",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: running, left leg forward, right leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
   "name": "hero_bolt_jump",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: jumping in the air, knees tucked, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
   "w": 768,
@@ -101,33 +74,6 @@
  {
   "name": "hero_anvil_idle",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: standing still, ready, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_anvil_run1",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: running, right leg forward, left leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_anvil_run2",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: running, passing pose with legs together mid-stride, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_anvil_run3",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: running, left leg forward, right leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
   "w": 768,
   "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
@@ -207,33 +153,6 @@
   "group": "hero"
  },
  {
-  "name": "hero_shade_run1",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: running, right leg forward, left leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_shade_run2",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: running, passing pose with legs together mid-stride, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_shade_run3",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: running, left leg forward, right leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
   "name": "hero_shade_jump",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: jumping in the air, knees tucked, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
   "w": 768,
@@ -299,33 +218,6 @@
  {
   "name": "hero_toasty_idle",
   "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: standing still, ready, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_toasty_run1",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: running, right leg forward, left leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_toasty_run2",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: running, passing pose with legs together mid-stride, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_toasty_run3",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: running, left leg forward, right leg back, gun pointed forward. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
   "w": 768,
   "h": 768,
   "model": "microsoft/mai-image-2.7-flash",
@@ -1188,219 +1080,91 @@
   "group": "story"
  },
  {
-  "name": "hero_bolt_uprun1",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: running, right leg forward, left leg back, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
+  "name": "sheet_bolt_run",
+  "out": "hero_bolt_run",
+  "frames": 4,
+  "prompt": "2D platformer video game sprite sheet, cartoon game art, bold dark outline, cel shading, vibrant saturated colors. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Run cycle animation, 4 frames: 1) right leg forward contact, 2) legs passing, 3) left leg forward contact, 4) legs passing. In every frame the character holds the gun pointed straight forward. The SAME character drawn 4 times in a single horizontal row, evenly spaced, identical size, identical design, identical upper body and arm pose in every frame; only the legs change. side view facing right, full body. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border, no frame numbers",
   "model": "microsoft/mai-image-2.7-flash",
+  "w": 1536,
+  "h": 768,
   "seed": 7,
-  "group": "hero"
+  "group": "sheet"
  },
  {
-  "name": "hero_bolt_uprun2",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: running, legs passing each other mid-stride, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
+  "name": "sheet_bolt_diagrun",
+  "out": "hero_bolt_diagrun",
+  "frames": 4,
+  "prompt": "2D platformer video game sprite sheet, cartoon game art, bold dark outline, cel shading, vibrant saturated colors. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Walk cycle animation, 4 frames: 1) right leg forward contact, 2) legs passing, 3) left leg forward contact, 4) legs passing. In every frame the character holds the gun aiming diagonally upward at 45 degrees. The SAME character drawn 4 times in a single horizontal row, evenly spaced, identical size, identical design, identical upper body and arm pose in every frame; only the legs change. side view facing right, full body. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border, no frame numbers",
   "model": "microsoft/mai-image-2.7-flash",
+  "w": 1536,
+  "h": 768,
   "seed": 7,
-  "group": "hero"
+  "group": "sheet"
  },
  {
-  "name": "hero_bolt_uprun3",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: running, left leg forward, right leg back, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
+  "name": "sheet_anvil_run",
+  "out": "hero_anvil_run",
+  "frames": 4,
+  "prompt": "2D platformer video game sprite sheet, cartoon game art, bold dark outline, cel shading, vibrant saturated colors. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Run cycle animation, 4 frames: 1) right leg forward contact, 2) legs passing, 3) left leg forward contact, 4) legs passing. In every frame the character holds the gun pointed straight forward. The SAME character drawn 4 times in a single horizontal row, evenly spaced, identical size, identical design, identical upper body and arm pose in every frame; only the legs change. side view facing right, full body. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border, no frame numbers",
   "model": "microsoft/mai-image-2.7-flash",
+  "w": 1536,
+  "h": 768,
   "seed": 7,
-  "group": "hero"
+  "group": "sheet"
  },
  {
-  "name": "hero_bolt_diagrun1",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: running, right leg forward, left leg back, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
+  "name": "sheet_anvil_diagrun",
+  "out": "hero_anvil_diagrun",
+  "frames": 4,
+  "prompt": "2D platformer video game sprite sheet, cartoon game art, bold dark outline, cel shading, vibrant saturated colors. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Walk cycle animation, 4 frames: 1) right leg forward contact, 2) legs passing, 3) left leg forward contact, 4) legs passing. In every frame the character holds the gun aiming diagonally upward at 45 degrees. The SAME character drawn 4 times in a single horizontal row, evenly spaced, identical size, identical design, identical upper body and arm pose in every frame; only the legs change. side view facing right, full body. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border, no frame numbers",
   "model": "microsoft/mai-image-2.7-flash",
+  "w": 1536,
+  "h": 768,
   "seed": 7,
-  "group": "hero"
+  "group": "sheet"
  },
  {
-  "name": "hero_bolt_diagrun2",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: running, legs passing each other mid-stride, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
+  "name": "sheet_shade_run",
+  "out": "hero_shade_run",
+  "frames": 4,
+  "prompt": "2D platformer video game sprite sheet, cartoon game art, bold dark outline, cel shading, vibrant saturated colors. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Run cycle animation, 4 frames: 1) right leg forward contact, 2) legs passing, 3) left leg forward contact, 4) legs passing. In every frame the character holds the gun pointed straight forward. The SAME character drawn 4 times in a single horizontal row, evenly spaced, identical size, identical design, identical upper body and arm pose in every frame; only the legs change. side view facing right, full body. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border, no frame numbers",
   "model": "microsoft/mai-image-2.7-flash",
+  "w": 1536,
+  "h": 768,
   "seed": 7,
-  "group": "hero"
+  "group": "sheet"
  },
  {
-  "name": "hero_bolt_diagrun3",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon heroine girl named Rayo: spiky golden-blonde hair in a short ponytail, orange goggles on her forehead, determined blue eyes, red scarf flowing like a short cape, teal-blue jacket with grey shoulder pads, black fingerless gloves, dark navy cargo pants with a brown belt pouch, grey-and-white boots with cyan accents, holding a compact grey sci-fi blaster with glowing cyan core. Pose: running, left leg forward, right leg back, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
+  "name": "sheet_shade_diagrun",
+  "out": "hero_shade_diagrun",
+  "frames": 4,
+  "prompt": "2D platformer video game sprite sheet, cartoon game art, bold dark outline, cel shading, vibrant saturated colors. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Walk cycle animation, 4 frames: 1) right leg forward contact, 2) legs passing, 3) left leg forward contact, 4) legs passing. In every frame the character holds the gun aiming diagonally upward at 45 degrees. The SAME character drawn 4 times in a single horizontal row, evenly spaced, identical size, identical design, identical upper body and arm pose in every frame; only the legs change. side view facing right, full body. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border, no frame numbers",
   "model": "microsoft/mai-image-2.7-flash",
+  "w": 1536,
+  "h": 768,
   "seed": 7,
-  "group": "hero"
+  "group": "sheet"
  },
  {
-  "name": "hero_anvil_uprun1",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: running, right leg forward, left leg back, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
+  "name": "sheet_toasty_run",
+  "out": "hero_toasty_run",
+  "frames": 4,
+  "prompt": "2D platformer video game sprite sheet, cartoon game art, bold dark outline, cel shading, vibrant saturated colors. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Run cycle animation, 4 frames: 1) right leg forward contact, 2) legs passing, 3) left leg forward contact, 4) legs passing. In every frame the character holds the gun pointed straight forward. The SAME character drawn 4 times in a single horizontal row, evenly spaced, identical size, identical design, identical upper body and arm pose in every frame; only the legs change. side view facing right, full body. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border, no frame numbers",
   "model": "microsoft/mai-image-2.7-flash",
+  "w": 1536,
+  "h": 768,
   "seed": 7,
-  "group": "hero"
+  "group": "sheet"
  },
  {
-  "name": "hero_anvil_uprun2",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: running, legs passing each other mid-stride, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
+  "name": "sheet_toasty_diagrun",
+  "out": "hero_toasty_diagrun",
+  "frames": 4,
+  "prompt": "2D platformer video game sprite sheet, cartoon game art, bold dark outline, cel shading, vibrant saturated colors. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Walk cycle animation, 4 frames: 1) right leg forward contact, 2) legs passing, 3) left leg forward contact, 4) legs passing. In every frame the character holds the gun aiming diagonally upward at 45 degrees. The SAME character drawn 4 times in a single horizontal row, evenly spaced, identical size, identical design, identical upper body and arm pose in every frame; only the legs change. side view facing right, full body. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border, no frame numbers",
   "model": "microsoft/mai-image-2.7-flash",
+  "w": 1536,
+  "h": 768,
   "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_anvil_uprun3",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: running, left leg forward, right leg back, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 23,
-  "group": "hero"
- },
- {
-  "name": "hero_anvil_diagrun1",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: running, right leg forward, left leg back, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_anvil_diagrun2",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: running, legs passing each other mid-stride, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_anvil_diagrun3",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon burly blacksmith soldier named Yunque: big muscular man with a thick brown beard, red bandana on his head, olive-green armored vest with brass rivets, leather apron belt, brown gloves, sturdy brown boots, carrying a huge heavy orange-and-grey cannon gun. Pose: running, left leg forward, right leg back, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_shade_uprun1",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: running, right leg forward, left leg back, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_shade_uprun2",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: running, legs passing each other mid-stride, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_shade_uprun3",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: running, left leg forward, right leg back, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_shade_diagrun1",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: running, right leg forward, left leg back, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_shade_diagrun2",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: running, legs passing each other mid-stride, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_shade_diagrun3",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. chibi cartoon ninja infiltrator named Sombra: slim, dark purple hood with a glowing cyan visor across the eyes, purple scarf flowing behind, dark indigo tight suit with violet armor plates, black boots, holding a sleek compact violet energy blaster. Pose: running, left leg forward, right leg back, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_toasty_uprun1",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: running, right leg forward, left leg back, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_toasty_uprun2",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: running, legs passing each other mid-stride, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_toasty_uprun3",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: running, left leg forward, right leg back, aiming the gun straight up at the sky. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 23,
-  "group": "hero"
- },
- {
-  "name": "hero_toasty_diagrun1",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: running, right leg forward, left leg back, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_toasty_diagrun2",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: running, legs passing each other mid-stride, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
- },
- {
-  "name": "hero_toasty_diagrun3",
-  "prompt": "2D platformer video game sprite, cartoon game art, bold dark outline, cel shading, vibrant saturated colors, single character, full body, side view facing right. cute cartoon military toaster robot hero named Tosti: shiny silver rectangular toaster body with two golden toast slices popping out of the top, green LED smiley face screen on the front, small robotic arms and short legs with red sneakers, holding a little toast-firing cannon. Pose: running, left leg forward, right leg back, aiming the gun diagonally upward at 45 degrees. Same character design in every image. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border",
-  "w": 768,
-  "h": 768,
-  "model": "microsoft/mai-image-2.7-flash",
-  "seed": 7,
-  "group": "hero"
+  "group": "sheet"
  }
 ]
