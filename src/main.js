@@ -1,5 +1,5 @@
 // Entry point: game loop, scene manager, game session (lives, score, progression, achievements).
-import { ctx, W, H, fitCanvas, rect, text } from './gfx.js';
+import { W, H, fitCanvas, beginFrame, rect, text, panel } from './gfx.js';
 import { initAudio, playSong, song, stopMusic, toggleMute, sfx } from './audio.js';
 import { input, updateInput, setupTouch, consumeKey } from './input.js';
 import { unlock } from './storage.js';
@@ -135,10 +135,10 @@ const boot = {
     if (input.anyPressed || input.menu.pressed.confirm) { input.anyPressed = false; initAudio(); app.go('title'); }
   },
   draw() {
-    rect(0, 0, W, H, '#05050c');
-    text('ÚLTIMA BRIGADA', W / 2, 80, '#ffd23f', 'c', 3);
-    if (Math.floor(this.t * 2) % 2) text('PULSA CUALQUIER TECLA', W / 2, 140, '#fff', 'c');
-    text('(ACTIVA EL SONIDO)', W / 2, 156, '#888', 'c');
+    rect(0, 0, W, H, '#2b1e40');
+    text('ÚLTIMA BRIGADA', W / 2, 74, '#ffe08a', 'c', 3.2);
+    if (Math.floor(this.t * 2) % 2) text('PULSA CUALQUIER TECLA', W / 2, 140, '#fff', 'c', 1.2);
+    text('(ACTIVA EL SONIDO)', W / 2, 158, '#b8a8d8', 'c');
   },
 };
 scenes.boot = boot;
@@ -148,10 +148,10 @@ function drawToasts(dt) {
   if (!t) return;
   t.t -= dt;
   const k = Math.min(1, (3.5 - t.t) * 4, t.t * 4);
-  const y = Math.round(-30 + 34 * Math.max(0, k));
-  rect(W / 2 - 110, y, 220, 26, '#000d'); rect(W / 2 - 110, y + 25, 220, 1, '#ffd23f');
-  text('★ LOGRO: ' + t.title, W / 2, y + 4, '#ffd23f', 'c');
-  text(t.desc, W / 2, y + 15, '#ddd', 'c');
+  const y = Math.round(-30 + 64 * Math.max(0, k));
+  panel(W / 2 - 115, y, 230, 27, 'rgba(20,28,56,0.92)', '#f2c14e', 8);
+  text('★ LOGRO: ' + t.title, W / 2, y + 4, '#ffd84a', 'c');
+  text(t.desc, W / 2, y + 15, '#ffffff', 'c');
   if (t.t <= 0) app.toasts.shift();
 }
 
@@ -170,8 +170,7 @@ function frame(now) {
     acc -= STEP; steps++;
   }
   if (steps === 4) acc = 0;
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.globalAlpha = 1;
+  beginFrame();
   app.scene?.draw();
   drawToasts(dt);
   requestAnimationFrame(frame);

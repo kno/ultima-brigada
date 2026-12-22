@@ -1,5 +1,5 @@
 // Player weapons, player bullets, enemy bullets and particles.
-import { ctx, rect } from './gfx.js';
+import { ctx, dot, OUTLINE } from './gfx.js';
 import { sfx } from './audio.js';
 import { isSolid, T, TS } from './level.js';
 
@@ -10,8 +10,13 @@ export class Particle {
   }
   update(dt) { this.x += this.vx * dt; this.y += this.vy * dt; this.vy += this.grav * dt; this.life -= dt; }
   draw() {
-    const s = this.kind === 'grow' ? this.size * (1 + (1 - this.life / this.max) * 2) : this.size * (this.kind === 'shrink' ? this.life / this.max : 1);
-    rect(this.x - s / 2, this.y - s / 2, Math.max(1, s), Math.max(1, s), this.color);
+    const k = this.life / this.max;
+    let s = this.size;
+    if (this.kind === 'grow') s = this.size * (1 + (1 - k) * 1.6);
+    else if (this.kind === 'shrink') s = this.size * k;
+    if (this.kind === 'grow' && k < 0.35) ctx.globalAlpha = Math.max(0, k / 0.35);
+    dot(this.x, this.y, Math.max(0.4, s / 2), this.color);
+    ctx.globalAlpha = 1;
   }
 }
 
@@ -60,35 +65,37 @@ export class PBullet {
     if (this.kind === 'R') this.explode(world);
   }
   draw() {
-    const x = Math.round(this.x), y = Math.round(this.y);
+    const x = this.x, y = this.y;
     switch (this.kind) {
       case 'N':
-        if (this.toast) { rect(x - 3, y - 3, 6, 6, '#e8a85a'); rect(x - 2, y - 2, 4, 4, '#f6d8a0'); break; }
-        rect(x - 2, y - 2, 4, 4, '#fff6b0'); rect(x - 1, y - 1, 2, 2, '#fff'); break;
-      case 'M': rect(x - 2, y - 2, 4, 4, '#ff7a3d'); rect(x - 1, y - 1, 2, 2, '#ffe0b0'); break;
+        if (this.toast) { ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.roundRect(x - 4, y - 4, 8, 8, 3); ctx.fill(); ctx.fillStyle = '#f0b878'; ctx.beginPath(); ctx.roundRect(x - 3, y - 3, 6, 6, 2.5); ctx.fill(); ctx.fillStyle = '#fbe2b8'; ctx.beginPath(); ctx.roundRect(x - 2, y - 2, 4, 4, 1.5); ctx.fill(); break; }
+        dot(x, y, 3, OUTLINE); dot(x, y, 2.3, '#ffe08a'); dot(x - 0.6, y - 0.6, 1, '#ffffff'); break;
+      case 'M': dot(x, y, 2.8, OUTLINE); dot(x, y, 2.1, '#ffab7a'); dot(x - 0.5, y - 0.5, 0.9, '#fff3e0'); break;
       case 'L': {
         const a = Math.atan2(this.vy, this.vx), L = 22;
         ctx.save(); ctx.translate(x, y); ctx.rotate(a);
-        ctx.fillStyle = '#1a8aff'; ctx.fillRect(-L, -2, L, 4);
-        ctx.fillStyle = '#57e8ff'; ctx.fillRect(-L + 2, -1, L - 2, 2);
-        ctx.fillStyle = '#fff'; ctx.fillRect(-6, -1, 6, 2);
+        ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.roundRect(-L - 1, -3, L + 2, 6, 3); ctx.fill();
+        ctx.fillStyle = '#7ad8ff'; ctx.beginPath(); ctx.roundRect(-L, -2, L, 4, 2); ctx.fill();
+        ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(-L + 3, -0.8, L - 4, 1.6, 0.8); ctx.fill();
         ctx.restore(); break;
       }
       case 'F': {
         const k = this.life / 0.34;
-        const c = k > 0.7 ? '#fff3a0' : k > 0.45 ? '#ffb030' : k > 0.2 ? '#ff4b1f' : '#7a2a1a';
-        const s = Math.round(this.r * 2);
-        rect(x - s / 2, y - s / 2, s, s, c); break;
+        let c = '#9a6a7a';
+        if (k > 0.7) c = '#fff6c4'; else if (k > 0.45) c = '#ffc98a'; else if (k > 0.2) c = '#ff8f7a';
+        if (k < 0.25) ctx.globalAlpha = k * 4;
+        dot(x, y, this.r, c); ctx.globalAlpha = 1;
+        break;
       }
       case 'R': {
         const a = Math.atan2(this.vy, this.vx);
         ctx.save(); ctx.translate(x, y); ctx.rotate(a);
-        ctx.fillStyle = '#5a7a2a'; ctx.fillRect(-6, -2, 9, 4);
-        ctx.fillStyle = '#b6ff4a'; ctx.fillRect(3, -1, 3, 2);
-        ctx.fillStyle = '#ff6a2a'; ctx.fillRect(-8, -1, 2, 2);
-        ctx.restore(); break;
+        ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.roundRect(-7, -3, 13, 6, 3); ctx.fill();
+        ctx.fillStyle = '#c8f08a'; ctx.beginPath(); ctx.roundRect(-6, -2, 11, 4, 2); ctx.fill();
+        ctx.fillStyle = '#ff9ab0'; ctx.beginPath(); ctx.arc(4, 0, 1.6, 0, 7); ctx.fill();
+        ctx.restore(); dot(x - Math.cos(a) * 8, y - Math.sin(a) * 8, 1.8, '#ffd08a'); break;
       }
-      default: rect(x - 2, y - 2, 4, 4, '#fff');
+      default: dot(x, y, 2, '#fff');
     }
   }
 }
@@ -141,12 +148,26 @@ export class EBullet {
     else world.spark(this.x, this.y, this.color);
   }
   draw() {
-    const x = Math.round(this.x), y = Math.round(this.y), r = this.r;
-    const flick = Math.floor(this.t * 20) % 2;
-    if (this.kind === 'shard') { rect(x - r, y - 1, r * 2, 2, this.color); rect(x - 1, y - r, 2, r * 2, '#fff'); return; }
-    if (this.kind === 'beam') { rect(x - r, y - 1, r * 2, 3, this.color); rect(x - r + 1, y, r * 2 - 2, 1, '#fff'); return; }
-    rect(x - r, y - r + 1, r * 2, r * 2 - 2, this.color);
-    rect(x - r + 1, y - r, r * 2 - 2, r * 2, this.color);
-    rect(x - r + 1, y - r + 1, Math.max(1, r - 1), Math.max(1, r - 1), flick ? '#fff' : '#ffd0f4');
+    const x = this.x, y = this.y, r = this.r;
+    const flick = Math.floor(this.t * 16) % 2;
+    if (this.kind === 'shard') {
+      const a = Math.atan2(this.vy, this.vx);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+      ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.moveTo(r + 2, 0); ctx.lineTo(0, -r * 0.8 - 1); ctx.lineTo(-r - 1.5, 0); ctx.lineTo(0, r * 0.8 + 1); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = this.color; ctx.beginPath(); ctx.moveTo(r + 0.8, 0); ctx.lineTo(0, -r * 0.8); ctx.lineTo(-r, 0); ctx.lineTo(0, r * 0.8); ctx.closePath(); ctx.fill();
+      ctx.restore(); return;
+    }
+    if (this.kind === 'beam') {
+      const a = Math.atan2(this.vy, this.vx);
+      ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+      ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.roundRect(-r - 1, -2.5, r * 2 + 2, 5, 2.5); ctx.fill();
+      ctx.fillStyle = this.color; ctx.beginPath(); ctx.roundRect(-r, -1.5, r * 2, 3, 1.5); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillRect(-r + 1, -0.5, r * 2 - 2, 1);
+      ctx.restore(); return;
+    }
+    if (this.kind === 'rock') { dot(x, y, r + 1, OUTLINE); dot(x, y, r, this.color); dot(x - r * 0.35, y - r * 0.35, r * 0.35, '#ffffff88'); return; }
+    dot(x, y, r + 1.1, OUTLINE);
+    dot(x, y, r, this.color);
+    dot(x, y, r * 0.55, flick ? '#ffffff' : '#fff0fa');
   }
 }

@@ -31,3 +31,4 @@ Pila: JavaScript ES modules, gráficos y audio 100% procedurales.
 - L4 Delegación rechazada: 'Writer session Git authority changed' (git init en subdirectorio requiere /reload). Se continúa inline.
 - L5 Usuario: "Antes de seguir, por lo que veo en las capturas, no me están gustando los gráficos. Quiero que en vez de Pixel Art sea más orgánico, más tipo cómic, líneas redondeadas, colores pastel, etc."
 - L6 Decisión (ask_user_choice): "Cartoon 16 bits pastel (recomendada)".
+- L7 Usuario: "aunque no cumplamos, vamos a intentar hacer este diseño: [Image#1]" (referencia: cartoon vivo, cielo azul, bosques en capas, castillo y cascada, tierra con adoquines redondeados, hierba con flecos, HUD azul marino con borde dorado, monedas). Se acepta alejarse del pixel art estricto.

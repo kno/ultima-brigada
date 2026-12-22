@@ -226,7 +226,7 @@ export class Player {
       bulk: this.ps.char === 'yunque' ? 1 : 0, gun: { body: '#3a3a44', tip: GUN[this.ps.weapon] },
     });
     const flash = this.state === 'alive' && this.hurtT > 0.15;
-    drawSprite(img, this.cx, this.y + this.h + 1, this.face < 0, flash);
+    drawSprite(img, this.cx, this.y + this.h + 1, this.face < 0, flash, 1.2);
     if (this.shield > 0 && this.state === 'alive') {
       const r = 15 + Math.sin(this.world.t * 10);
       ctx.strokeStyle = this.shield < 2 && Math.floor(this.shield * 8) % 2 ? '#ffffff' : '#7ab8ff';

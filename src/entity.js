@@ -1,5 +1,5 @@
 // Enemy base class + registries, pickups (items), weapon pods and the secret warp.
-import { ctx, sprite, drawSprite, rect, text } from './gfx.js';
+import { ctx, sprite, drawSprite, text, rect, rr, circ, ell, ball, dot, OUTLINE } from './gfx.js';
 import { sfx } from './audio.js';
 import { WEAPONS } from './data.js';
 
@@ -96,19 +96,23 @@ export class Item {
   draw() {
     if (this.life < 3 && Math.floor(this.t * 10) % 2) return;
     const info = ITEM_INFO[this.kind];
-    const bob = Math.round(Math.sin(this.t * 4) * 1.5);
-    const img = sprite('item' + this.kind, 12, 12, g => {
+    const bob = Math.sin(this.t * 4) * 1.5;
+    this.spin = this.kind === 'G' ? Math.floor(this.t * 6) % 6 * 0.5 : 0;
+    const img = sprite('item' + this.kind + (this.kind === 'G' ? Math.floor(this.t * 6) % 6 : ''), 13, 13, g => {
       if (this.kind === 'G') {
-        g.fillStyle = '#b8860b'; g.fillRect(3, 1, 6, 10); g.fillRect(1, 3, 10, 6);
-        g.fillStyle = info.c; g.fillRect(4, 2, 4, 8); g.fillRect(2, 4, 8, 4);
-        g.fillStyle = '#fff'; g.fillRect(4, 3, 2, 2); return;
+        const sq = 0.55 + 0.45 * Math.abs(Math.cos(this.spin || 0));
+        ell(g, 6.5, 6.5, 5.6 * sq, 6.2, '#d89a1a'); ell(g, 6.3, 6.3, 4.8 * sq, 5.4, '#ffd23f'); ell(g, 6.3, 6.3, 3 * sq, 3.8, '#f2b52a');
+        ell(g, 5 , 4.4, 1 * sq, 1.6, '#fff6c0');
+        return;
       }
-      g.fillStyle = '#222'; g.fillRect(0, 0, 12, 12);
-      g.fillStyle = info.c; g.fillRect(1, 1, 10, 10);
-      g.fillStyle = '#ffffff66'; g.fillRect(1, 1, 10, 2);
+      ball(g, 6.5, 6.5, 6.4, info.c);
+      circ(g, 6.5, 7, 4.2, '#ffffffcc');
     });
     drawSprite(img, this.x + 6, this.y + 13 + bob);
-    if (this.kind !== 'G') text(info.l, this.x + 3, this.y + 3 + bob, '#111', 'l', 1, null);
+    if (this.kind !== 'G') {
+      if (this.kind === 'U') { ctx.fillStyle = '#ff6f9a'; ctx.beginPath(); const hx = this.x + 6, hy = this.y + 3.2 + bob; ctx.moveTo(hx, hy + 2); ctx.bezierCurveTo(hx, hy, hx - 3.2, hy, hx - 3.2, hy + 2); ctx.bezierCurveTo(hx - 3.2, hy + 4, hx, hy + 5, hx, hy + 6.5); ctx.bezierCurveTo(hx, hy + 5, hx + 3.2, hy + 4, hx + 3.2, hy + 2); ctx.bezierCurveTo(hx + 3.2, hy, hx, hy, hx, hy + 2); ctx.fill(); }
+      else text(info.l, this.x + 6, this.y + 2.2 + bob, '#3b2b4f', 'c', 1, null);
+    }
   }
 }
 
@@ -136,12 +140,14 @@ export class Pod extends Enemy {
   }
   draw() {
     const f = Math.floor(this.t * 12) % 2;
-    const img = sprite('pod' + f, 22, 12, g => {
-      g.fillStyle = '#c8ccd8'; g.fillRect(5, 2, 12, 8); g.fillStyle = '#8a90a0'; g.fillRect(5, 8, 12, 2);
-      g.fillStyle = '#ff3a3a'; g.fillRect(9, 4, 4, 3);
-      g.fillStyle = '#e0e4ee'; if (f) { g.fillRect(0, 1, 5, 2); g.fillRect(17, 1, 5, 2); } else { g.fillRect(0, 4, 5, 2); g.fillRect(17, 4, 5, 2); }
+    const img = sprite('pod' + f, 24, 14, g => {
+      ell(g, 5, f ? 3 : 6, 5, 2.2, '#ffffff', f ? -0.3 : 0.2); ell(g, 19, f ? 3 : 6, 5, 2.2, '#ffffff', f ? 0.3 : -0.2);
+      ball(g, 12, 8, 7, '#e8e4f4', 5.5);
+      rr(g, 7, 9.5, 10, 2.4, 1.2, '#c8c0dc');
+      circ(g, 12, 7, 2.6, '#ff9ab0'); circ(g, 11.3, 6.3, 0.8, '#ffffff');
     });
-    drawSprite(img, this.cx, this.y + 12, false, this.flash > 0);
+    drawSprite(img, this.cx, this.y + 13, false, this.flash > 0);
+    text(this.item === 'U' ? '♥' : this.item, this.cx, this.y + 14, '#fff', 'c', 0.8);
   }
 }
 
@@ -153,11 +159,10 @@ export class Warp {
     for (const p of this.world.players) if (p.alive && this.world.overlap(p, this)) { this.world.enterWarp(); this.dead = true; sfx('secret'); }
   }
   draw() {
-    for (let i = 0; i < 6; i++) {
-      const a = this.t * 3 + i;
-      ctx.fillStyle = i % 2 ? '#ffd84a' : '#b04cff';
-      ctx.fillRect(Math.round(this.x + 8 + Math.cos(a) * (6 - i * 0.6) - 1), Math.round(this.y + 14 + Math.sin(a) * (12 - i)), 3, 3);
-    }
-    rect(this.x + 6, this.y + 6, 4, 16, '#ffffff88');
+    const cx = this.x + 8, cy = this.y + 14;
+    ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.ellipse(cx, cy, 10, 15, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#c9a8ff'; ctx.beginPath(); ctx.ellipse(cx, cy, 9, 14, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.ellipse(cx, cy, 6 + Math.sin(this.t * 4), 10 + Math.sin(this.t * 4), 0, 0, 7); ctx.fill();
+    for (let i = 0; i < 6; i++) { const a = this.t * 3 + i * 1.05; dot(cx + Math.cos(a) * 7, cy + Math.sin(a) * 11, 1.3, i % 2 ? '#ffffff' : '#ff9ab0'); }
   }
 }

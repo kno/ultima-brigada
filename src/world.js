@@ -1,5 +1,5 @@
 // The running level: physics, collisions, spawns, hazards, camera, boss arena, rendering and HUD.
-import { ctx, W as SW, H as SH, rect, text, drawSprite, sprite, shade } from './gfx.js';
+import { ctx, W as SW, H as SH, S, OUTLINE, rect, text, drawSprite, sprite, shade, panel, heart, dot, rr, ell, circ, cap, poly, ball } from './gfx.js';
 import { sfx, playSong, song } from './audio.js';
 import { buildLevel, tileSet, backgrounds, THEMES, TS, T, isSolid } from './level.js';
 import { Player } from './player.js';
@@ -8,6 +8,25 @@ import { createEnemy, createBoss, Item, Warp, ITEM_NAMES } from './entity.js';
 import { CHARS, WEAPONS, LEVELS, BONUS_LEVEL } from './data.js';
 
 const BASE_GRAV = 900;
+
+const leaf = (g, x, y, a, l, c) => { g.save(); g.translate(x, y); g.rotate(a); ell(g, 0, -l / 2, l * 0.28, l / 2, c); g.restore(); };
+// Ground decoration art: [w, h, draw(g, variant)]
+const DECO_ART = {
+  bush: [22, 12, (g, v) => { const c = v === 2 ? '#3f9a3a' : '#2f8a3a'; for (const [x, y, r] of [[5, 8, 5], [11, 5, 6.5], [17, 8, 5]]) { circ(g, x, y, r, c); circ(g, x - 1.5, y - 1.5, r * 0.6, '#5cc24a'); } }],
+  tuft: [12, 7, g => { for (let i = -2; i <= 2; i++) leaf(g, 6 + i * 1.5, 7, i * 0.35, 6 - Math.abs(i), i % 2 ? '#4fb83e' : '#6fd04a'); }],
+  mushroom: [12, 12, (g, v) => { rr(g, 4.5, 6, 3, 6, 1.5, '#f4ead8'); ell(g, 6, 6, 6, 4.5, v === 1 ? '#e0a020' : '#e8403a'); ell(g, 6, 5, 5, 3.4, v === 1 ? '#f4c040' : '#f45a4a'); circ(g, 3.5, 4, 1.1, '#fff'); circ(g, 7.5, 3, 1, '#fff'); circ(g, 9, 5.5, 0.8, '#fff'); }],
+  flower: [8, 10, (g, v) => { cap(g, 4, 10, 4, 5, 0.5, '#3f9a3a'); leaf(g, 4, 9, 0.8, 3, '#4fb83e'); const c = ['#ffffff', '#ffd84a', '#ff8ab0'][v]; for (let i = 0; i < 5; i++) { const a = i * 1.256; circ(g, 4 + Math.cos(a) * 1.8, 4 + Math.sin(a) * 1.8, 1.4, c); } circ(g, 4, 4, 1.1, '#f2a020'); }],
+  rock: [16, 10, () => {}],
+  fence: [24, 12, g => { for (const x of [3, 12, 21]) { rr(g, x - 1.6, 1, 3.2, 11, 1, '#b07848'); poly(g, [x - 1.6, 1.5, x, -0.5, x + 1.6, 1.5], '#b07848'); } rr(g, 0, 4, 24, 2.2, 1, '#c08854'); rr(g, 0, 8, 24, 2.2, 1, '#c08854'); }],
+  cactus: [12, 16, g => { rr(g, 4, 1, 4, 15, 2, '#5aa84a'); rr(g, 0.5, 5, 3, 6, 1.5, '#5aa84a'); rr(g, 8.5, 3, 3, 6, 1.5, '#5aa84a'); cap(g, 5, 3, 5, 14, 0.4, '#7cc864'); circ(g, 6, 1.5, 1.2, '#ff8ab0'); }],
+  pine: [14, 20, g => { rr(g, 6, 15, 2, 5, 1, '#8a5432'); for (let k = 0; k < 3; k++) { poly(g, [0 + k, 16 - k * 5, 7, 3 - k * 3 + 6, 14 - k, 16 - k * 5], '#3a7a68'); ell(g, 7, 15 - k * 5, 5 - k, 1.2, '#ffffff'); } }],
+  snowbush: [18, 9, g => { for (const [x, y, r] of [[5, 6, 4.5], [10, 4, 5.5], [14, 6, 4]]) { circ(g, x, y, r, '#4a8a78'); ell(g, x, y - r * 0.6, r * 0.8, r * 0.4, '#ffffff'); } }],
+  rubble: [18, 8, g => { rr(g, 0, 3, 8, 5, 1.5, '#8e88a0'); rr(g, 6, 1, 7, 7, 1.5, '#a8a2b8'); rr(g, 12, 4, 6, 4, 1.5, '#7a748c'); cap(g, 3, 2, 9, -1, 0.6, '#b07848'); }],
+  cone: [8, 10, g => { poly(g, [1, 10, 4, 0, 7, 10], '#ff8a3a'); rr(g, 2.2, 4, 3.6, 1.6, 0.8, '#ffffff'); rr(g, 0, 9, 8, 1.5, 0.7, '#ff8a3a'); }],
+  crate: [12, 11, g => { rr(g, 0, 0, 12, 11, 1.5, '#c89a5a'); cap(g, 1.5, 1.5, 10.5, 9.5, 0.7, '#a07440'); rr(g, 1, 1, 10, 1.4, 0.6, '#e8c08a'); }],
+  crystal: [14, 14, g => { for (const [x, h, c] of [[3, 9, '#d0a8ff'], [7, 14, '#a878f0'], [11, 8, '#f0c8ff']]) { poly(g, [x - 2.4, 14, x, 14 - h, x + 2.4, 14], c); poly(g, [x, 14 - h, x + 2.4, 14, x + 0.6, 14], '#ffffff66'); } }],
+};
+DECO_ART.rock[2] = (g, v) => { ball(g, 8, 6, 7.5, v === 1 ? '#a8a4b8' : '#9a9aa6', 5); ell(g, 12, 7.5, 3, 2.4, '#8a8696'); };
 
 export class World {
   constructor(levelIdx, session) {
@@ -171,9 +190,9 @@ export class World {
     const n = o.small ? 10 : 22;
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2, s = Math.random() * radius * 4;
-      this.particles.push(new Particle(x, y, Math.cos(a) * s, Math.sin(a) * s, 0.3 + Math.random() * 0.4, ['#fff3a0', '#ffb030', '#ff4b1f', '#5a5a5a'][i % 4], o.small ? 3 : 4, 0, 'grow'));
+      this.particles.push(new Particle(x, y, Math.cos(a) * s, Math.sin(a) * s, 0.3 + Math.random() * 0.4, ['#fff6c4', '#ffc98a', '#ff9a8a', '#c4b4d8'][i % 4], o.small ? 3 : 4, 0, 'grow'));
     }
-    if (o.ring) for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; this.particles.push(new Particle(x, y, Math.cos(a) * 200, Math.sin(a) * 60, 0.3, '#ffe9a8', 3, 0, 'shrink')); }
+    if (o.ring) for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; this.particles.push(new Particle(x, y, Math.cos(a) * 200, Math.sin(a) * 60, 0.3, '#fff0c8', 3, 0, 'shrink')); }
     if (!o.noSound) sfx(o.small ? 'explode' : (radius > 30 ? 'bigexplode' : 'explode'));
     if (!o.small) this.shakeCam(Math.min(8, radius / 5));
     if (o.fromPlayer && o.dmg) {
@@ -415,13 +434,12 @@ export class World {
   draw() {
     const bg = backgrounds(this.theme);
     const sx = this.shake ? (Math.random() - 0.5) * this.shake : 0, sy = this.shake ? (Math.random() - 0.5) * this.shake : 0;
-    const cx = Math.round(this.cam.x + sx), cy = Math.round(this.cam.y + sy);
-    ctx.drawImage(bg.sky, 0, 0);
+    const cx = Math.round((this.cam.x + sx) * S) / S, cy = Math.round((this.cam.y + sy) * S) / S;
+    ctx.drawImage(bg.sky, 0, 0, SW, SH);
     for (const [img, f] of [[bg.far, 0.2], [bg.mid, 0.45]]) {
-      const ox = -Math.round((cx * f) % 512);
-      const oy = -Math.round(cy * f * 0.5);
-      ctx.drawImage(img, ox, oy); ctx.drawImage(img, ox + 512, oy);
-      if (ox + 1024 < SW) ctx.drawImage(img, ox + 1024, oy);
+      const ox = -Math.round(((cx * f) % 512) * S) / S;
+      const oy = -Math.round(cy * f * 0.5 * S) / S;
+      ctx.drawImage(img, ox, oy, 512, SH); ctx.drawImage(img, ox + 512, oy, 512, SH);
     }
     ctx.save(); ctx.translate(-cx, -cy);
     this.drawDeco();
@@ -434,8 +452,8 @@ export class World {
     for (const e of this.enemies) e.draw();
     for (const p of this.players) p.draw();
     for (const b of this.pbullets) b.draw();
-    for (const m of this.muzzle) { rect(m.x - 3, m.y - 3, 6, 6, '#fff6b0'); rect(m.x - 2, m.y - 2, 4, 4, '#fff'); }
-    for (const b of this.ebullets) { b.draw(); if (b.warn && b.y < cy + 30) rect(b.x - 1, cy + 2, 3, 6, '#ff3a3a'); }
+    for (const m of this.muzzle) { const k = m.t / 0.05; dot(m.x, m.y, 2 + 3 * k, '#fff4c4'); dot(m.x, m.y, 1.5 + 1.5 * k, '#ffffff'); }
+    for (const b of this.ebullets) { b.draw(); if (b.warn && b.y < cy + 30) { dot(b.x, cy + 6, 3, '#ff8aa0'); rect(b.x - 0.5, cy + 3, 1, 3, '#fff'); } }
     for (const pa of this.particles) pa.draw();
     for (const tx of this.texts) text(tx.s, tx.x, tx.y, tx.c, 'c');
     ctx.restore();
@@ -444,11 +462,10 @@ export class World {
   }
 
   drawSnow() {
-    ctx.fillStyle = '#ffffff';
     for (let i = 0; i < 50; i++) {
       const x = ((i * 97 + this.t * (20 + (i % 5) * 8) - this.cam.x * 0.6) % SW + SW) % SW;
       const y = ((i * 53 + this.t * (30 + (i % 7) * 6)) % SH + SH) % SH;
-      ctx.fillRect(Math.round(x + Math.sin(this.t + i) * 4), Math.round(y), i % 3 ? 1 : 2, i % 3 ? 1 : 2);
+      dot(x + Math.sin(this.t + i) * 4, y, i % 3 ? 0.8 : 1.4, '#ffffff');
     }
   }
 
@@ -457,13 +474,14 @@ export class World {
     const x0 = Math.max(0, Math.floor(cx / TS)), x1 = Math.min(this.w - 1, Math.floor((cx + SW) / TS));
     const y0 = Math.max(0, Math.floor(cy / TS)), y1 = Math.min(this.h - 1, Math.floor((cy + SH) / TS));
     const af = Math.floor(this.t * 10) % 4;
+    ctx.fillStyle = OUTLINE;
     for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
       const t = this.tiles[ty * this.w + tx];
       if (!t) continue;
       const X = tx * TS, Y = ty * TS;
       let img;
       switch (t) {
-        case T.SOLID: { const above = this.tileAt(tx, ty - 1); img = (!isSolid(above) && above !== T.ACID) ? ts.top : ts.body[(tx * 7 + ty * 3) % 2]; break; }
+        case T.SOLID: { const above = this.tileAt(tx, ty - 1); img = (!isSolid(above) && above !== T.ACID && ty > 0) ? ts.top : ts.body[(tx * 7 + ty * 3) % 2]; break; }
         case T.PLAT: img = ts.plat; break;
         case T.SPIKE: img = ts.spike; break;
         case T.ICE: img = ts.ice; break;
@@ -474,7 +492,19 @@ export class World {
         case T.SECRET: img = ts.secret; break;
         case T.METAL: img = ts.metal; break;
       }
-      if (img) ctx.drawImage(img, X, Y);
+      if (img) ctx.drawImage(img, X, Y, TS, TS);
+      if (img === ts.top && this.th.grass) {
+        const h0 = (tx * 7919) % 5;
+        ctx.fillStyle = this.th.top;
+        for (let k = 0; k < 3; k++) { const bx = X + 2 + ((h0 + k * 5) % 13); ctx.beginPath(); ctx.moveTo(bx - 1.2, Y + 1); ctx.lineTo(bx + 0.4, Y - 1.5 - ((h0 + k) % 3)); ctx.lineTo(bx + 1.2, Y + 1); ctx.fill(); }
+      }
+      // comic outline on exposed sides of terrain
+      if (t === T.SOLID || t === T.SECRET || t === T.ICE || t === T.CONV_L || t === T.CONV_R) {
+        ctx.fillStyle = OUTLINE;
+        if (!isSolid(this.tileAt(tx - 1, ty)) && tx > 0) ctx.fillRect(X, Y, 1.2, TS);
+        if (!isSolid(this.tileAt(tx + 1, ty)) && tx < this.w - 1) ctx.fillRect(X + TS - 1.2, Y, 1.2, TS);
+        if (!isSolid(this.tileAt(tx, ty + 1)) && ty < this.h - 1) ctx.fillRect(X, Y + TS - 1.2, TS, 1.2);
+      }
     }
   }
 
@@ -482,12 +512,18 @@ export class World {
     for (const d of this.lvl.deco) {
       if (d.x > this.cam.x + SW + 200 || d.x + (d.w || 40) < this.cam.x - 50) continue;
       if (d.kind === 'building') {
-        rect(d.x, d.y, d.w, d.h, '#3a3640'); rect(d.x, d.y, d.w, 3, '#55505e');
-        for (let yy = d.y + 10; yy < d.y + d.h - 8; yy += 16) for (let xx = d.x + 8; xx < d.x + d.w - 10; xx += 20) { rect(xx, yy, 10, 9, '#120e18'); rect(xx, yy, 10, 1, '#55505e'); }
-        rect(d.x + d.w - 12, d.y, 12, 10, '#2a2630');
+        panel(d.x - 1, d.y - 1, d.w + 2, d.h + 4, '#3b2b4f', null, 6);
+        panel(d.x, d.y, d.w, d.h + 2, '#b0a2c8', null, 5);
+        panel(d.x + 2, d.y + 2, d.w - 4, 5, '#c8bcdc', null, 3);
+        for (let yy = d.y + 12; yy < d.y + d.h - 8; yy += 16) for (let xx = d.x + 8; xx < d.x + d.w - 10; xx += 20) panel(xx, yy, 11, 10, '#5a4a78', null, 3);
+      } else if (DECO_ART[d.kind]) {
+        const [w, h, fn] = DECO_ART[d.kind];
+        const vv = Math.floor(d.v * 3);
+        drawSprite(sprite('deco_' + d.kind + vv, w, h, g => fn(g, vv)), d.x, d.y + 3, d.v > 0.5);
       } else if (d.kind === 'sign') {
-        rect(d.x, d.y - 26, 2, 26, '#5a3a1a');
-        rect(d.x - 14, d.y - 30, 30, 12, '#7a5a3a'); text('▶', d.x - 3, d.y - 27, '#ffd23f', 'l', 1, null);
+        rect(d.x, d.y - 24, 2.5, 24, '#8a6a52');
+        panel(d.x - 14, d.y - 32, 31, 13, '#3b2b4f', null, 4); panel(d.x - 13, d.y - 31, 29, 11, '#f0c38e', null, 3);
+        text('▶', d.x + 1.5, d.y - 29.5, '#ff8aa0', 'c', 1, null);
       }
     }
   }
@@ -496,77 +532,80 @@ export class World {
     this.lvl.checkpoints.forEach((cp, i) => {
       if (cp.x < this.cam.x - 30 || cp.x > this.cam.x + SW + 30) return;
       const on = i <= this.cpIdx;
-      rect(cp.x, cp.y - 30, 2, 30, '#c8c8d0');
-      const wave = Math.floor(this.t * 6) % 2;
-      rect(cp.x + 2, cp.y - 30 + wave, 12, 8, on ? '#4aff8a' : '#ff4f4f');
-      rect(cp.x + 2, cp.y - 30 + wave, 12, 2, on ? '#b8ffc8' : '#ffb0b0');
+      rect(cp.x - 0.5, cp.y - 30, 3, 30, OUTLINE); rect(cp.x, cp.y - 30, 2, 30, '#e8e4f0');
+      dot(cp.x + 1, cp.y - 31, 2.2, OUTLINE); dot(cp.x + 1, cp.y - 31, 1.5, '#ffe08a');
+      const wave = Math.sin(this.t * 6) * 1.2;
+      ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.moveTo(cp.x + 2, cp.y - 30); ctx.quadraticCurveTo(cp.x + 9, cp.y - 31 + wave, cp.x + 16, cp.y - 25 + wave); ctx.lineTo(cp.x + 2, cp.y - 20); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = on ? '#9af0b0' : '#ff9aa8'; ctx.beginPath(); ctx.moveTo(cp.x + 2.5, cp.y - 29); ctx.quadraticCurveTo(cp.x + 9, cp.y - 30 + wave, cp.x + 14.5, cp.y - 25 + wave); ctx.lineTo(cp.x + 2.5, cp.y - 21); ctx.closePath(); ctx.fill();
     });
   }
 
   drawPlatform(p) {
     const ts = tileSet(this.theme);
-    for (let x = 0; x < p.w; x += TS) ctx.drawImage(ts.plat, Math.round(p.x + x), Math.round(p.y));
-    rect(p.x + p.w / 2 - 2, p.y + 6, 4, 3, '#ffd23f');
+    for (let x = 0; x < p.w; x += TS) ctx.drawImage(ts.plat, Math.round(p.x * S) / S + x, Math.round(p.y * S) / S, TS, TS);
+    dot(p.x + p.w / 2, p.y + 8, 2, OUTLINE); dot(p.x + p.w / 2, p.y + 8, 1.3, '#ffe08a');
   }
 
   drawHazards() {
     for (const h of this.hazards) {
       if (h.type === 'laser') {
-        rect(h.x - 3, h.top - 6, 9, 8, '#5a5f6a'); rect(h.x - 3, h.bot - 2, 9, 4, '#5a5f6a');
-        if (h.state === 'on') { rect(h.x - 1, h.top, 5, h.bot - h.top, '#ff2a4a'); rect(h.x + 1, h.top, 1, h.bot - h.top, '#fff'); }
-        else if (h.state === 'warn' && Math.floor(this.t * 16) % 2) rect(h.x + 1, h.top, 1, h.bot - h.top, '#ff8a9a');
-        rect(h.x, h.top - 4, 3, 3, h.state === 'off' ? '#3a3' : '#f33');
+        panel(h.x - 4, h.top - 7, 11, 9, '#3b2b4f', null, 3); panel(h.x - 3, h.top - 6, 9, 7, '#b4b0cc', null, 2.5);
+        panel(h.x - 4, h.bot - 3, 11, 5, '#3b2b4f', null, 2);
+        if (h.state === 'on') { rect(h.x - 1.5, h.top, 6, h.bot - h.top, '#ff7a9a'); rect(h.x, h.top, 3, h.bot - h.top, '#ffd6e0'); rect(h.x + 0.8, h.top, 1.4, h.bot - h.top, '#ffffff'); }
+        else if (h.state === 'warn' && Math.floor(this.t * 16) % 2) rect(h.x + 0.8, h.top, 1.4, h.bot - h.top, '#ff9ab0');
+        dot(h.x + 1.5, h.top - 3, 1.8, h.state === 'off' ? '#9af0b0' : '#ff7a9a');
       } else if (h.type === 'crusher') {
         const y = h.y ?? h.top;
-        rect(h.x + h.w / 2 - 3, h.top - 8, 6, y - h.top + 8, '#7a7a86');
-        rect(h.x, y, h.w, 14, '#4a4a56'); rect(h.x, y + 11, h.w, 3, '#2a2a30');
-        for (let i = 0; i < h.w; i += 6) rect(h.x + i, y + 2, 3, 6, '#ffcc33');
-        if (h.warn && Math.floor(this.t * 12) % 2) rect(h.x, h.bot - 2, h.w, 2, '#ff3a3a');
+        rect(h.x + h.w / 2 - 4, h.top - 8, 8, y - h.top + 8, OUTLINE); rect(h.x + h.w / 2 - 3, h.top - 8, 6, y - h.top + 8, '#b4b0cc');
+        panel(h.x - 1, y - 1, h.w + 2, 16, OUTLINE, null, 4); panel(h.x, y, h.w, 14, '#8a84a2', null, 3.5);
+        for (let i = 3; i < h.w - 2; i += 7) panel(h.x + i, y + 3, 4, 7, '#ffe08a', null, 1.5);
+        if (h.warn && Math.floor(this.t * 12) % 2) panel(h.x + 2, h.bot - 3, h.w - 4, 3, '#ff7a9a', null, 1.5);
       } else if (h.type === 'icicle' && h.state !== 'gone') {
         const jx = h.state === 'shake' ? Math.round(Math.sin(this.t * 60)) : 0;
-        const img = sprite('icicle', 8, 14, g => { g.fillStyle = '#bfefff'; for (let i = 0; i < 14; i++) { const w = Math.max(1, Math.round(8 - i * 0.55)); g.fillRect(4 - w / 2, i, w, 1); } g.fillStyle = '#fff'; g.fillRect(3, 0, 1, 8); });
-        drawSprite(img, h.x + jx, (h.cy ?? h.y) + 15);
+        const img = sprite('icicle2', 8, 15, g => { g.fillStyle = '#c8f2ff'; g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(4, 2, 8, 0); g.lineTo(4, 15); g.closePath(); g.fill(); g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(2, 1); g.lineTo(3.5, 1.5); g.lineTo(3.6, 9); g.closePath(); g.fill(); });
+        drawSprite(img, h.x + jx, (h.cy ?? h.y) + 16);
       }
     }
   }
 
   drawHUD() {
-    const S = this.session;
+    const S0 = this.session;
     this.players.forEach((p, i) => {
-      const x = i === 0 ? 4 : SW - 112;
+      const x = i === 0 ? 4 : SW - 118;
       const ps = p.ps, def = CHARS[ps.char];
-      rect(x, 3, 108, 22, '#000a'); rect(x, 3, 108, 1, i === 0 ? '#ffd23f' : '#47f0ff');
-      text((this.coop ? `P${i + 1} ` : '') + def.name, x + 3, 6, i === 0 ? '#ffd23f' : '#47f0ff');
-      text('x' + Math.max(0, ps.lives), x + 80, 6, '#fff');
-      for (let k = 0; k < def.hp; k++) rect(x + 3 + k * 7, 16, 5, 5, k < p.hp ? '#ff4f6d' : '#402030');
+      const col = i === 0 ? '#ffffff' : '#8ff0ff';
+      panel(x, 3, 114, 25, 'rgba(20,28,56,0.88)', '#3e4a78', 7);
+      text((this.coop ? `P${i + 1} ` : '') + def.name, x + 5, 5, col);
+      text('x' + Math.max(0, ps.lives), x + 108, 5, '#fff', 'r');
+      for (let k = 0; k < def.hp; k++) { heart(x + 9 + k * 9, 15.2, 8, OUTLINE); heart(x + 9 + k * 9, 16, 6.6, k < p.hp ? '#ff3b4f' : '#4a4060'); }
       const wp = WEAPONS[ps.weapon];
-      rect(x + 44, 15, 7, 7, wp.color);
-      text(wp.name, x + 54, 16, wp.color);
-      if (p.state === 'out') text('FUERA', x + 54, 6, '#f55');
+      dot(x + 58, 19.5, 4, OUTLINE); dot(x + 58, 19.5, 3.2, '#f2c14e'); dot(x + 58, 19.5, 1.8, '#ffe58a');
+      text(wp.name, x + 64, 16, '#ffd84a');
+      if (p.state === 'out') text('FUERA', x + 64, 5, '#ff8aa0');
+      if (p.shield > 0 && p.shield < 1e8) dot(x + 112, 22, 2.5, '#9ad8ff');
     });
-    const sc = String(S.score).padStart(7, '0');
-    text(sc, SW / 2, 5, '#fff', 'c');
+    panel(SW / 2 - 40, 3, 80, 25, 'rgba(20,28,56,0.88)', '#3e4a78', 7);
+    text(String(S0.score).padStart(7, '0'), SW / 2, 5, '#fff', 'c');
     const lvlName = this.levelIdx === 'bonus' ? 'OCULTO' : 'NIVEL ' + (this.levelIdx + 1);
-    text(lvlName, SW / 2, 15, '#9ff7ff', 'c');
-    if (!this.coop) text(this.meta.name, SW - 4, 6, '#ccc', 'r');
-    if (this.timer !== null) text('TIEMPO ' + Math.ceil(this.timer), SW - 4, 16, this.timer < 10 ? '#f55' : '#ffd84a', 'r');
-    if (this.combo >= 3) text('COMBO x' + this.combo, SW / 2, 26, '#ffb030', 'c');
-    // boss bar
+    text(lvlName, SW / 2, 16, '#9ff0e0', 'c');
+    if (!this.coop) text(this.meta.name, SW - 6, 6, '#ffffff', 'r', 1.15);
+    if (this.timer !== null) text('TIEMPO ' + Math.ceil(this.timer), SW - 6, 17, this.timer < 10 ? '#ff8aa0' : '#ffe08a', 'r');
+    if (this.combo >= 3) text('COMBO x' + this.combo, SW / 2, 31, '#ffb98a', 'c', 1.2);
     if (this.boss && !this.boss.dead) {
-      const b = this.boss, wbar = 220, bx = (SW - wbar) / 2, by = SH - 14;
-      rect(bx - 2, by - 10, wbar + 4, 18, '#000b');
-      text(this.meta.boss + (b.phaseName ? ' · ' + b.phaseName : ''), SW / 2, by - 8, '#ff7a7a', 'c');
-      rect(bx, by + 1, wbar, 5, '#401018');
-      rect(bx, by + 1, Math.max(0, wbar * b.hp / b.maxHp), 5, '#ff3a4a');
-      rect(bx, by + 1, Math.max(0, wbar * b.hp / b.maxHp), 1, '#ffb0b8');
+      const b = this.boss, wbar = 230, bx = (SW - wbar) / 2, by = SH - 15;
+      panel(bx - 6, by - 12, wbar + 12, 23);
+      text(this.meta.boss + (b.phaseName ? ' · ' + b.phaseName : ''), SW / 2, by - 10, '#ffb0c4', 'c');
+      panel(bx, by + 1, wbar, 6, '#5a3048', null, 3);
+      const k = Math.max(0, b.hp / b.maxHp);
+      if (k > 0) { panel(bx, by + 1, Math.max(6, wbar * k), 6, '#ff7a9a', null, 3); panel(bx + 2, by + 1.6, Math.max(2, wbar * k - 4), 1.5, '#ffd0dc', null, 1); }
     }
     if (this.banner) {
       const k = this.banner.t / this.banner.max;
       const a = Math.min(1, (1 - k) * 6, k * 4);
       ctx.globalAlpha = Math.max(0, a);
-      rect(0, 78, SW, 44, '#000c');
-      text(this.banner.title, SW / 2, 86, '#ffd23f', 'c', 2);
-      text(this.banner.sub, SW / 2, 108, '#fff', 'c');
+      panel(40, 74, SW - 80, 50, 'rgba(20,28,56,0.9)', '#f2c14e', 10);
+      text(this.banner.title, SW / 2, 81, '#ffe08a', 'c', 2.2);
+      text(this.banner.sub, SW / 2, 106, '#fff', 'c');
       ctx.globalAlpha = 1;
     }
   }

@@ -1,20 +1,21 @@
 // The ten bosses. Each one has its own telegraphed attack pattern; the final boss has three phases.
-import { ctx, sprite, drawSprite, rect, shade } from './gfx.js';
+import { ctx, sprite, drawSprite, drawSpriteC, rect, rr, ell, circ, cap, ball, poly, dot, panel, OUTLINE } from './gfx.js';
 import { sfx } from './audio.js';
 import { Enemy, registerBoss } from './entity.js';
 import { Particle } from './projectiles.js';
 
-const PINK = '#ff4fd8';
+const PINK = '#ff7ac8';
 
 function hurtRect(world, x, y, w, h, dmg = 1) {
   for (const p of world.players) if (p.alive && p.x < x + w && p.x + p.w > x && p.y < y + h && p.y + p.h > y) p.hurt(dmg);
 }
 function beam(x, y, w, h, color, t) {
-  rect(x, y, w, h, color);
-  rect(x, y + Math.floor(h / 2) - (h > 3 ? 1 : 0), w, h > 3 ? 2 : 1, '#fff');
-  if (Math.floor(t * 30) % 2) rect(x, y - 1, w, 1, color);
+  panel(x, y - 1, w, h + 2, OUTLINE, null, (h + 2) / 2);
+  panel(x, y, w, h, color, null, h / 2);
+  panel(x + 2, y + h / 2 - 1, w - 4, 2, '#ffffff', null, 1);
+  if (Math.floor(t * 30) % 2) panel(x, y - 2, w, 1, '#ffd0dc', null, 0.5);
 }
-function warnLine(x, y, w, t) { if (Math.floor(t * 16) % 2) rect(x, y, w, 1, '#ff3a3a'); }
+function warnLine(x, y, w, t) { if (Math.floor(t * 16) % 2) panel(x, y - 0.5, w, 1.5, '#ff7a9a', null, 0.7); }
 
 class Boss extends Enemy {
   constructor(world, arenaX, gy, w, h, hp, x) {
@@ -84,19 +85,27 @@ class Treant extends Boss {
   draw() {
     const f = Math.floor(this.t * 3) % 2;
     const img = sprite('treant' + f, 72, 100, g => {
-      g.fillStyle = '#4a2f18'; g.fillRect(16, 30, 40, 70); g.fillStyle = '#6b4a2b'; g.fillRect(19, 30, 34, 70);
-      for (let i = 0; i < 6; i++) { g.fillStyle = '#3a2410'; g.fillRect(22 + i * 5, 50 + (i % 3) * 9, 1, 14); }
-      g.fillStyle = '#4a2f18'; g.fillRect(4, 90, 20, 10); g.fillRect(48, 92, 22, 8); g.fillRect(10, 84, 12, 8);
-      g.fillStyle = '#2e7a2a'; g.beginPath(); g.arc(36, 22, 26 + f, 0, 7); g.fill();
-      g.fillStyle = '#56c23a'; g.beginPath(); g.arc(30, 16, 14, 0, 7); g.fill(); g.beginPath(); g.arc(48, 22, 10, 0, 7); g.fill();
-      g.fillStyle = '#7a7e86'; g.fillRect(10, 18, 8, 4); g.fillRect(50, 8, 6, 3); g.fillStyle = PINK; g.fillRect(12, 19, 2, 2); g.fillRect(52, 9, 2, 1);
-      g.fillStyle = '#2a1608'; g.fillRect(26, 70, 20, 8); g.fillStyle = '#e8d8a0'; for (let i = 0; i < 4; i++) g.fillRect(28 + i * 5, 70, 2, 3);
+      cap(g, 10, 96, 22, 88, 3.5, '#a87a58'); cap(g, 62, 97, 50, 88, 3.5, '#a87a58'); cap(g, 30, 98, 34, 90, 3, '#a87a58');
+      rr(g, 17, 30, 38, 68, 10, '#a87a58'); rr(g, 20, 30, 32, 66, 9, '#c4946c');
+      for (let i = 0; i < 4; i++) cap(g, 25 + i * 7, 52 + (i % 2) * 8, 25 + i * 7, 62 + (i % 2) * 8, 0.8, '#a87a58');
+      ball(g, 36, 24, 28 + f, '#86d08a', 24 + f); ball(g, 22, 18, 14, '#9ee09a'); ball(g, 52, 20, 12, '#9ee09a'); ball(g, 38, 8, 11, '#b4eaa8');
+      for (const [x, y] of [[14, 22], [56, 12], [30, 6], [48, 34]]) { circ(g, x, y, 2.6, '#ffb8d0'); circ(g, x, y, 1, '#fff2a0'); }
+      rr(g, 26, 68, 20, 10, 5, '#5a3a48'); for (let i = 0; i < 3; i++) rr(g, 29 + i * 5.5, 68, 3, 3.5, 1.2, '#fff6e0');
+      circ(g, 12, 20, 2.4, '#c9c2d8'); circ(g, 12, 20, 1, PINK);
     });
     drawSprite(img, this.cx, this.y + this.h + 1, false, this.flash > 0);
-    const ex = this.x + 16, ey = this.y + 24;
-    rect(ex, ey, 26, 16, '#1a0e06');
-    const o = Math.round(this.eye * 7);
-    if (o > 0) { rect(ex + 2, ey + 8 - o, 22, o * 2, '#f4f0e0'); const p = this.target(); const lx = p ? Math.max(-5, Math.min(5, (p.cx - this.cx) / 30)) : -4; rect(ex + 10 + lx, ey + 8 - Math.min(o, 4), 6, Math.min(o, 4) * 2, this.flash > 0 ? '#fff' : PINK); }
+    const ex = this.x + 29, ey = this.y + 32;
+    ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.ellipse(ex, ey, 14, 10, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#5a3a48'; ctx.beginPath(); ctx.ellipse(ex, ey, 13, 9, 0, 0, 7); ctx.fill();
+    const o = this.eye;
+    if (o > 0.05) {
+      ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.ellipse(ex, ey, 11, 7.5 * o, 0, 0, 7); ctx.fill();
+      const p = this.target(); const lx = p ? Math.max(-5, Math.min(5, (p.cx - this.cx) / 30)) : -4;
+      ctx.save(); ctx.beginPath(); ctx.ellipse(ex, ey, 11, 7.5 * o, 0, 0, 7); ctx.clip();
+      dot(ex + lx, ey, 5, this.flash > 0 ? '#ffffff' : PINK); dot(ex + lx, ey, 2.4, '#3b2b4f'); dot(ex + lx - 1.5, ey - 1.5, 1, '#ffffff');
+      ctx.restore();
+    }
+    ctx.fillStyle = '#a87a58'; ctx.beginPath(); ctx.ellipse(ex, ey - 8 + o * 2, 14, 4, 0, 0, 7); ctx.fill();
   }
 }
 
@@ -128,21 +137,22 @@ class Gunship extends Boss {
     }
     this.x = Math.max(this.left, Math.min(this.right - this.w, this.x + this.vx * dt));
     this.y = this.gy - 150 + bob + (this.state === 'bomb' ? 20 : 0);
-    if (Math.random() < 0.3) W.particles.push(new Particle(this.x + 4, this.y + 8, -20, -20, 0.6, '#555', 3, 0, 'grow'));
+    if (Math.random() < 0.3) W.particles.push(new Particle(this.x + 4, this.y + 8, -20, -20, 0.6, '#c9c2d8', 3, 0, 'grow'));
   }
   draw() {
     const f = Math.floor(this.t * 20) % 2;
-    const img = sprite('gunship' + f, 76, 34, g => {
-      g.fillStyle = '#5a5f6a'; g.fillRect(0, 12, 26, 5); g.fillRect(0, 6, 4, 10);
-      g.fillStyle = '#7a6a5a'; g.fillRect(20, 8, 46, 20); g.fillStyle = '#9a8a7a'; g.fillRect(22, 8, 42, 3);
-      g.fillStyle = '#2a1a2a'; g.fillRect(52, 12, 14, 9); g.fillStyle = PINK; g.fillRect(55, 14, 9, 4);
-      g.fillStyle = '#3a3e48'; g.fillRect(40, 3, 4, 6); g.fillRect(28, 28, 32, 2); g.fillRect(32, 26, 2, 4); g.fillRect(54, 26, 2, 4);
-      g.fillStyle = '#c8ccd8'; if (f) g.fillRect(14, 1, 58, 2); else g.fillRect(30, 1, 26, 2);
-      g.fillStyle = '#4a8a3a'; g.fillRect(24, 22, 6, 3); g.fillRect(34, 24, 4, 3);
-      g.fillStyle = '#b5643a'; g.fillRect(26, 14, 3, 3); g.fillRect(44, 18, 4, 2);
+    const img = sprite('gunship' + f, 78, 36, g => {
+      cap(g, 4, 15, 26, 16, 3, '#a89cc4'); rr(g, 0, 7, 6, 12, 3, '#a89cc4');
+      ball(g, 44, 19, 24, '#d4b8e8', 11);
+      ell(g, 58, 17, 9, 6.5, '#bfefff'); ell(g, 60, 17, 5, 3.5, '#ffd6ec'); circ(g, 61, 16, 1.6, PINK);
+      cap(g, 42, 4, 42, 8, 1.6, '#8e86a8');
+      ell(g, 42, 3, f ? 30 : 14, 1.8, '#ffffff');
+      cap(g, 28, 32, 60, 32, 1.2, '#8e86a8'); cap(g, 34, 28, 34, 32, 1, '#8e86a8'); cap(g, 54, 28, 54, 32, 1, '#8e86a8');
+      ell(g, 30, 24, 2, 3.4, '#8fd694', -0.6); ell(g, 36, 26, 1.5, 2.6, '#a8e6a0', 0.5);
+      circ(g, 34, 14, 2, '#f0c49a'); circ(g, 48, 24, 1.6, '#f0c49a');
     });
-    drawSprite(img, this.cx + 4, this.y + this.h + 6, this.vx > 20, this.flash > 0);
-    if (this.light > 0 && Math.floor(this.t * 16) % 2) rect(this.cx - 2, this.y + this.h + 2, 4, 3, '#ff3a3a');
+    drawSprite(img, this.cx + 4, this.y + this.h + 7, this.vx > 20, this.flash > 0);
+    if (this.light > 0 && Math.floor(this.t * 16) % 2) dot(this.cx, this.y + this.h + 3, 2.5, '#ff7a9a');
   }
 }
 
@@ -185,19 +195,20 @@ class Worm extends Boss {
     for (let i = this.segs.length - 1; i >= 4; i -= 5) {
       const s = this.segs[i]; if (s.y > this.gy + 6) continue;
       const r = 9 - i / 12;
-      rect(s.x - r - 1, s.y - r - 1, r * 2 + 2, r * 2 + 2, '#0c0a14'); rect(s.x - r, s.y - r, r * 2, r * 2, '#5a3f9a'); rect(s.x - r + 2, s.y - r, r, 2, '#c4a8ff');
-      rect(s.x - 1, s.y - r - 4, 2, 4, '#e0d0ff');
+      dot(s.x, s.y, r + 1.2, OUTLINE); dot(s.x, s.y, r, '#a48ad8'); dot(s.x - r * 0.3, s.y - r * 0.35, r * 0.4, '#d8c8ff');
+      ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.moveTo(s.x - 3, s.y - r + 1); ctx.lineTo(s.x, s.y - r - 6); ctx.lineTo(s.x + 3, s.y - r + 1); ctx.fill();
+      ctx.fillStyle = '#f2c8ff'; ctx.beginPath(); ctx.moveTo(s.x - 2, s.y - r + 1); ctx.lineTo(s.x, s.y - r - 4.5); ctx.lineTo(s.x + 2, s.y - r + 1); ctx.fill();
     }
     if (this.hidden || this.y > this.gy + 8) return;
     const ang = this.segs.length > 2 ? Math.atan2(this.segs[0].y - this.segs[2].y, this.segs[0].x - this.segs[2].x) : 0;
-    const img = sprite('wormhead', 30, 30, g => {
-      g.fillStyle = '#5a3f9a'; g.fillRect(3, 5, 22, 20); g.fillStyle = '#8a6fd1'; g.fillRect(5, 5, 18, 4);
-      g.fillStyle = '#e0d0ff'; g.fillRect(25, 6, 5, 3); g.fillRect(25, 21, 5, 3); g.fillRect(8, 0, 3, 5); g.fillRect(16, 0, 3, 5);
-      g.fillStyle = PINK; g.fillRect(18, 10, 4, 4); g.fillStyle = '#1a1020'; g.fillRect(22, 13, 6, 4);
+    const img = sprite('wormhead', 32, 30, g => {
+      poly(g, [24, 6, 32, 3, 27, 11], '#f2c8ff'); poly(g, [24, 24, 32, 27, 27, 19], '#f2c8ff');
+      ball(g, 14, 15, 13, '#a48ad8', 12);
+      poly(g, [6, 4, 9, -2, 12, 4], '#f2c8ff'); poly(g, [13, 3, 16, -3, 19, 3], '#f2c8ff');
+      circ(g, 19, 11, 3.4, '#ffffff'); circ(g, 20, 11.4, 2, PINK); circ(g, 19.2, 10.4, 0.7, '#ffffff');
+      ell(g, 24, 18, 4, 2.6, '#5a3a68');
     });
-    ctx.save(); ctx.translate(Math.round(this.cx), Math.round(this.cy)); ctx.rotate(ang);
-    ctx.drawImage(this.flash > 0 ? sprite('wormheadF', 30, 30, g => { g.fillStyle = '#fff'; g.fillRect(3, 5, 22, 20); }) : img, -16, -16);
-    ctx.restore();
+    drawSpriteC(img, this.cx, this.cy, false, this.flash > 0, ang);
   }
 }
 
@@ -223,27 +234,25 @@ class Sentinel extends Boss {
       this.beamWarn = this.st < 1 ? { y, h } : null;
       if (this.st > 2.2) this.go('idle');
     } else if (this.state === 'vent') {
-      if (this.st % 0.6 < dt) for (let i = 0; i < 6; i++) W.particles.push(new Particle(this.x + 16, this.gy - 70, -40 - Math.random() * 40, (Math.random() - 0.5) * 30, 0.5, '#ddd', 3, 0, 'grow'));
+      if (this.st % 0.6 < dt) for (let i = 0; i < 6; i++) W.particles.push(new Particle(this.x + 16, this.gy - 70, -40 - Math.random() * 40, (Math.random() - 0.5) * 30, 0.5, '#f4f0ff', 3, 0, 'grow'));
       if (this.st > 2.6) this.go('idle');
     }
   }
   draw() {
-    const img = sprite('sentinel', 64, 150, g => {
-      g.fillStyle = '#3a4334'; g.fillRect(8, 0, 56, 150); g.fillStyle = '#4a5240'; g.fillRect(10, 0, 52, 150);
-      for (let y = 6; y < 150; y += 18) { g.fillStyle = '#2a3024'; g.fillRect(10, y, 52, 2); g.fillStyle = '#ffd23f'; g.fillRect(44, y + 6, 10, 3); }
-      g.fillStyle = '#5a5f6a'; g.fillRect(0, 22, 16, 14); g.fillRect(0, 102, 16, 14);
-      g.fillStyle = '#1a1a20'; g.fillRect(0, 27, 6, 4); g.fillRect(0, 107, 6, 4);
-      g.fillStyle = '#20251a'; g.fillRect(4, 62, 26, 32);
+    const img = sprite('sentinel', 66, 150, g => {
+      rr(g, 8, 0, 58, 152, 10, '#9a90bc'); rr(g, 11, 2, 52, 148, 8, '#b4acd4');
+      for (let y = 10; y < 150; y += 20) { rr(g, 14, y, 46, 3, 1.5, '#9a90bc'); rr(g, 44, y + 7, 12, 4, 2, '#ffe08a'); }
+      for (const py of [29, 109]) { ball(g, 8, py, 9, '#c9c2d8'); rr(g, -2, py - 2.5, 8, 5, 2.5, '#6f688a'); circ(g, 9, py, 2.4, PINK); }
+      rr(g, 3, 60, 30, 36, 8, '#6f688a');
     });
     drawSprite(img, this.x + 32, this.gy + 1, false, false);
-    const o = this.coreOpen;
-    rect(this.x + 6, this.gy - 84, 20, 26, '#1a0a10');
-    const c = this.flash > 0 ? '#fff' : PINK;
-    rect(this.x + 10, this.gy - 79, 12, 16, shade('#ff4fd8', -0.6));
-    if (o > 0.1) rect(this.x + 12, this.gy - 77, 8, 12 * o, c);
-    rect(this.x + 6, this.gy - 84, 20, Math.round(13 * (1 - o)), '#5a5f6a'); rect(this.x + 6, this.gy - 58 - Math.round(13 * (1 - o)), 20, Math.round(13 * (1 - o)), '#5a5f6a');
+    const o = this.coreOpen, cx = this.x + 16, cy = this.gy - 71;
+    dot(cx, cy, 11, OUTLINE); dot(cx, cy, 10, '#5a3a68');
+    dot(cx, cy, 7 * Math.max(0.2, o), this.flash > 0 ? '#ffffff' : PINK); dot(cx - 2, cy - 2, 2 * o, '#ffffff');
+    const sh = 10 * (1 - o);
+    if (sh > 0.5) { panel(cx - 11, cy - 11, 22, sh + 1, '#8e86a8', null, 4); panel(cx - 11, cy + 10 - sh, 22, sh + 1, '#8e86a8', null, 4); }
     if (this.beamWarn) warnLine(this.arenaX, this.beamWarn.y + Math.floor(this.beamWarn.h / 2), this.x - this.arenaX, this.t);
-    if (this.beamOn) beam(this.arenaX, this.beamOn.y, this.x - this.arenaX, this.beamOn.h, '#ff2a4a', this.t);
+    if (this.beamOn) beam(this.arenaX, this.beamOn.y, this.x - this.arenaX, this.beamOn.h, '#ff7a9a', this.t);
   }
 }
 
@@ -273,22 +282,24 @@ class Scorpion extends Boss {
     this.x = Math.max(this.left, Math.min(this.right - this.w, this.x));
   }
   draw() {
-    const f = Math.floor(this.t * (Math.abs(this.vx) > 5 ? 14 : 3)) % 2;
-    const img = sprite('scorp' + f, 80, 40, g => {
-      g.fillStyle = '#2a2a30'; g.fillRect(6, 30, 64, 10); g.fillStyle = '#5a5f6a';
-      for (let i = 0; i < 8; i++) g.fillRect(8 + i * 8 + f * 4, 33, 3, 4);
-      g.fillStyle = '#9a4a2a'; g.fillRect(10, 14, 56, 18); g.fillStyle = '#c86a3a'; g.fillRect(12, 14, 52, 4);
-      g.fillStyle = '#7a3a1a'; g.fillRect(0, 18, 14, 8); g.fillRect(0, 12, 6, 6); g.fillRect(0, 26, 6, 5);
-      g.fillStyle = '#1a1020'; g.fillRect(14, 18, 8, 5); g.fillStyle = PINK; g.fillRect(16, 19, 3, 3);
-      g.fillStyle = '#4a8a3a'; g.fillRect(40, 12, 8, 3); g.fillStyle = '#5a5f6a'; g.fillRect(30, 8, 12, 7); g.fillRect(22, 10, 10, 3);
+    const f = Math.floor(this.t * (Math.abs(this.vx) > 5 ? 14 : 3)) % 3;
+    const img = sprite('scorp' + f, 82, 42, g => {
+      rr(g, 6, 30, 66, 11, 5.5, '#6f688a');
+      for (let i = 0; i < 6; i++) { circ(g, 12 + i * 11 + f * 1.5, 35.5, 3.6, '#a89cc4'); circ(g, 12 + i * 11 + f * 1.5, 35.5, 1.3, '#6f688a'); }
+      ball(g, 38, 22, 28, '#f0a888', 11);
+      rr(g, 14, 13, 46, 4, 2, '#ffc8a8');
+      ell(g, 4, 14, 6, 4, '#e09078', -0.4); ell(g, 4, 26, 6, 4, '#e09078', 0.4); cap(g, 10, 18, 14, 22, 2.5, '#e09078');
+      circ(g, 18, 20, 3, '#ffffff'); circ(g, 17.4, 20.3, 1.8, PINK); circ(g, 25, 19, 2.4, '#ffffff'); circ(g, 24.6, 19.3, 1.4, PINK);
+      rr(g, 32, 6, 14, 8, 4, '#a89cc4'); cap(g, 32, 10, 22, 10, 2, '#8e86a8');
+      ell(g, 50, 12, 2, 3.5, '#8fd694', 0.5);
     });
     drawSprite(img, this.cx, this.y + this.h + 2, this.face > 0, this.flash > 0);
-    // tail: chain of segments from the back
-    const bx = this.cx - this.face * 30, by = this.y + 6;
+    const bx = this.cx - this.face * 30, by = this.y + 8;
     for (let i = 0; i < 6; i++) {
       const k = i / 5, a = -Math.PI / 2 - this.face * (0.3 + k * (0.9 + this.tail * 0.6));
       const x = bx + Math.cos(a) * k * 10 * (1 + this.tail) - this.face * k * 10, y = by - k * 28 - this.tail * 6 * k;
-      rect(x - 4, y - 4, 8, 8, '#0c0a14'); rect(x - 3, y - 3, 6, 6, i === 5 ? PINK : '#b5643a');
+      const r = i === 5 ? 4.5 : 4;
+      dot(x, y, r + 1.1, OUTLINE); dot(x, y, r, i === 5 ? PINK : '#f0a888'); dot(x - 1.2, y - 1.2, r * 0.35, '#ffe0d0');
     }
   }
 }
@@ -326,17 +337,18 @@ class Titan extends Boss {
   draw() {
     const crouch = (this.state === 'leap' && !this.jumped) ? 4 : 0;
     const f = Math.floor(this.t * 3) % 2, breath = this.state === 'breath' && this.st > 0.4;
-    const img = sprite('titan' + crouch + f + (breath ? 'b' : ''), 56, 64, g => {
+    const img = sprite('titan' + crouch + f + (breath ? 'b' : ''), 58, 66, g => {
       const y0 = crouch;
-      g.fillStyle = '#5f7f9f'; g.fillRect(8, 52, 12, 12); g.fillRect(34, 52, 12, 12);
-      g.fillStyle = '#e8f4ff'; g.fillRect(4, 16 + y0, 46, 38); g.fillStyle = '#bfd8ee'; g.fillRect(6, 40 + y0, 42, 12);
-      g.fillStyle = '#7f97b0'; g.fillRect(18, 22 + y0, 20, 18);
-      g.fillStyle = '#e8f4ff'; g.fillRect(12, 0 + y0, 30, 20); g.fillStyle = '#1a2a3a'; g.fillRect(30, 6 + y0, 12, 8);
-      g.fillStyle = '#47f0ff'; g.fillRect(34, 8 + y0, 3, 3); g.fillRect(39, 8 + y0, 2, 3);
-      if (breath) { g.fillStyle = '#bfefff'; g.fillRect(40, 12 + y0, 6, 3); }
-      g.fillStyle = '#e8f4ff'; g.fillRect(0, 22 + y0 + f, 8, 24); g.fillRect(48, 22 + y0 - f, 8, 24);
-      g.fillStyle = '#9fe4ff'; g.fillRect(14, -0 + y0, 4, 4); g.fillRect(24, -2 + y0 + 2, 3, 3);
-      g.fillStyle = PINK; g.fillRect(22, 28 + y0, 4, 4);
+      ell(g, 14, 60, 8, 6, '#a6c4e2'); ell(g, 42, 60, 8, 6, '#a6c4e2');
+      ball(g, 28, 36 + y0, 24, '#f4fbff', 20);
+      ell(g, 28, 40 + y0, 12, 10, '#d8eaf8');
+      ell(g, 4, 34 + y0 + f, 6, 13, '#e8f4ff', 0.2); ell(g, 52, 34 + y0 - f, 6, 13, '#e8f4ff', -0.2);
+      ball(g, 30, 12 + y0, 14, '#f4fbff', 12);
+      rr(g, 26, 8 + y0, 18, 11, 5, '#5a6a94');
+      circ(g, 33, 13 + y0, 2.4, '#8ff0ff'); circ(g, 40, 13 + y0, 2, '#8ff0ff');
+      if (breath) ell(g, 44, 18 + y0, 4, 2.4, '#e8fbff');
+      poly(g, [18, 4 + y0, 14, -4 + y0, 22, 2 + y0], '#bfefff'); poly(g, [40, 2 + y0, 46, -5 + y0, 44, 5 + y0], '#bfefff');
+      circ(g, 22, 34 + y0, 2.4, PINK);
     });
     drawSprite(img, this.cx, this.y + this.h + 1, this.face < 0, this.flash > 0);
   }
@@ -373,20 +385,20 @@ class Hammer extends Boss {
   draw() {
     for (const c of this.crushers) {
       const top = this.world.th.ceil ? 32 : this.world.cam.y;
-      rect(c.x + c.w / 2 - 4, top, 8, c.y - top, '#7a7a86');
-      rect(c.x, c.y, c.w, 20, '#4a4a56'); rect(c.x, c.y + 16, c.w, 4, '#2a2a30');
-      for (let i = 2; i < c.w; i += 8) rect(c.x + i, c.y + 4, 4, 8, '#ffcc33');
+      rect(c.x + c.w / 2 - 4, top, 8, c.y - top, OUTLINE); rect(c.x + c.w / 2 - 3, top, 6, c.y - top, '#c9c2d8');
+      panel(c.x - 1, c.y - 1, c.w + 2, 22, OUTLINE, null, 6); panel(c.x, c.y, c.w, 20, '#a89cc4', null, 5);
+      for (let i = 3; i < c.w - 3; i += 8) panel(c.x + i, c.y + 5, 4.5, 9, '#ffe08a', null, 2);
       const shadowA = c.state === 'warn' || c.state === 'track';
-      if (shadowA) rect(c.x + 4, this.gy - 2, c.w - 8, 2, c.state === 'warn' && Math.floor(this.t * 16) % 2 ? '#ff3a3a' : '#00000088');
+      if (shadowA) { ctx.fillStyle = c.state === 'warn' && Math.floor(this.t * 16) % 2 ? 'rgba(255,122,154,0.8)' : 'rgba(59,43,79,0.35)'; ctx.beginPath(); ctx.ellipse(c.x + c.w / 2, this.gy - 1, c.w / 2, 2.5, 0, 0, 7); ctx.fill(); }
     }
     const f = Math.floor(this.t * 8) % 4;
-    const img = sprite('hammer' + f, 40, 40, g => {
-      g.fillStyle = '#5a4a40'; g.beginPath(); g.arc(20, 20, 18, 0, 7); g.fill();
-      g.fillStyle = '#9a8a7a'; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + f * 0.2; g.fillRect(20 + Math.cos(a) * 17 - 3, 20 + Math.sin(a) * 17 - 3, 6, 6); }
-      g.fillStyle = '#2a1a14'; g.beginPath(); g.arc(20, 20, 11, 0, 7); g.fill();
-      g.fillStyle = '#ff7a3d'; g.beginPath(); g.arc(20, 20, 6 + (f % 2), 0, 7); g.fill(); g.fillStyle = '#fff3a0'; g.fillRect(18, 18, 3, 3);
+    const img = sprite('hammer' + f, 42, 42, g => {
+      for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283 + f * 0.2; circ(g, 21 + Math.cos(a) * 17, 21 + Math.sin(a) * 17, 4, '#c9b4a8'); }
+      ball(g, 21, 21, 17, '#e0c8b8');
+      circ(g, 21, 21, 10, '#7a5a68');
+      circ(g, 21, 21, 6 + (f % 2), '#ffb98a'); circ(g, 21, 21, 3, '#fff2c4'); circ(g, 19, 19, 1.2, '#ffffff');
     });
-    drawSprite(img, this.cx, this.y + this.h + 3, false, this.flash > 0);
+    drawSprite(img, this.cx, this.y + this.h + 4, false, this.flash > 0);
   }
 }
 
@@ -429,20 +441,22 @@ class Chimera extends Boss {
     this.x = Math.max(this.left, Math.min(this.right - this.w, this.x));
   }
   draw() {
-    for (const q of this.puddles) { rect(q.x - 12, this.gy - 3, 24, 3, '#3aff6a'); rect(q.x - 10, this.gy - 4, 20, 1, '#a8ffb0'); }
-    if (this.state === 'swipe' && this.st < 0.6 && Math.floor(this.t * 16) % 2) warnLine(this.face < 0 ? this.x - 70 : this.x + this.w, this.y + 21, 70, this.t);
-    if (this.swipe > 0) { const L = 70 * this.swipe; const sx = this.face < 0 ? this.cx - L : this.cx; rect(sx, this.y + 18, L, 6, '#2aa84a'); rect(sx, this.y + 18, L, 2, '#6aff8a'); }
+    for (const q of this.puddles) { panel(q.x - 13, this.gy - 3.5, 26, 4, OUTLINE, null, 2); panel(q.x - 12, this.gy - 3, 24, 3, '#9af0b0', null, 1.5); }
+    if (this.state === 'swipe' && this.st < 0.6) warnLine(this.face < 0 ? this.x - 70 : this.x + this.w, this.y + 21, 70, this.t);
+    if (this.swipe > 0) { const L = 70 * this.swipe; const sx = this.face < 0 ? this.cx - L : this.cx; panel(sx - 1, this.y + 17, L + 2, 8, OUTLINE, null, 4); panel(sx, this.y + 18, L, 6, '#8ee8a0', null, 3); }
     ctx.globalAlpha = Math.max(0.1, this.alpha);
     const f = Math.floor(this.t * 5) % 2;
-    const img = sprite('chim' + f, 48, 44, g => {
-      g.fillStyle = '#2aa84a'; g.beginPath(); g.arc(24, 26, 18 + f, 0, 7); g.fill();
-      g.fillStyle = '#6aff8a'; g.beginPath(); g.arc(18, 18, 7, 0, 7); g.fill();
-      g.fillStyle = '#c8d8d8'; g.fillRect(6, 34, 36, 8); g.fillStyle = '#6a7a80'; g.fillRect(6, 40, 36, 2);
-      g.fillStyle = '#fff'; g.fillRect(28, 16, 8, 8); g.fillRect(36, 22, 6, 6); g.fillStyle = '#1a1020'; g.fillRect(31, 19, 4, 4); g.fillRect(38, 24, 3, 3);
-      g.fillStyle = PINK; g.fillRect(10, 26, 4, 4); g.fillRect(20, 30, 3, 3);
-      g.fillStyle = '#1a6a2a'; g.fillRect(2, 20 - f, 4, 10); g.fillRect(42, 30 + f, 5, 6);
+    const img = sprite('chim' + f, 50, 46, g => {
+      cap(g, 6, 26, 0, 18 - f * 3, 2.4, '#7ad89a'); cap(g, 44, 32, 50, 38 + f * 2, 2.4, '#7ad89a');
+      ball(g, 25, 26, 20 + f, '#8ee8a0', 18 + f);
+      rr(g, 7, 36, 36, 8, 4, '#dfe8ec'); rr(g, 9, 37, 32, 2, 1, '#ffffff');
+      circ(g, 31, 19, 5, '#ffffff'); circ(g, 32, 19.5, 2.8, '#3b2b4f'); circ(g, 30.6, 18, 1, '#ffffff');
+      circ(g, 40, 26, 3.4, '#ffffff'); circ(g, 40.6, 26.3, 1.8, '#3b2b4f');
+      circ(g, 20, 14, 2.4, '#ffffff'); circ(g, 20.5, 14.3, 1.3, '#3b2b4f');
+      circ(g, 12, 28, 2, PINK); circ(g, 20, 31, 1.5, PINK);
+      cap(g, 28, 30, 36, 30, 0.8, '#3b8a5a');
     });
-    drawSprite(img, this.cx, this.y + this.h + 2, this.face < 0, this.flash > 0);
+    drawSprite(img, this.cx, this.y + this.h + 3, this.face < 0, this.flash > 0);
     ctx.globalAlpha = 1;
   }
 }
@@ -451,7 +465,9 @@ class Chimera extends Boss {
 class Orb extends Enemy {
   constructor(world) { super(world, { x: 0, y: 0 }, 12, 12); this.invuln = true; this.gravity = false; this.persist = true; this.hp = this.maxHp = 1; this.score = 0; }
   behave() {}
-  draw() { rect(this.x, this.y, 12, 12, '#0c0a14'); rect(this.x + 1, this.y + 1, 10, 10, '#6a7aa0'); rect(this.x + 3, this.y + 3, 6, 6, '#47f0ff'); rect(this.x + 3, this.y + 3, 2, 2, '#fff'); }
+  draw() {
+    dot(this.cx, this.cy, 7, OUTLINE); dot(this.cx, this.cy, 6, '#b4c8ff'); dot(this.cx, this.cy, 3.5, '#8ff0ff'); dot(this.cx - 2, this.cy - 2, 1.4, '#ffffff');
+  }
 }
 
 // 9 ─ NÚCLEO ORBITAL: floating core guarded by rotating orbs; spiral and ring bullet patterns.
@@ -483,13 +499,13 @@ class Orbital extends Boss {
   die() { super.die(); for (const o of this.orbs) { o.dead = true; this.world.explode(o.cx, o.cy, 10, { small: true, noSound: true }); } }
   draw() {
     const f = Math.floor(this.t * 6) % 2;
-    const img = sprite('orbital' + f, 34, 34, g => {
-      g.fillStyle = '#40465a'; g.beginPath(); g.arc(17, 17, 16, 0, 7); g.fill();
-      g.fillStyle = '#a0a8c0'; g.fillRect(2, 15, 30, 4); g.fillRect(15, 2, 4, 30);
-      g.fillStyle = '#1a1030'; g.beginPath(); g.arc(17, 17, 9, 0, 7); g.fill();
-      g.fillStyle = f ? PINK : '#ff9af0'; g.beginPath(); g.arc(17, 17, 6, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillRect(14, 14, 3, 3);
+    const img = sprite('orbital' + f, 36, 36, g => {
+      ball(g, 18, 18, 17, '#c8cce8');
+      rr(g, 1, 15.5, 34, 5, 2.5, '#a8b0d8'); rr(g, 15.5, 1, 5, 34, 2.5, '#a8b0d8');
+      circ(g, 18, 18, 9.5, '#4a3a78');
+      circ(g, 18, 18, 6.5, f ? PINK : '#ffb0e4'); circ(g, 16, 16, 2, '#ffffff');
     });
-    drawSprite(img, this.cx, this.y + this.h + 3, false, this.flash > 0);
+    drawSprite(img, this.cx, this.y + this.h + 4, false, this.flash > 0);
   }
 }
 
@@ -502,13 +518,15 @@ class Missile extends Enemy {
     if (p && this.life > 1.4) { const ta = Math.atan2(p.cy - this.cy, p.cx - this.cx); let d = ta - this.a; while (d > Math.PI) d -= 6.283; while (d < -Math.PI) d += 6.283; this.a += Math.max(-2.2 * dt, Math.min(2.2 * dt, d)); }
     const sp = 95 + (3.2 - this.life) * 20;
     this.x += Math.cos(this.a) * sp * dt; this.y += Math.sin(this.a) * sp * dt;
-    if (Math.random() < 0.6) this.world.particles.push(new Particle(this.cx, this.cy, 0, 0, 0.3, '#aaa', 2, 0, 'grow'));
+    if (Math.random() < 0.6) this.world.particles.push(new Particle(this.cx, this.cy, 0, 0, 0.3, '#e8e4f4', 2, 0, 'grow'));
     if (this.life <= 0 || this.world.solidAtPx(this.cx, this.cy)) { this.dead = true; this.world.explode(this.cx, this.cy, 14, { small: true, hurtPlayers: true }); }
     for (const pl of this.world.players) if (pl.alive && this.world.overlap(pl, this)) { this.dead = true; pl.hurt(1); this.world.explode(this.cx, this.cy, 10, { small: true }); }
   }
   draw() {
-    ctx.save(); ctx.translate(Math.round(this.cx), Math.round(this.cy)); ctx.rotate(this.a);
-    ctx.fillStyle = this.flash > 0 ? '#fff' : '#c8ccd8'; ctx.fillRect(-5, -2, 9, 4); ctx.fillStyle = PINK; ctx.fillRect(3, -1, 3, 2); ctx.fillStyle = '#ff7a3d'; ctx.fillRect(-7, -1, 2, 2);
+    ctx.save(); ctx.translate(this.cx, this.cy); ctx.rotate(this.a);
+    ctx.fillStyle = OUTLINE; ctx.beginPath(); ctx.roundRect(-6.5, -3.5, 13, 7, 3.5); ctx.fill();
+    ctx.fillStyle = this.flash > 0 ? '#fff' : '#e8e4f4'; ctx.beginPath(); ctx.roundRect(-5.5, -2.5, 11, 5, 2.5); ctx.fill();
+    ctx.fillStyle = PINK; ctx.beginPath(); ctx.arc(3.5, 0, 1.8, 0, 7); ctx.fill();
     ctx.restore();
   }
 }
@@ -595,33 +613,38 @@ class Mother extends Boss {
   }
   draw() {
     if (this.beamWarn) warnLine(this.arenaX, this.beamWarn.y + 3, this.x - this.arenaX, this.t);
-    if (this.beamOn) beam(this.arenaX, this.beamOn.y, this.x - this.arenaX, this.beamOn.h, '#ff2a4a', this.t);
+    if (this.beamOn) beam(this.arenaX, this.beamOn.y, this.x - this.arenaX, this.beamOn.h, '#ff7a9a', this.t);
     const f = Math.floor(this.t * 6) % 2;
     if (this.phase === 1) {
-      const img = sprite('mother1' + f, 70, 92, g => {
-        g.fillStyle = '#3a2026'; g.fillRect(0, 30, 70, 62); g.fillStyle = '#4a2a30'; g.fillRect(4, 34, 62, 54);
-        g.fillStyle = '#8a5a5a'; g.fillRect(0, 26, 70, 6); g.fillRect(6, 0, 6, 30); g.fillRect(58, 0, 6, 30);
-        g.fillStyle = '#5a5f6a'; g.fillRect(0, 38, 14, 8); g.fillRect(0, 68, 14, 8); g.fillStyle = '#1a1a20'; g.fillRect(0, 40, 4, 4); g.fillRect(0, 70, 4, 4);
-        g.fillStyle = '#2a1018'; g.fillRect(20, 4, 30, 28); g.fillStyle = '#c08080'; g.fillRect(22, 6, 26, 4);
-        g.fillStyle = PINK; g.fillRect(27, 14, 5, 4); g.fillRect(38, 14, 5, 4); g.fillStyle = '#ff9af0'; g.fillRect(29, 24 + f, 12, 2);
-        g.fillStyle = '#4a8a3a'; g.fillRect(14, 80, 10, 4); g.fillRect(46, 84, 12, 3); g.fillRect(30, 44, 3, 30);
+      const img = sprite('mother1' + f, 74, 94, g => {
+        rr(g, 0, 28, 74, 66, 12, '#b07890'); rr(g, 4, 32, 66, 58, 10, '#c890a4');
+        cap(g, 9, 30, 9, 2, 3.2, '#d8a0b4'); cap(g, 65, 30, 65, 2, 3.2, '#d8a0b4'); circ(g, 9, 2, 3.4, '#ffe08a'); circ(g, 65, 2, 3.4, '#ffe08a');
+        for (const py of [42, 72]) { ball(g, 6, py, 7, '#c9c2d8'); rr(g, -3, py - 2.5, 8, 5, 2.5, '#6f688a'); }
+        ball(g, 37, 18, 16, '#e8c0cc', 15);
+        rr(g, 26, 12, 22, 8, 4, '#5a3a58');
+        circ(g, 31, 16, 2.6, PINK); circ(g, 43, 16, 2.6, PINK); circ(g, 30.4, 15.3, 0.9, '#ffffff'); circ(g, 42.4, 15.3, 0.9, '#ffffff');
+        cap(g, 32, 26 + f, 42, 26 + f, 1, '#7a4a68');
+        cap(g, 20, 88, 14, 60, 2, '#8fd694'); cap(g, 54, 90, 60, 58, 2, '#8fd694'); circ(g, 14, 60, 2.6, '#ffb8d0'); circ(g, 60, 58, 2.6, '#ffb8d0');
       });
       drawSprite(img, this.cx, this.y + this.h + 1, false, this.flash > 0);
     } else if (this.phase === 2) {
-      const img = sprite('mother2' + f, 60, 40, g => {
-        g.fillStyle = '#5a2a30'; g.fillRect(0, 8 + f * 4, 20, 8); g.fillRect(40, 8 + f * 4, 20, 8);
-        g.fillStyle = '#8a5a5a'; g.fillRect(2, 6 + f * 4, 16, 2); g.fillRect(42, 6 + f * 4, 16, 2);
-        g.fillStyle = '#3a2026'; g.fillRect(18, 4, 24, 32); g.fillStyle = '#2a1018'; g.fillRect(22, 8, 16, 14);
-        g.fillStyle = PINK; g.fillRect(25, 12, 4, 3); g.fillRect(32, 12, 4, 3); g.fillStyle = '#ff7a3d'; g.fillRect(26, 36, 8, 4);
+      const img = sprite('mother2' + f, 64, 44, g => {
+        const wy = f * 5;
+        poly(g, [26, 18, 0, 6 + wy, 4, 20 + wy, 10, 16 + wy, 14, 26 + wy, 26, 24], '#e8b8d8');
+        poly(g, [38, 18, 64, 6 + wy, 60, 20 + wy, 54, 16 + wy, 50, 26 + wy, 38, 24], '#e8b8d8');
+        ball(g, 32, 22, 12, '#c890a4', 15);
+        rr(g, 25, 14, 14, 7, 3.5, '#5a3a58'); circ(g, 29, 17.5, 2, PINK); circ(g, 35, 17.5, 2, PINK);
+        circ(g, 32, 38, 3.4, '#ffc98a'); circ(g, 32, 38, 1.6, '#fff6c4');
       });
-      drawSprite(img, this.cx, this.y + this.h + 2, false, this.flash > 0);
+      drawSprite(img, this.cx, this.y + this.h + 3, false, this.flash > 0);
     } else {
       const pulse = 1 + Math.sin(this.t * 10) * 0.08;
       const r = 17 * pulse;
-      ctx.fillStyle = '#0c0a14'; ctx.beginPath(); ctx.arc(this.cx, this.cy, r + 2, 0, 7); ctx.fill();
-      ctx.fillStyle = this.flash > 0 ? '#fff' : PINK; ctx.beginPath(); ctx.arc(this.cx, this.cy, r, 0, 7); ctx.fill();
-      ctx.fillStyle = '#ff9af0'; ctx.beginPath(); ctx.arc(this.cx - 4, this.cy - 4, r * 0.4, 0, 7); ctx.fill();
-      for (let i = 0; i < 6; i++) { const a = this.t * 2 + i * 1.047; rect(this.cx + Math.cos(a) * (r + 6) - 2, this.cy + Math.sin(a) * (r + 6) - 2, 4, 4, '#8a5a5a'); }
+      dot(this.cx, this.cy, r + 1.5, OUTLINE);
+      dot(this.cx, this.cy, r, this.flash > 0 ? '#ffffff' : PINK);
+      dot(this.cx, this.cy, r * 0.62, '#ffb0e4');
+      dot(this.cx - 4, this.cy - 4, r * 0.25, '#ffffff');
+      for (let i = 0; i < 6; i++) { const a = this.t * 2 + i * 1.047; dot(this.cx + Math.cos(a) * (r + 7), this.cy + Math.sin(a) * (r + 7), 3, OUTLINE); dot(this.cx + Math.cos(a) * (r + 7), this.cy + Math.sin(a) * (r + 7), 2.2, '#e8c0cc'); }
     }
   }
 }
