@@ -1,0 +1,294 @@
+{
+ "shoot": {
+  "files": [
+   "shoot_0.mp3",
+   "shoot_1.mp3",
+   "shoot_2.mp3",
+   "shoot_3.mp3",
+   "shoot_4.mp3"
+  ],
+  "gain": 0.45
+ },
+ "spread": {
+  "files": [
+   "spread_0.mp3",
+   "spread_1.mp3",
+   "spread_2.mp3",
+   "spread_3.mp3",
+   "spread_4.mp3"
+  ],
+  "gain": 0.5
+ },
+ "laser": {
+  "files": [
+   "laser_0.mp3",
+   "laser_1.mp3",
+   "laser_2.mp3",
+   "laser_3.mp3",
+   "laser_4.mp3"
+  ],
+  "gain": 0.45
+ },
+ "flame": {
+  "files": [
+   "flame_0.mp3",
+   "flame_1.mp3",
+   "flame_2.mp3",
+   "flame_3.mp3",
+   "flame_4.mp3"
+  ],
+  "gain": 0.4
+ },
+ "rocket": {
+  "files": [
+   "rocket_0.mp3",
+   "rocket_1.mp3",
+   "rocket_2.mp3",
+   "rocket_3.mp3",
+   "rocket_4.mp3"
+  ],
+  "gain": 0.55
+ },
+ "toast": {
+  "files": [
+   "toast_0.mp3",
+   "toast_1.mp3",
+   "toast_2.mp3",
+   "toast_3.mp3",
+   "toast_4.mp3"
+  ],
+  "gain": 0.5
+ },
+ "jump": {
+  "files": [
+   "jump_0.mp3",
+   "jump_1.mp3",
+   "jump_2.mp3",
+   "jump_3.mp3",
+   "jump_4.mp3"
+  ],
+  "gain": 0.35
+ },
+ "land": {
+  "files": [
+   "land_0.mp3",
+   "land_1.mp3",
+   "land_2.mp3",
+   "land_3.mp3",
+   "land_4.mp3"
+  ],
+  "gain": 0.5
+ },
+ "hit": {
+  "files": [
+   "hit_0.mp3",
+   "hit_1.mp3",
+   "hit_2.mp3",
+   "hit_3.mp3",
+   "hit_4.mp3"
+  ],
+  "gain": 0.45
+ },
+ "clank": {
+  "files": [
+   "clank_0.mp3",
+   "clank_1.mp3",
+   "clank_2.mp3",
+   "clank_3.mp3",
+   "clank_4.mp3"
+  ],
+  "gain": 0.4
+ },
+ "hurt": {
+  "files": [
+   "hurt_0.mp3",
+   "hurt_1.mp3",
+   "hurt_2.mp3",
+   "hurt_3.mp3",
+   "hurt_4.mp3"
+  ],
+  "gain": 0.8
+ },
+ "die": {
+  "files": [
+   "die_0.mp3"
+  ],
+  "gain": 0.8
+ },
+ "explode": {
+  "files": [
+   "explode_0.mp3",
+   "explode_1.mp3",
+   "explode_2.mp3",
+   "explode_3.mp3",
+   "explode_4.mp3"
+  ],
+  "gain": 0.6
+ },
+ "bigexplode": {
+  "files": [
+   "bigexplode_0.mp3",
+   "bigexplode_1.mp3"
+  ],
+  "gain": 0.9
+ },
+ "pickup": {
+  "files": [
+   "pickup_0.mp3",
+   "pickup_1.mp3",
+   "pickup_2.mp3",
+   "pickup_3.mp3"
+  ],
+  "gain": 0.45
+ },
+ "weapon": {
+  "files": [
+   "weapon_0.mp3",
+   "weapon_1.mp3",
+   "weapon_2.mp3",
+   "weapon_3.mp3"
+  ],
+  "gain": 0.5
+ },
+ "oneup": {
+  "files": [
+   "oneup_0.mp3"
+  ],
+  "gain": 0.6
+ },
+ "shield": {
+  "files": [
+   "shield_0.mp3",
+   "shield_1.mp3",
+   "shield_2.mp3",
+   "shield_3.mp3",
+   "shield_4.mp3"
+  ],
+  "gain": 0.5
+ },
+ "speed": {
+  "files": [
+   "speed_0.mp3",
+   "speed_1.mp3",
+   "speed_2.mp3",
+   "speed_3.mp3"
+  ],
+  "gain": 0.5
+ },
+ "checkpoint": {
+  "files": [
+   "checkpoint_0.mp3",
+   "checkpoint_1.mp3",
+   "checkpoint_2.mp3",
+   "checkpoint_3.mp3"
+  ],
+  "gain": 0.6
+ },
+ "menu": {
+  "files": [
+   "menu_0.mp3",
+   "menu_1.mp3"
+  ],
+  "gain": 0.5
+ },
+ "select": {
+  "files": [
+   "select_0.mp3",
+   "select_1.mp3",
+   "select_2.mp3",
+   "select_3.mp3"
+  ],
+  "gain": 0.55
+ },
+ "pause": {
+  "files": [
+   "pause_0.mp3",
+   "pause_1.mp3"
+  ],
+  "gain": 0.55
+ },
+ "bosshit": {
+  "files": [
+   "bosshit_0.mp3",
+   "bosshit_1.mp3",
+   "bosshit_2.mp3",
+   "bosshit_3.mp3",
+   "bosshit_4.mp3"
+  ],
+  "gain": 0.45
+ },
+ "warn": {
+  "files": [
+   "warn_0.mp3",
+   "warn_1.mp3",
+   "warn_2.mp3",
+   "warn_3.mp3"
+  ],
+  "gain": 0.6
+ },
+ "block": {
+  "files": [
+   "block_0.mp3",
+   "block_1.mp3",
+   "block_2.mp3",
+   "block_3.mp3",
+   "block_4.mp3"
+  ],
+  "gain": 0.45
+ },
+ "slam": {
+  "files": [
+   "slam_0.mp3",
+   "slam_1.mp3",
+   "slam_2.mp3",
+   "slam_3.mp3",
+   "slam_4.mp3"
+  ],
+  "gain": 0.8
+ },
+ "dash": {
+  "files": [
+   "dash_0.mp3",
+   "dash_1.mp3",
+   "dash_2.mp3"
+  ],
+  "gain": 0.45
+ },
+ "enemyshot": {
+  "files": [
+   "enemyshot_0.mp3",
+   "enemyshot_1.mp3",
+   "enemyshot_2.mp3",
+   "enemyshot_3.mp3"
+  ],
+  "gain": 0.3
+ },
+ "achieve": {
+  "files": [
+   "achieve_0.mp3",
+   "achieve_1.mp3"
+  ],
+  "gain": 0.6
+ },
+ "konami": {
+  "files": [
+   "konami_0.mp3",
+   "konami_1.mp3",
+   "konami_2.mp3"
+  ],
+  "gain": 0.6
+ },
+ "secret": {
+  "files": [
+   "secret_0.mp3",
+   "secret_1.mp3"
+  ],
+  "gain": 0.55
+ },
+ "coin": {
+  "files": [
+   "coin_0.mp3"
+  ],
+  "gain": 0.4
+ }
+}

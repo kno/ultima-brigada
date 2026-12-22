@@ -36,7 +36,8 @@ Apunta en 8 direcciones (arriba, diagonales; abajo en el aire). Pulsa abajo en e
 ## Tecnologías
 
 - HTML5 Canvas 2D + JavaScript (ES modules), sin motor ni dependencias.
-- Web Audio API: música chiptune y efectos sintetizados en tiempo real (procedurales).
+- Web Audio API: música chiptune sintetizada en tiempo real (procedural).
+- Efectos de sonido: packs CC0 de [Kenney](https://kenney.nl) (*Impact Sounds*, *Sci-Fi Sounds*, *Digital Audio* e *Interface Sounds*), recortados y normalizados con `tools/sfx.py` (ffmpeg). Si no se cargan, el juego usa efectos sintetizados.
 - `localStorage` para el ranking, los logros y los desbloqueos.
 - Pipeline de arte en Python (Pillow): generación, recorte del fondo y conversión a WebP (`tools/`).
 

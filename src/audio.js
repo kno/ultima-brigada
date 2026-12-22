@@ -21,6 +21,7 @@ export function initAudio() {
   const d = noiseBuf.getChannelData(0);
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   pulse25 = pulseWave(0.25); pulse12 = pulseWave(0.125);
+  decodeSamples();
   if (pendingSong) { const s = pendingSong; pendingSong = null; playSong(s); }
 }
 
@@ -67,6 +68,48 @@ function noise(t, dur, vol, bus, filterFreq = 4000, type = 'lowpass', sweepTo = 
   s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.02);
 }
 
+// ---------------- Sampled SFX (Kenney CC0 packs, built by tools/sfx.py) ----------------
+const samples = {}; // name -> { bufs: AudioBuffer[], gain }
+let rawSamples = null; // fetched before the AudioContext exists (browsers need a user gesture)
+
+export async function loadSamples() {
+  try {
+    const manifest = await (await fetch('assets/sfx/manifest.json')).json();
+    const raw = {};
+    await Promise.all(Object.entries(manifest).map(async ([name, s]) => {
+      const data = await Promise.all(s.files.map(f => fetch(`assets/sfx/${f}`).then(r => r.arrayBuffer())));
+      raw[name] = { gain: s.gain, data };
+    }));
+    rawSamples = raw;
+    if (ac) decodeSamples();
+  } catch {
+    rawSamples = null; // no samples: every sound keeps its synthesized version
+  }
+}
+
+function decodeSamples() {
+  if (!rawSamples || !ac) return;
+  const raw = rawSamples; rawSamples = null;
+  for (const [name, s] of Object.entries(raw)) {
+    Promise.all(s.data.map(d => ac.decodeAudioData(d)))
+      .then(bufs => { samples[name] = { bufs, gain: s.gain }; })
+      .catch(() => { /* undecodable: keep the synthesized sound */ });
+  }
+}
+
+// One random variant at a slightly random pitch, so repeated sounds never feel identical.
+function playSample(name) {
+  const s = samples[name];
+  if (!s || !s.bufs.length) return false;
+  const src = ac.createBufferSource();
+  src.buffer = s.bufs[Math.floor(Math.random() * s.bufs.length)];
+  src.playbackRate.value = 0.94 + Math.random() * 0.12;
+  const g = ac.createGain(); g.gain.value = s.gain;
+  src.connect(g); g.connect(sfxBus);
+  src.start();
+  return true;
+}
+
 // ---------------- SFX ----------------
 const last = {};
 function seq(wave, base, notes, t, dt, dur, vol, bus) {
@@ -80,6 +123,7 @@ export function sfx(name) {
   const lim = { shoot: 0.045, flame: 0.07, hit: 0.03, laser: 0.06, step: 0.1 }[name] || 0;
   if (lim && last[name] && t - last[name] < lim) return;
   last[name] = t;
+  if (playSample(name)) return;
   const B = sfxBus;
   switch (name) {
     case 'shoot': tone('p25', 900, t, 0.07, 0.25, B, 220); break;
