@@ -155,10 +155,11 @@ function drawToasts(dt) {
   if (!t) return;
   t.t -= dt;
   const k = Math.min(1, (3.5 - t.t) * 4, t.t * 4);
-  const y = Math.round(-30 + 64 * Math.max(0, k));
-  panel(W / 2 - 115, y, 230, 27, 'rgba(20,28,56,0.92)', '#f2c14e', 8);
-  text('★ LOGRO: ' + t.title, W / 2, y + 4, '#ffd84a', 'c');
-  text(t.desc, W / 2, y + 15, '#ffffff', 'c');
+  // compact card sliding in from the bottom-right corner, clear of the HUD and boss bar
+  const w = 168, x = Math.round(W - 6 - (w + 10) * Math.max(0, k) + 10), y = H - 62;
+  panel(x, y, w, 24, 'rgba(20,28,56,0.92)', '#f2c14e', 7);
+  text('★ ' + t.title, x + w / 2, y + 3, '#ffd84a', 'c', 0.9);
+  text(t.desc, x + w / 2, y + 13, '#ffffff', 'c', 0.7);
   if (t.t <= 0) app.toasts.shift();
 }
 
