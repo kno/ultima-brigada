@@ -11,6 +11,7 @@ const STYLE = { bolt: 'spiky', anvil: 'bandana', shade: 'hood', toasty: 'toaster
 // gun tip offsets (feet-relative, facing right) for the illustrated hero frames, by aim
 const ART_MUZZLE = [[17, -21], [15, -33], [6, -41], [14, -10], [4, -2]];
 const RUN_SEQ = ['run1', 'run2', 'run3', 'run2'];
+const AIM_RUN_SEQ = ['1', '2', '3', '2'];
 const GUN = { N: '#ffe066', M: '#ff7a3d', L: '#57e8ff', F: '#ff4b1f', R: '#b6ff4a' };
 
 export class Player {
@@ -68,7 +69,8 @@ export class Player {
       if (Math.random() < 0.8) W.particles.push(new Particle(this.cx, this.cy + (Math.random() - 0.5) * 16, 0, 0, 0.25, this.def.pal.acc, 3, 0, 'shrink'));
     } else {
       const target = move * spd;
-      const acc = ice ? 3.2 : (this.onGround ? 22 : 12);
+      let acc = this.onGround ? 22 : 12;
+      if (ice) acc = 3.2;
       this.vx += (target - this.vx) * Math.min(1, acc * dt);
       if (!ice && Math.abs(target - this.vx) < 4) this.vx = target;
     }
@@ -142,8 +144,8 @@ export class Player {
         break;
       case 'slam':
         if (this.slamCd > 0) break;
-        if (!this.onGround) { this.slamming = true; sfx('dash'); }
-        else { this.slamCd = 1.2; this.landSlam(); }
+        if (this.onGround) { this.slamCd = 1.2; this.landSlam(); }
+        else { this.slamming = true; sfx('dash'); }
         break;
       case 'doublejump':
         // Bolt's special: quick air burst shot ring when available
@@ -170,8 +172,8 @@ export class Player {
     const wid = this.ps.weapon;
     const pose = this.crouch ? 'crouch' : 'stand';
     let [mx, my] = muzzle(pose, this.aim, this.ps.char === 'anvil' ? 1 : 0);
-    if (ART['hero_' + this.ps.char + '_idle']) {
-      const m = this.crouch ? [16, -13] : ART_MUZZLE[this.onGround ? this.aim : (this.aim === 0 ? 0 : this.aim)];
+    if (ART[`hero_${this.ps.char}_idle`]) {
+      const m = this.crouch ? [16, -13] : ART_MUZZLE[this.aim];
       mx = m[0]; my = m[1] + (this.crouch ? this.hCrouch - this.h : 0);
     }
     const fx = this.cx + mx * this.face, fy = this.y + this.h + my;
@@ -229,7 +231,7 @@ export class Player {
     else { pose = 'stand'; frame = Math.floor(this.world.t * 2) % 2; }
     if (this.state === 'alive' && this.inv > 0 && this.shield <= 0 && Math.floor(this.inv * 20) % 2) return;
     if (this.drawIllustrated()) { this.drawExtras(); return; }
-    const img = rigSprite('pl_' + this.ps.char + '_' + this.ps.weapon, {
+    const img = rigSprite(`pl_${this.ps.char}_${this.ps.weapon}`, {
       pal: P, style: STYLE[this.ps.char], pose, frame, aim: pose === 'crouch' ? 0 : this.aim,
       bulk: this.ps.char === 'anvil' ? 1 : 0, gun: { body: '#3a3a44', tip: GUN[this.ps.weapon] },
     });
@@ -239,20 +241,28 @@ export class Player {
   }
 
   // AI-illustrated hero frames (assets/img/hero_<char>_<frame>.webp)
+  // grounded frame: run cycles exist for forward, straight-up and diagonal-up aims
+  groundFrame(base) {
+    const moving = Math.abs(this.vx) > 10;
+    const step = Math.floor(this.runT / 1.5) % 4;
+    if (this.aim !== 1 && this.aim !== 2) return moving ? RUN_SEQ[step] : 'idle';
+    const still = this.aim === 2 ? 'up' : 'diagup';
+    const run = (this.aim === 2 ? 'uprun' : 'diagrun') + AIM_RUN_SEQ[step];
+    return moving && ART[base + run] ? run : still;
+  }
+
   drawIllustrated() {
-    const base = 'hero_' + this.ps.char + '_';
-    if (!ART[base + 'idle']) return false;
+    const base = `hero_${this.ps.char}_`;
+    if (!ART[`${base}idle`]) return false;
     let f = 'idle', h = 38;
     if (this.state === 'dead') { f = this.onGround && this.deadT > 0.3 ? 'dead' : 'hurt'; h = f === 'dead' ? 20 : 36; }
     else if (this.hurtT > 0) f = 'hurt';
     else if (this.crouch) { f = 'crouch'; h = 28; }
-    else if (!this.onGround) f = ({ 1: 'diagup', 2: 'up', 3: 'diagdown', 4: 'diagdown' })[this.aim] || 'jump';
-    else if (this.aim === 2) f = 'up';
-    else if (this.aim === 1) f = 'diagup';
-    else if (Math.abs(this.vx) > 10) f = RUN_SEQ[Math.floor(this.runT / 1.5) % 4];
-    // the raised gun adds height to these frames; diagup barely clears the head, up clears it a lot
-    if (f === 'up') h = 42;
-    else if (f === 'diagup') h = 36;
+    else if (this.onGround) f = this.groundFrame(base);
+    else f = ({ 1: 'diagup', 2: 'up', 3: 'diagdown', 4: 'diagdown' })[this.aim] || 'jump';
+    // the raised gun adds height to these frames; diagonal ones barely clear the head, up clears it a lot
+    if (f.startsWith('up')) h = 42;
+    else if (f.startsWith('diag') && f !== 'diagdown') h = 36;
     const bob = f === 'idle' ? Math.sin(this.world.t * 3) * 0.4 : 0;
     const flash = this.state === 'alive' && this.hurtT > 0.15;
     return drawArt(base + f, this.cx - this.face * (f === 'dead' ? 0 : 1), this.y + this.h + 1 + bob, h, this.face < 0, flash);
