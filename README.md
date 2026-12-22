@@ -4,7 +4,8 @@ Run & gun 2D de desplazamiento lateral para navegador. Año 2097: la **Flora Gri
 
 ## Jugar
 
-- **En línea:** _(enlace de GitHub Pages, pendiente de publicar)_
+- **En línea:** https://kno.github.io/ultima-brigada/
+- **Repositorio:** https://github.com/kno/ultima-brigada
 - **En local:** sirve la carpeta con cualquier servidor estático y abre `index.html`:
 
   ```bash
@@ -53,4 +54,4 @@ python3 tools/process.py
 
 ## Tiempo de desarrollo
 
-_(pendiente de completar)_
+Aproximadamente 1 día.
