@@ -1,0 +1,11 @@
+html, body { margin: 0; height: 100%; background: #05050c; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+#wrap { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#game { image-rendering: pixelated; image-rendering: crisp-edges; background: #000; box-shadow: 0 0 40px #1b1440; }
+#touch { position: fixed; inset: 0; pointer-events: none; }
+#touch[hidden] { display: none; }
+#stick { position: absolute; left: 4vmin; bottom: 6vmin; width: 30vmin; height: 30vmin; border-radius: 50%; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.25); pointer-events: auto; }
+#knob { position: absolute; left: 50%; top: 50%; width: 12vmin; height: 12vmin; margin: -6vmin 0 0 -6vmin; border-radius: 50%; background: rgba(255,210,63,.45); }
+#tbtns { position: absolute; right: 4vmin; bottom: 6vmin; display: flex; gap: 3vmin; align-items: flex-end; pointer-events: auto; }
+.tb { width: 16vmin; height: 16vmin; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); background: rgba(255,90,54,.35); color: #fff; font: bold 6vmin monospace; pointer-events: auto; touch-action: none; }
+.tb.small { width: 12vmin; height: 12vmin; font-size: 4.5vmin; background: rgba(120,90,255,.35); }
+.tb.tiny { position: absolute; top: 3vmin; right: 3vmin; width: 10vmin; height: 10vmin; font-size: 4vmin; background: rgba(255,255,255,.15); }

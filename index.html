@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b1a">
+<meta name="description" content="ÚLTIMA BRIGADA — run & gun retro original en pixel art, jugable en el navegador.">
+<title>ÚLTIMA BRIGADA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%230b0b1a'/%3E%3Crect x='1' y='3' width='5' height='2' fill='%23ffd23f'/%3E%3Crect x='6' y='3' width='1' height='1' fill='%23ff5a36'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="384" height="216" aria-label="Pantalla de juego"></canvas>
+</div>
+<div id="touch" hidden>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="tbtns">
+    <button data-b="special" class="tb small">C</button>
+    <button data-b="jump" class="tb">A</button>
+    <button data-b="shoot" class="tb">B</button>
+  </div>
+  <button id="tpause" data-b="pause" class="tb tiny">II</button>
+</div>
+<noscript>Este juego necesita JavaScript.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

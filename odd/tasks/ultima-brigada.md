@@ -1,0 +1,33 @@
+# Feature: ÚLTIMA BRIGADA — run & gun para navegador
+Juego 2D original (HTML5 Canvas + WebAudio, sin dependencias) que cumple las consignas del concurso.
+Pila: JavaScript ES modules, gráficos y audio 100% procedurales.
+
+## Specs
+- S1 "Videojuego 2D de desplazamiento lateral (Run & Gun)." "Estética retro, pixel art de 8 o 16 bits." "Ambientación, personajes y universo originales." "Jugable desde el navegador."
+- S2 "Mínimo **3 personajes seleccionables**." "Cada personaje debe tener habilidades, atributos y apariencia diferentes." "Animaciones de movimiento, salto, disparo, daño y muerte."
+- S3 "Correr, saltar y agacharse." "Disparar en múltiples direcciones." "Plataformas y obstáculos." "Sistema de colisiones." "Tres vidas por partida." "Invulnerabilidad temporal al recibir daño." "Checkpoints."
+- S4 "Disparo convencional." "Disparo múltiple." "Láser." "Lanzallamas." "Lanzacohetes." "Además, deberán existir potenciadores de velocidad, protección y vidas adicionales."
+- S5 "Cada nivel debe tener una ambientación diferente y agregar alguna dificultad o mecánica nueva." (10 niveles: Selva, Ciudad destruida, Cavernas, Base militar, Desierto, Montaña nevada, Fábrica, Laboratorio, Nave espacial, Fortaleza final)
+- S6 "Mínimo 8 tipos de enemigos con comportamientos diferentes." "Enemigos terrestres, voladores y a distancia." "**Un jefe al final de cada nivel.**" "Cada jefe debe tener un patrón de ataque diferente." "El jefe final debe tener al menos tres fases."
+- S7 "Pantalla de inicio." "Selector de personajes." "Instrucciones y controles." "HUD con vidas, arma, puntuación y nivel." "Menú de pausa." "Pantalla de Game Over." "Pantalla de victoria." "Ranking local de puntuaciones."
+- S8 "Música de estilo retro." "Efectos de sonido para disparos, explosiones, saltos y daño." "Música especial para los jefes." "Posibilidad de silenciar el juego."
+- S9 "El juego debe ser completamente funcional y poder terminarse." "No se permite copiar personajes, mapas, música ni recursos originales de otros videojuegos."
+- S10 Extras: "Multijugador cooperativo local." "Compatibilidad con joystick." "Compatibilidad con dispositivos móviles." "Escenarios destructibles." "Secretos y niveles ocultos." "Sistema de logros." "Cinemáticas e historia." "Código Konami con alguna sorpresa original."
+- S12 "Quiero que en vez de Pixel Art sea más orgánico, más tipo cómic, líneas redondeadas, colores pastel, etc." Decisión del usuario: "Cartoon 16 bits pastel" — rejilla de píxeles a doble resolución, siluetas redondeadas, contornos gruesos de cómic, sombreado suave y paleta pastel (mantiene S1).
+- S11 Entrega: "Nombre del videojuego." "Enlace para jugar directamente desde el navegador." "Repositorio de GitHub." "Tecnologías utilizadas." "Herramientas de IA utilizadas." "Tiempo de desarrollo." (README)
+
+## Tasks
+- T1 S1,S7,S8 núcleo: gráficos/fuente bitmap, audio chiptune, input (teclado/gamepad/táctil), bucle — inline
+- T2 S2,S3,S4 jugador, personajes, armas, potenciadores, colisiones — inline
+- T3 S5,S6 niveles+trampas inline (src/level.js, src/world.js); enemigos+jefes (src/enemies.js, src/bosses.js) — inline (delegación no disponible)
+- T4 S7,S10 HUD+sesión+escena play inline (src/world.js, src/main.js); resto de escenas (src/scenes.js) — inline (delegación no disponible)
+- T6 S12 reestilizado cartoon pastel: gfx (escala 2x, contornos, texto), tiles, fondos, rig, enemigos, jefes, partículas, HUD — inline
+- T5 S9,S11 verificación en navegador (Playwright) + README — inline
+
+## Log
+- L1 Petición original del usuario: consignas del concurso (estilo, personajes, mecánicas, armas, 10 niveles, enemigos/jefes, interfaz, sonido, reglas técnicas, puntos extra, criterios, entrega) — texto completo en la conversación.
+- L2 El repo git padre era el volumen entero; se creó un repo propio en /Volumes/Externo/contra (rama main).
+- L3 Contexto del padre superó el backstop (165k): enemigos/jefes y escenas UI se delegan a dos workers con contrato en odd/api.md.
+- L4 Delegación rechazada: 'Writer session Git authority changed' (git init en subdirectorio requiere /reload). Se continúa inline.
+- L5 Usuario: "Antes de seguir, por lo que veo en las capturas, no me están gustando los gráficos. Quiero que en vez de Pixel Art sea más orgánico, más tipo cómic, líneas redondeadas, colores pastel, etc."
+- L6 Decisión (ask_user_choice): "Cartoon 16 bits pastel (recomendada)".
