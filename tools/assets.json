@@ -1166,5 +1166,17 @@
   "h": 768,
   "seed": 7,
   "group": "sheet"
+ },
+ {
+  "name": "sheet_boss_treant",
+  "out": "boss_treant_",
+  "frames": 4,
+  "group": "sheet",
+  "size": 420,
+  "model": "microsoft/mai-image-2.7-flash",
+  "w": 1536,
+  "h": 768,
+  "seed": 7,
+  "prompt": "2D platformer video game boss sprite sheet, cartoon game art, bold dark outline, cel shading, vibrant saturated colors. The SAME giant evil tree boss drawn 4 times in a single horizontal row, evenly spaced with clear empty space between them, identical size, identical design, front-side view facing left: huge trunk with an angry face, one enormous glowing pink eye in the middle of the trunk, big round leafy crown with pink flowers, roots like tentacles, rusty metal parts grafted. Animation poses: 1) idle, branch arms relaxed, eye half closed; 2) wind-up, both branch arms raised high behind the crown, eye wide open and glowing; 3) attack, one branch arm slammed down forward to the ground, leaves flying; 4) roar, mouth wide open, crown shaking, pink spores bursting upward. plain solid flat magenta (#FF00FF) background, no shadow, no text, no border, no frame numbers"
  }
 ]

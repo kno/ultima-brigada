@@ -23,6 +23,28 @@ class Boss extends Enemy {
     this.isBoss = true; this.persist = true; this.arenaX = arenaX; this.gy = gy;
     this.setHp(hp); this.score = 5000; this.contactDmg = 1; this.dropChance = 0;
     this.state = 'intro'; this.st = 0; this.cycle = 0;
+    this.kick = 0; this.tele = 0;
+    // every boss gets the shared body animation around its own drawing
+    const own = this.draw.bind(this);
+    this.draw = () => this.posed(own);
+  }
+  // Shared animation: breathing at rest, a shaking red glow while winding up an attack,
+  // and a squash-and-recoil whenever the boss actually fires.
+  posed(drawOwn) {
+    if (this.state === 'dead' || this.dead) { drawOwn(); return; }
+    const breathe = Math.sin(this.t * 2.4) * 0.018;
+    const k = this.kick, tl = this.tele;
+    const sx = 1 - breathe + k * 0.06, sy = 1 + breathe - k * 0.08;
+    const shake = tl > 0 ? Math.sin(this.t * 70) * 1.4 * tl : 0;
+    const fx = this.cx, fy = this.y + this.h;
+    ctx.save();
+    ctx.translate(fx + shake + k * 2.5, fy);
+    ctx.scale(sx, sy);
+    ctx.translate(-fx, -fy);
+    if (tl > 0) ctx.filter = `drop-shadow(0 0 ${2 + tl * 5}px rgba(255,70,90,${0.45 + tl * 0.5})) brightness(${1 + tl * 0.18})`;
+    drawOwn();
+    ctx.restore();
+    ctx.filter = 'none';
   }
   get left() { return this.arenaX + 8; }
   get right() { return this.arenaX + 376; }
@@ -31,7 +53,13 @@ class Boss extends Enemy {
   update(dt) {
     this.st += dt;
     if (this.state === 'intro') { this.invuln = true; if (this.st > 1.6) { this.invuln = false; this.next(); } }
+    const shots = this.world.ebullets.length;
     super.update(dt);
+    if (this.world.ebullets.length > shots) this.kick = 1;
+    this.kick = Math.max(0, this.kick - dt * 5);
+    // wind-up warning during the first half second of every attack
+    const attacking = this.state !== 'idle' && this.state !== 'intro';
+    this.tele = attacking && this.st < 0.5 ? 1 - this.st / 0.5 : 0;
   }
   next() { this.go('idle'); }
   behave() {}
@@ -55,19 +83,24 @@ class Boss extends Enemy {
 }
 
 // 1 ─ RAÍZ MADRE: a tree-totem. Only its eye is vulnerable, and only while open.
+const SEED_WINDUP = 0.35;
 class Treant extends Boss {
   constructor(w, ax, gy) { super(w, ax, gy, 56, 96, 38); this.eye = 0; }
-  hitbox() { return { x: this.x + 16, y: this.y + 22, w: 26, h: 20 }; }
+  // the eye of the illustrated sheet sits at ~(42%, 55%) of a 124-unit frame drawn at (cx - 4, bottom + 6)
+  hitbox() { return ART.boss_treant_2 ? { x: this.x + 5, y: this.y + 36, w: 21, h: 20 } : { x: this.x + 16, y: this.y + 22, w: 26, h: 20 }; }
   hit(d) { if (this.eye < 0.6) return false; return super.hit(d); }
   next() { const seq = ['seeds', 'sweep', 'seeds', 'spores']; this.go(seq[this.cycle++ % seq.length]); }
   behave(dt) {
     const W = this.world;
-    const open = this.state === 'seeds' || this.state === 'spores' || (this.state === 'idle' && this.st > 0.4);
+    // with the illustrated sheet the eye is vulnerable exactly while it is drawn open (wind-up and roar)
+    const legacyOpen = this.state === 'seeds' || this.state === 'spores' || (this.state === 'idle' && this.st > 0.4);
+    const open = ART.boss_treant_2 ? [2, 4].includes(this.frame()) : legacyOpen;
     this.eye += ((open ? 1 : 0) - this.eye) * Math.min(1, dt * 6);
     if (this.state === 'idle' && this.st > 1.4) this.next();
     else if (this.state === 'seeds') {
-      const k = Math.floor(this.st / 0.7);
-      if (k > (this.k ?? -1) && k < 3) {
+      // each throw: 0.35 s with the arms raised (wind-up), then the seeds leave
+      const k = Math.floor((this.st - SEED_WINDUP) / 0.7);
+      if (this.st >= SEED_WINDUP && k > (this.k ?? -1) && k < 3) {
         this.k = k; const p = this.target();
         for (const off of [-50, 0, 50]) this.lob(this.x + 10, this.y + 30, (p ? p.cx : this.x - 100) + off - k * 10, 1.0, { color: '#8ee05a', r: 3 });
         sfx('enemyshot');
@@ -82,12 +115,26 @@ class Treant extends Boss {
       if (this.st > 2.6) this.go('idle');
     }
   }
+  // animation frame from the sprite sheet: 1 rest, 2 wind-up (eye open), 3 strike, 4 roar
+  frame() {
+    const s = this.st;
+    if (this.state === 'seeds') {
+      if (s < SEED_WINDUP) return 2;
+      if (s > SEED_WINDUP + 1.75) return 1;
+      return (s - SEED_WINDUP) % 0.7 < 0.35 ? 3 : 2; // strike right after each throw, wind-up before the next
+    }
+    if (this.state === 'sweep') { if (s < 0.8) return 2; return s < 1.4 ? 3 : 1; }
+    if (this.state === 'spores') return s < 0.3 ? 2 : 4;
+    return 1;
+  }
   draw() {
-    if (ART.boss_treant) {
-      if (this.eye < 0.6) ctx.filter = 'saturate(0.5) brightness(0.85)';
-      drawArt('boss_treant', this.cx, this.y + this.h + 4, 108, false, this.flash > 0);
-      ctx.filter = 'none';
-      if (this.eye >= 0.6) { const hb = this.hitbox(); dot(hb.x + hb.w / 2, hb.y + hb.h / 2, 9 + Math.sin(this.t * 8) * 2, 'rgba(255,122,200,0.35)'); }
+    const sheet = `boss_treant_${this.frame()}`;
+    if (ART[sheet] || ART.boss_treant) {
+      const glow = ctx.filter === 'none' ? '' : ctx.filter; // keep the shared wind-up glow
+      if (this.eye < 0.6) ctx.filter = `${glow} saturate(0.75) brightness(0.92)`;
+      if (!drawArt(sheet, this.cx - 4, this.y + this.h + 6, 124, false, this.flash > 0)) drawArt('boss_treant', this.cx, this.y + this.h + 4, 108, false, this.flash > 0);
+      ctx.filter = glow || 'none';
+      if (this.eye >= 0.6 && !ART[sheet]) { const hb = this.hitbox(); dot(hb.x + hb.w / 2, hb.y + hb.h / 2, 9 + Math.sin(this.t * 8) * 2, 'rgba(255,122,200,0.35)'); }
       return;
     }
     const f = Math.floor(this.t * 3) % 2;

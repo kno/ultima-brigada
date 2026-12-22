@@ -123,12 +123,13 @@ def process_sheet(job):
     tall = max(f.height for f in frames)
     centers = [torso_center(f) for f in frames]
     half = max(max(c, f.width - c) for c, f in zip(centers, frames, strict=True))
-    scale = SIZES['sheet'] / tall
+    target = job.get('size', SIZES['sheet'])
+    scale = target / tall
     out = {}
     for i, (f, c) in enumerate(zip(frames, centers, strict=True), 1):
         cell = Image.new('RGBA', (int(half * 2) + 2, tall), (0, 0, 0, 0))
         cell.alpha_composite(f, (int(half - c) + 1, tall - f.height))
-        cell = cell.resize((max(1, round(cell.width * scale)), SIZES['sheet']), Image.Resampling.LANCZOS)
+        cell = cell.resize((max(1, round(cell.width * scale)), target), Image.Resampling.LANCZOS)
         name = f"{job['out']}{i}"
         try:
             cell.save(os.path.join(OUT, name + '.webp'), 'WEBP', quality=88, method=6)
