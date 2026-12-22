@@ -22,6 +22,7 @@ export function initAudio() {
   for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   pulse25 = pulseWave(0.25); pulse12 = pulseWave(0.125);
   decodeSamples();
+  decodeTracks();
   if (pendingSong) { const s = pendingSong; pendingSong = null; playSong(s); }
 }
 
@@ -231,10 +232,52 @@ export function makeSong(spec) {
   return { bpm: spec.bpm, N, lead, bass, arp, drum, leadWave: spec.leadWave || 'p25', loop: spec.loop !== false, vol: spec.vol || 1 };
 }
 
+// ---------------- Recorded music (AI tracks, built by tools/music.py) ----------------
+const tracks = {}; // song name -> { buf, loopStart, gain }
+let rawTracks = null;
+let trackNode = null;
+
+export async function loadMusic() {
+  try {
+    const manifest = await (await fetch('assets/music/manifest.json')).json();
+    const raw = {};
+    await Promise.all(Object.entries(manifest).map(async ([name, t]) => {
+      raw[name] = { ...t, data: await (await fetch(`assets/music/${t.file}`)).arrayBuffer() };
+    }));
+    rawTracks = raw;
+    if (ac) decodeTracks();
+  } catch {
+    rawTracks = null; // no recorded music: every song stays procedural
+  }
+}
+
+function decodeTracks() {
+  if (!rawTracks || !ac) return;
+  const raw = rawTracks; rawTracks = null;
+  for (const [name, t] of Object.entries(raw)) {
+    ac.decodeAudioData(t.data)
+      .then(buf => { tracks[name] = { buf, loopStart: t.loopStart, gain: t.gain }; })
+      .catch(() => { /* undecodable: keep the procedural song */ });
+  }
+}
+
+// Intro once, then the loop region forever.
+function playTrack(t) {
+  const src = ac.createBufferSource();
+  src.buffer = t.buf; src.loop = true;
+  src.loopStart = t.loopStart; src.loopEnd = t.buf.duration;
+  const g = ac.createGain(); g.gain.value = t.gain;
+  src.connect(g); g.connect(musicBus);
+  src.start(ac.currentTime + 0.05);
+  trackNode = src;
+}
+
 let pendingSong = null;
 export function playSong(song) {
   stopMusic();
   if (!ac) { pendingSong = song; return; }
+  const recorded = song.name && tracks[song.name];
+  if (recorded) { playTrack(recorded); return; }
   current = { song, step: 0, nextTime: ac.currentTime + 0.06 };
   current.timer = setInterval(schedule, 25);
   schedule();
@@ -242,6 +285,7 @@ export function playSong(song) {
 export function stopMusic() {
   pendingSong = null;
   if (current) { clearInterval(current.timer); current = null; }
+  if (trackNode) { trackNode.stop(); trackNode = null; }
 }
 
 function schedule() {
@@ -291,6 +335,6 @@ export const SONGS = {
 };
 const built = {};
 export function song(name) {
-  if (!built[name]) built[name] = makeSong(SONGS[name]);
+  if (!built[name]) built[name] = { ...makeSong(SONGS[name]), name };
   return built[name];
 }

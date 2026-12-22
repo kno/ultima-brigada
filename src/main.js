@@ -1,6 +1,6 @@
 // Entry point: game loop, scene manager, game session (lives, score, progression, achievements).
 import { W, H, fitCanvas, beginFrame, rect, text, panel } from './gfx.js';
-import { initAudio, playSong, song, stopMusic, toggleMute, sfx, loadSamples } from './audio.js';
+import { initAudio, playSong, song, stopMusic, toggleMute, sfx, loadSamples, loadMusic } from './audio.js';
 import { input, updateInput, setupTouch, consumeKey } from './input.js';
 import { unlock } from './storage.js';
 import { CHARS, STORY_INTRO, STORY_END } from './data.js';
@@ -188,6 +188,7 @@ async function start() {
   fitCanvas();
   const artReady = loadArt();
   loadSamples();
+  loadMusic();
   const q0 = new URLSearchParams(location.search);
   if (q0.has('level')) await artReady;
   addEventListener('resize', fitCanvas);

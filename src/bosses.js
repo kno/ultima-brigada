@@ -60,6 +60,8 @@ class Boss extends Enemy {
     // wind-up warning during the first half second of every attack
     const attacking = this.state !== 'idle' && this.state !== 'intro';
     this.tele = attacking && this.st < 0.5 ? 1 - this.st / 0.5 : 0;
+    if (this.tele > 0 && !this.charging) sfx('bosscharge'); // audible wind-up, in sync with the glow
+    this.charging = this.tele > 0;
   }
   next() { this.go('idle'); }
   behave() {}
@@ -89,7 +91,12 @@ class Treant extends Boss {
   // the eye of the illustrated sheet sits at ~(42%, 55%) of a 124-unit frame drawn at (cx - 4, bottom + 6)
   hitbox() { return ART.boss_treant_2 ? { x: this.x + 5, y: this.y + 36, w: 21, h: 20 } : { x: this.x + 16, y: this.y + 22, w: 26, h: 20 }; }
   hit(d) { if (this.eye < 0.6) return false; return super.hit(d); }
-  next() { const seq = ['seeds', 'sweep', 'seeds', 'spores']; this.go(seq[this.cycle++ % seq.length]); }
+  next() {
+    const seq = ['seeds', 'sweep', 'seeds', 'spores'];
+    const s = seq[this.cycle++ % seq.length];
+    if (s === 'spores' || this.cycle === 1) sfx('roar_treant'); // roars on entry and before every spore burst
+    this.go(s);
+  }
   behave(dt) {
     const W = this.world;
     // with the illustrated sheet the eye is vulnerable exactly while it is drawn open (wind-up and roar)

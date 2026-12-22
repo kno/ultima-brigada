@@ -45,6 +45,7 @@ Apunta en 8 direcciones (arriba, diagonales; abajo en el aire). Pulsa abajo en e
 
 - **Claude (Anthropic)** en el arnés Pi «el Gentleman»: diseño, programación y pruebas automáticas con Playwright.
 - **Pollinations.ai** con el modelo `microsoft/mai-image-2.7-flash`: todas las ilustraciones (personajes, enemigos, jefes, fondos, objetos y cinemáticas). Los prompts están en `tools/assets.json`.
+- **Pollinations.ai** con modelos de ElevenLabs: el tema musical del nivel 1 (`elevenlabs/music-v2.5`) y los sonidos de jefe (carga de ataque, rugido y explosión final, `elevenlabs/eleven-text-to-sound-v3`). `tools/music.py` prepara el bucle de la música (intro + bucle en compás) y `tools/sfx.py` recorta y normaliza los efectos.
 
 Para regenerar el arte, deja tu clave de Pollinations en `pollinations.txt` (está en `.gitignore`) y ejecuta:
 

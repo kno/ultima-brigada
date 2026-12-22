@@ -325,6 +325,7 @@ export class World {
     // boss arena
     if (this.lvl.arenaX != null && !this.arenaLocked && lead > this.lvl.arenaX + 60) this.lockArena();
     if (this.boss && this.boss.dead && !this.complete) {
+      if (this.bossDeadT === 0) sfx('bossdeath');
       this.bossDeadT += dt;
       if (this.bossDeadT < 2.2 && Math.random() < 0.3) this.explode(this.boss.cx + (Math.random() - 0.5) * this.boss.w, this.boss.cy + (Math.random() - 0.5) * this.boss.h, 20, {});
       if (this.bossDeadT > 2.6) { this.ebullets.length = 0; this.finish(); }

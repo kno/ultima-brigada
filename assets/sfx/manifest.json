@@ -290,5 +290,23 @@
    "coin_0.mp3"
   ],
   "gain": 0.4
+ },
+ "bosscharge": {
+  "files": [
+   "bosscharge_0.mp3"
+  ],
+  "gain": 0.6
+ },
+ "roar_treant": {
+  "files": [
+   "roar_treant_0.mp3"
+  ],
+  "gain": 0.8
+ },
+ "bossdeath": {
+  "files": [
+   "bossdeath_0.mp3"
+  ],
+  "gain": 0.9
  }
 }

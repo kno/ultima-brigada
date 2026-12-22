@@ -1,0 +1,4 @@
+{
+ "_comment": "AI music tracks (Pollinations, elevenlabs/music-v2.5). Intro plays once, then [loopStart, loopEnd] loops; loop points sit on bar lines (149.75 bpm, 1.6027 s/bar) and are blended with a short crossfade.",
+ "l1": {"src": "ai/music_l1.mp3", "loopStart": 12.718, "loopEnd": 43.17, "xfade": 0.3, "gain": 0.55}
+}
