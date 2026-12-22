@@ -11,7 +11,7 @@ import { app } from './main.js';
 
 const M = () => input.menu.pressed;
 const GOLD = '#ffd84a', NAVY = 'rgba(20,28,56,0.9)';
-const STYLE = { rayo: 'spiky', yunque: 'bandana', sombra: 'hood', tosti: 'toaster' };
+const STYLE = { bolt: 'spiky', anvil: 'bandana', shade: 'hood', toasty: 'toaster' };
 
 // ---------- shared helpers ----------
 function backdrop(name, t = 0, dim = 0.35) {
@@ -28,7 +28,7 @@ function backdrop(name, t = 0, dim = 0.35) {
 }
 function heroArt(id, x, y, h, frame = 'idle', flip = false) {
   if (drawArt(`hero_${id}_${frame}`, x, y, h, flip)) return;
-  const img = rigSprite('sel_' + id, { pal: CHARS[id].pal, style: STYLE[id], pose: frame === 'idle' ? 'stand' : 'run', frame: 0, aim: 0, bulk: id === 'yunque' ? 1 : 0 });
+  const img = rigSprite('sel_' + id, { pal: CHARS[id].pal, style: STYLE[id], pose: frame === 'idle' ? 'stand' : 'run', frame: 0, aim: 0, bulk: id === 'anvil' ? 1 : 0 });
   drawSprite(img, x, y, flip, false, h / 28);
 }
 function menu(items, sel, x, y, t, gap = 15) {
@@ -56,7 +56,7 @@ const title = {
     this.t += dt;
     if (input.konami) {
       input.konami = false;
-      if (!getUnlocks().tosti) { setUnlock('tosti'); app.achieve('konami'); }
+      if (!getUnlocks().toasty) { setUnlock('toasty'); app.achieve('konami'); }
       sfx('konami'); this.surprise = 5;
       for (let i = 0; i < 40; i++) this.toasts.push({ x: Math.random() * W, y: -Math.random() * 120, vy: 40 + Math.random() * 60, r: Math.random() * 6 });
     }
@@ -89,7 +89,7 @@ const title = {
     if (input.touchActive) hint = 'MÓVIL: CONTROLES TÁCTILES';
     else if (input.padCount) hint = 'MANDO DETECTADO';
     text(hint, W / 2, H - 10, '#e8ecff', 'c', 0.8);
-    for (const s of this.toasts) { if (!drawArt('hero_tosti_idle', s.x, s.y, 14, false, false, s.r)) dot(s.x, s.y, 3, '#f0b878'); }
+    for (const s of this.toasts) { if (!drawArt('hero_toasty_idle', s.x, s.y, 14, false, false, s.r)) dot(s.x, s.y, 3, '#f0b878'); }
     if (this.surprise > 0) {
       panel(30, 150, W - 60, 30, 'rgba(255,216,74,0.92)', '#ffffff', 10);
       text('¡CAPITÁN TOSTI SE UNE A LA BRIGADA!', W / 2, 155, '#3b2b1f', 'c', 1.2);
@@ -121,7 +121,7 @@ const story = {
 
 const select = {
   enter(d) { this.coop = d.coop; this.t = 0; this.picks = []; this.sel = 0; playSong(song('select')); },
-  list() { return CHAR_ORDER.filter(c => !CHARS[c].secret || getUnlocks().tosti); },
+  list() { return CHAR_ORDER.filter(c => !CHARS[c].secret || getUnlocks().toasty); },
   update(dt) {
     this.t += dt;
     const L = this.list();

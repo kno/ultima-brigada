@@ -7,7 +7,7 @@ import { rigSprite, muzzle } from './rig.js';
 import { fireWeapon, Particle } from './projectiles.js';
 import { T } from './level.js';
 
-const STYLE = { rayo: 'spiky', yunque: 'bandana', sombra: 'hood', tosti: 'toaster' };
+const STYLE = { bolt: 'spiky', anvil: 'bandana', shade: 'hood', toasty: 'toaster' };
 // gun tip offsets (feet-relative, facing right) for the illustrated hero frames, by aim
 const ART_MUZZLE = [[17, -21], [15, -33], [6, -41], [14, -10], [4, -2]];
 const RUN_SEQ = ['run1', 'run2', 'run3', 'run2'];
@@ -146,7 +146,7 @@ export class Player {
         else { this.slamCd = 1.2; this.landSlam(); }
         break;
       case 'doublejump':
-        // Rayo's special: quick air burst shot ring when available
+        // Bolt's special: quick air burst shot ring when available
         if (this.slamCd <= 0) {
           this.slamCd = 2.5;
           for (let i = 0; i < 8; i++) fireWeapon(W, this, 'N', this.cx, this.cy, i / 8 * Math.PI * 2, this.def.dmgMul, false);
@@ -169,7 +169,7 @@ export class Player {
     const W = this.world;
     const wid = this.ps.weapon;
     const pose = this.crouch ? 'crouch' : 'stand';
-    let [mx, my] = muzzle(pose, this.aim, this.ps.char === 'yunque' ? 1 : 0);
+    let [mx, my] = muzzle(pose, this.aim, this.ps.char === 'anvil' ? 1 : 0);
     if (ART['hero_' + this.ps.char + '_idle']) {
       const m = this.crouch ? [16, -13] : ART_MUZZLE[this.onGround ? this.aim : (this.aim === 0 ? 0 : this.aim)];
       mx = m[0]; my = m[1] + (this.crouch ? this.hCrouch - this.h : 0);
@@ -178,7 +178,7 @@ export class Player {
     const angles = [0, -Math.PI / 4, -Math.PI / 2, Math.PI / 4, Math.PI / 2];
     let a = angles[this.aim];
     if (this.face < 0) a = Math.PI - a;
-    fireWeapon(W, this, wid, fx, fy, a, this.def.dmgMul, this.ps.char === 'tosti');
+    fireWeapon(W, this, wid, fx, fy, a, this.def.dmgMul, this.ps.char === 'toasty');
     const rate = WEAPONS[wid].rate * this.def.fireMul * (this.speedT > 0 ? 0.8 : 1);
     this.fireCd = rate; this.shootAnim = 0.12;
     W.muzzle.push({ x: fx, y: fy, t: 0.05 });
@@ -231,7 +231,7 @@ export class Player {
     if (this.drawIllustrated()) { this.drawExtras(); return; }
     const img = rigSprite('pl_' + this.ps.char + '_' + this.ps.weapon, {
       pal: P, style: STYLE[this.ps.char], pose, frame, aim: pose === 'crouch' ? 0 : this.aim,
-      bulk: this.ps.char === 'yunque' ? 1 : 0, gun: { body: '#3a3a44', tip: GUN[this.ps.weapon] },
+      bulk: this.ps.char === 'anvil' ? 1 : 0, gun: { body: '#3a3a44', tip: GUN[this.ps.weapon] },
     });
     const flash = this.state === 'alive' && this.hurtT > 0.15;
     drawSprite(img, this.cx, this.y + this.h + 1, this.face < 0, flash, 1.2);

@@ -191,10 +191,10 @@ async function start() {
   addEventListener('resize', fitCanvas);
   setupTouch(() => initAudio());
   addEventListener('pointerdown', () => initAudio());
-  // Debug/quick-start: ?level=3&char=sombra&coop=1 jumps straight into a level.
+  // Debug/quick-start: ?level=3&char=shade&coop=1 jumps straight into a level.
   const q = new URLSearchParams(location.search);
   if (q.has('level')) {
-    const chars = (q.get('char') || 'rayo').split(',').filter(c => CHARS[c]);
+    const chars = (q.get('char') || 'bolt').split(',').filter(c => CHARS[c]);
     input.coop = chars.length > 1;
     app.session = {
       coop: chars.length > 1, score: 0, levelIdx: 0, continues: 0, cleanStreak: 0, bossesBeaten: 0, afterBonus: null,

@@ -7,16 +7,16 @@ function load(key, def) {
 function save(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* storage full or blocked */ } }
 
 const DEFAULT_SCORES = [
-  { name: 'AUR', score: 60000, level: 10, char: 'rayo' },
-  { name: 'KAI', score: 45000, level: 8, char: 'sombra' },
-  { name: 'BRU', score: 32000, level: 6, char: 'yunque' },
-  { name: 'LÍA', score: 21000, level: 5, char: 'rayo' },
-  { name: 'MOX', score: 12000, level: 3, char: 'yunque' },
-  { name: 'ZED', score: 8000, level: 2, char: 'sombra' },
-  { name: 'PIX', score: 5000, level: 2, char: 'rayo' },
-  { name: 'TOS', score: 3000, level: 1, char: 'tosti' },
-  { name: 'NEO', score: 2000, level: 1, char: 'yunque' },
-  { name: 'GRI', score: 1000, level: 1, char: 'sombra' },
+  { name: 'AUR', score: 60000, level: 10, char: 'bolt' },
+  { name: 'KAI', score: 45000, level: 8, char: 'shade' },
+  { name: 'BRU', score: 32000, level: 6, char: 'anvil' },
+  { name: 'LÍA', score: 21000, level: 5, char: 'bolt' },
+  { name: 'MOX', score: 12000, level: 3, char: 'anvil' },
+  { name: 'ZED', score: 8000, level: 2, char: 'shade' },
+  { name: 'PIX', score: 5000, level: 2, char: 'bolt' },
+  { name: 'TOS', score: 3000, level: 1, char: 'toasty' },
+  { name: 'NEO', score: 2000, level: 1, char: 'anvil' },
+  { name: 'GRI', score: 1000, level: 1, char: 'shade' },
 ];
 
 export function getScores() { return load(KEY_SCORES, DEFAULT_SCORES).slice(0, 10); }

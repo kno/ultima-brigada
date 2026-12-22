@@ -1,35 +1,35 @@
 // Static game data: characters, weapons, level metadata, story.
 export const CHARS = {
-  rayo: {
-    id: 'rayo', name: 'RAYO', full: 'LÍA "RAYO" FERRÁN', hp: 3, speed: 104, jump: 340, fireMul: 0.8, dmgMul: 0.9,
+  bolt: {
+    id: 'bolt', name: 'RAYO', full: 'LÍA "RAYO" FERRÁN', hp: 3, speed: 104, jump: 340, fireMul: 0.8, dmgMul: 0.9,
     ability: 'doublejump', abilityName: 'DOBLE SALTO',
     desc: 'Exmensajera de Neópolis. La más rápida de la brigada y dispara a ráfagas veloces.',
     stats: { VEL: 5, FUE: 2, DEF: 2 },
     pal: { skin: '#f2b38a', hair: '#ffd23f', hair2: '#e09a12', suit: '#1fb5a8', suit2: '#0f6f73', acc: '#ff5a36', boot: '#37324a', visor: '#9ff7ff' },
   },
-  yunque: {
-    id: 'yunque', name: 'YUNQUE', full: 'BRUNO "YUNQUE" ALDAZ', hp: 5, speed: 82, jump: 318, fireMul: 1.1, dmgMul: 1.5,
+  anvil: {
+    id: 'anvil', name: 'YUNQUE', full: 'BRUNO "YUNQUE" ALDAZ', hp: 5, speed: 82, jump: 318, fireMul: 1.1, dmgMul: 1.5,
     ability: 'slam', abilityName: 'ONDA SÍSMICA',
     desc: 'Herrero de la resistencia. Lento pero aguanta como nadie y pega muy fuerte.',
     stats: { VEL: 2, FUE: 5, DEF: 5 },
     pal: { skin: '#c98a62', hair: '#6b3d24', hair2: '#4a2716', suit: '#7c8a3a', suit2: '#4d5722', acc: '#d8332b', boot: '#3a2a20', visor: '#ffe9a8' },
   },
-  sombra: {
-    id: 'sombra', name: 'SOMBRA', full: 'KAI "SOMBRA" NAVARRO', hp: 3, speed: 94, jump: 335, fireMul: 1, dmgMul: 1.1,
+  shade: {
+    id: 'shade', name: 'SOMBRA', full: 'KAI "SOMBRA" NAVARRO', hp: 3, speed: 94, jump: 335, fireMul: 1, dmgMul: 1.1,
     ability: 'dash', abilityName: 'ESQUIVA FANTASMA',
     desc: 'Infiltrado silencioso. Su esquiva lo vuelve intangible un instante.',
     stats: { VEL: 4, FUE: 3, DEF: 3 },
     pal: { skin: '#e6c0a0', hair: '#4b2a7a', hair2: '#2c1650', suit: '#3c3360', suit2: '#221c3c', acc: '#b04cff', boot: '#18142a', visor: '#47f0ff' },
   },
-  tosti: {
-    id: 'tosti', name: 'TOSTI', full: 'CAPITÁN TOSTI', hp: 4, speed: 92, jump: 330, fireMul: 0.9, dmgMul: 1.2,
+  toasty: {
+    id: 'toasty', name: 'TOSTI', full: 'CAPITÁN TOSTI', hp: 4, speed: 92, jump: 330, fireMul: 0.9, dmgMul: 1.2,
     ability: 'hover', abilityName: 'PLANEO CRUJIENTE', secret: true,
     desc: 'Una tostadora militar con conciencia propia. Dispara tostadas. Nadie sabe por qué.',
     stats: { VEL: 3, FUE: 4, DEF: 4 },
     pal: { skin: '#d9dde6', hair: '#e8a85a', hair2: '#b06e2a', suit: '#aab2c2', suit2: '#6f7889', acc: '#ff4f6d', boot: '#3a3f4c', visor: '#7dff8a' },
   },
 };
-export const CHAR_ORDER = ['rayo', 'yunque', 'sombra', 'tosti'];
+export const CHAR_ORDER = ['bolt', 'anvil', 'shade', 'toasty'];
 
 export const WEAPONS = {
   N: { id: 'N', name: 'BLÁSTER', color: '#ffe066', rate: 0.14 },
